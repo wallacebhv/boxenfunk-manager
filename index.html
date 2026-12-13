@@ -152,6 +152,24 @@ button:disabled{opacity:.45;cursor:default}
 .tr{display:inline-block;font-size:12px;border-radius:4px;padding:0 6px;background:var(--me);color:var(--ink);margin-left:4px}
 .mbtn{display:flex;flex-direction:column;gap:4px}
 .lenseg{display:inline-flex;gap:4px;align-items:center}.lenseg button{font:600 13px "Titillium Web";min-height:32px;padding:2px 10px;border-radius:999px;border:1px solid #3a3f45;background:#24282c;color:#eee;cursor:pointer}.lenseg button[aria-pressed=true]{background:#f2f2ee;color:#111}
+/* Handy: fester Rennbildschirm während des Rennens */
+#rfx{display:none}
+body.rfix{overflow:hidden}
+body.rfix #rfx{display:flex;flex-direction:column;gap:6px;position:fixed;left:0;right:0;top:var(--hdrH,70px);bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:6;background:var(--bg);padding:6px 8px;overflow:hidden}
+body.rfix #rfx .fig{flex:0 0 auto;aspect-ratio:auto!important;height:clamp(190px,44%,100vw)!important;min-height:0!important;max-height:none!important;border-radius:12px;box-shadow:none}
+body.rfix #rfx .camstrip{flex:none;padding:0}
+body.rfix #rfx .camstrip button{min-height:34px;font-size:13px;padding:2px 10px}
+body.rfix #rfx .cockpit{position:relative;bottom:auto;flex:none;box-shadow:none;padding:8px;gap:6px}
+body.rfix .cfold{display:none!important}
+.rfx-tabs{display:flex;gap:4px;flex:none}
+.rfx-tabs button{flex:1;min-width:0;min-height:38px;font:700 14px "Titillium Web";border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;padding:0 4px}
+.rfx-tabs button[aria-selected=true]{background:#16181b;color:#fff;border-color:#16181b}
+.rfx-pane{flex:1 1 0;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border-radius:12px}
+.rfx-pane>div{display:none}.rfx-pane>div.on{display:grid;gap:8px;align-content:start}
+.rfx-tk{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px}
+.rfx-tk .row3{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-top:1px dashed var(--line);padding-top:8px}
+.rfx-pane .panel{margin:0}
+@media(max-height:700px){body.rfix #rfx .fig{height:clamp(170px,36%,100vw)!important}body.rfix #rfx .camstrip button{min-height:30px}body.rfix #rfx .cockpit .big{min-height:46px}}
 /* Handy: Strecke passt zwischen Kopfzeile und Cockpit, Cockpit einklappbar */
 .cfold{display:none}
 @media(max-width:1000px){
@@ -1511,9 +1529,9 @@ function updateView(now){
  let tx=(bounds.x0+bounds.x1)/2,ty=(bounds.y0+bounds.y1)/2,s=s0,rot=0,k=.12,oy=.5,cap="";
  const st=standings(),me=cars.find(c=>c.player),run=st.filter(c=>!c.dnf&&!c.done);
  const focus=(c,z)=>{if(!c)return;const p=c.dnf?at(c.dnfF):carPos(c,now);tx=p.x;ty=p.y;s=s0*z};
- if(cam==="me")focus(me,3.2);
- else if(cam==="lead")focus(run[0]||st[0],3.2);
- else if(cam==="onboard"&&me){const p=me.dnf?at(me.dnfF):carPos(me,now);tx=p.x;ty=p.y;s=s0*5.5;rot=-p.a-Math.PI/2;oy=.66;k=.25;cap=`Onboard ${me.drv}`}
+ if(cam==="me"){focus(me,3.2);k=speed>1?1:.3}
+ else if(cam==="lead"){focus(run[0]||st[0],3.2);k=speed>1?1:.3}
+ else if(cam==="onboard"&&me){const p=me.dnf?at(me.dnfF):carPos(me,now);tx=p.x;ty=p.y;s=s0*5.5;rot=-p.a-Math.PI/2;oy=.66;k=speed>1?1:.35;cap=`Onboard ${me.drv}`}
  else if(cam==="pit"){const p=pitPos(PL/2,1);tx=p.x;ty=p.y;s=Math.max(s0*3,W*.8/PL)}
  else if(cam==="heli"){const g=run.filter(c=>!c.pit).slice(0,6);if(g.length){let x=0,y=0;for(const c of g){const p=carPos(c,now);x+=p.x;y+=p.y}tx=x/g.length;ty=y/g.length;s=s0*1.8;k=.05;cap="Heli: Spitzengruppe"}}
  else if(cam==="corner"){const L=run[0];if(L&&corners.length){const f=fr1(L.prog),d=cornerCam?fr1(f-cornerCam.i/N):1;if(!cornerCam||(d>.02&&d<.5)){let best=null,bd=9;for(const c of corners){const dd=fr1(c.i/N-f);if(dd>.01&&dd<bd){bd=dd;best=c}}if(best!==cornerCam)view.cut=true;cornerCam=best}}
@@ -1996,11 +2014,12 @@ function titleClick(b){
  else if(g==="rules"){closeTitle();navStack=[];pushNav({title:true});go("more","rules",true)}}
 function crestUp(f){const k=crestUp.key;if(!f||!k)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const cv2=document.createElement("canvas"),S=96;cv2.width=S;cv2.height=Math.round(S*1.15);const c2=cv2.getContext("2d"),sc=Math.min(cv2.width/im.width,cv2.height/im.height);c2.drawImage(im,(cv2.width-im.width*sc)/2,(cv2.height-im.height*sc)/2,im.width*sc,im.height*sc);crestImg[k]=cv2.toDataURL("image/png");try{localStorage.setItem("boxenfunk-crests",JSON.stringify(crestImg))}catch(e){toast("Bild zu groß zum Speichern")}renderCareer();go("more","set");toast("Wappen gespeichert")};im.src=rd.result};rd.readAsDataURL(f)}
 function swapDriver(){const me=cars.find(c=>c.player),m=me&&mateOf(me);if(m&&m.own)setFocus(m)}
-function setFocus(m){const me=cars.find(c=>c.player);if(!m||!m.own||m===me)return;if(state==="quali"){toast("Im Qualifying bleibt der Fokus fest");return}me.player=false;m.player=true;defend=null;boostOn=false;if(isCar()&&!busyNow()){career.ctrl=career.drivers.findIndex(d=>d.id===m.did);if(career.ctrl<0)career.ctrl=0}renderMine.k="";updCockpit();toast(`Fokus: ${m.drv}`);if(cam==="me"||cam==="onboard"||cam==="tv")view.cut=true}
+function setFocus(m){const me=cars.find(c=>c.player);if(!m||!m.own||m===me)return;if(state==="quali"){toast("Im Qualifying bleibt der Fokus fest");return}me.player=false;m.player=true;defend=null;boostOn=false;if(isCar()&&!busyNow()){career.ctrl=career.drivers.findIndex(d=>d.id===m.did);if(career.ctrl<0)career.ctrl=0}renderMine.k="";updCockpit();toast(`Fokus: ${m.drv}`);if(cam==="onboard")view.cut=true;else setCam("me")}
 cv.addEventListener("wheel",e=>{e.preventDefault();userZoom=Math.max(.6,Math.min(8,userZoom*(e.deltaY<0?1.15:1/1.15)))},{passive:false});
 let drag=null;cv.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId)});
-cv.addEventListener("pointermove",e=>{if(!drag)return;pan.x-=(e.clientX-drag.x)/view.s;pan.y-=(e.clientY-drag.y)/view.s;drag={x:e.clientX,y:e.clientY}});
-cv.addEventListener("pointerup",()=>drag=null);cv.addEventListener("dblclick",()=>{userZoom=1;pan={x:0,y:0}});
+let panT=0;cv.addEventListener("pointermove",e=>{if(!drag)return;pan.x-=(e.clientX-drag.x)/view.s;pan.y-=(e.clientY-drag.y)/view.s;drag={x:e.clientX,y:e.clientY};const lim=Math.max(bounds.x1-bounds.x0,bounds.y1-bounds.y0)*.3;pan.x=Math.max(-lim,Math.min(lim,pan.x));pan.y=Math.max(-lim,Math.min(lim,pan.y))});
+cv.addEventListener("pointerup",()=>{drag=null;panT=performance.now()});cv.addEventListener("pointercancel",()=>{drag=null;panT=performance.now()});
+setInterval(()=>{if(drag||(!pan.x&&!pan.y)||performance.now()-panT<4000)return;pan.x*=.85;pan.y*=.85;if(Math.abs(pan.x)+Math.abs(pan.y)<1)pan={x:0,y:0}},50);cv.addEventListener("dblclick",()=>{userZoom=1;pan={x:0,y:0}});
 const bst=$("#boost");bst.addEventListener("pointerdown",e=>{e.preventDefault();manBoost()});
 function manBoost(){const me=cars.find(c=>c.player);if(!me)return;if(state!=="race"){toast("Boost gibt es nur im Rennen");return}if(me.bT>0)return;if(me.bc<=0){toast("Keine Boost-Ladung mehr");return}useBoost(me)}
 bst.addEventListener("contextmenu",e=>e.preventDefault());
@@ -2053,6 +2072,15 @@ document.addEventListener("change",e=>{if(!e.target||e.target.id!=="saveIn")retu
   if(canContinue()&&!confirm("Laufenden Spielstand durch die Datei ersetzen?"))return;
   try{if(o.slots)for(const i of [1,2,3])if(o.slots[i]&&!slotGet(i))slotSet(i,o.slots[i]);fixCareer(c);career.fresh=false;saveCareer();hadSave=true;mode="career";closeTitle();navStack=[];openTitle.inGame=true;newRace();go("home",null,true);toast("Spielstand aus Datei geladen")}catch(x){toast("Datei konnte nicht geladen werden")}};
  rd.readAsText(f)});
+/* ---------- Handy: fester Rennbildschirm ---------- */
+{const rfx=document.createElement("div");rfx.id="rfx";rfx.innerHTML='<div class="rfx-tabs" role="tablist"><button type="button" data-rt="tk">Taktik</button><button type="button" data-rt="zt">Zeiten</button><button type="button" data-rt="fk">Funk</button><button type="button" data-rt="bx">Box</button></div><div class="rfx-pane" id="rfxp"><div class="rfx-tk" data-p="tk"></div><div data-p="zt"></div><div data-p="fk"></div><div data-p="bx"></div></div>';document.body.append(rfx);const pane=$("#rfxp"),slot=k=>pane.querySelector(`[data-p=${k}]`);const ph=new Map();let on=false,tab="tk";try{tab=localStorage.getItem("boxenfunk-rtab")||"tk"}catch(e){}
+ const parts=()=>[[$("#fig"),rfx,0],[$("#cams"),rfx,1],[$("#cockpit"),rfx,2],[$("#row2"),slot("tk")],[$("#row3"),slot("tk")],[$("#board").closest(".panel"),slot("zt")],[$("#mine"),slot("fk")],[$("#tick").closest(".panel"),slot("fk")],[$("#pitfig").closest(".panel"),slot("bx")]];
+ const setTab=t=>{tab=t;rfx.querySelectorAll("[data-rt]").forEach(b=>b.setAttribute("aria-selected",b.dataset.rt===t));pane.querySelectorAll("[data-p]").forEach(d=>d.classList.toggle("on",d.dataset.p===t));pane.scrollTop=0};
+ const enter=()=>{const tabs=rfx.firstElementChild;for(const [el,par,top] of parts()){if(!el)continue;const c=document.createComment("rfx");el.before(c);ph.set(el,c);if(par===rfx)rfx.insertBefore(el,tabs);else par.append(el)}setTab(tab);document.body.classList.add("rfix");on=true};
+ const leave=()=>{for(const [el,c] of ph){c.replaceWith(el)}ph.clear();document.body.classList.remove("rfix");on=false;$("#fig").scrollIntoView({block:"start"})};
+ rfx.addEventListener("click",e=>{const b=e.target.closest("[data-rt]");if(!b)return;e.stopPropagation();setTab(b.dataset.rt);try{localStorage.setItem("boxenfunk-rtab",b.dataset.rt)}catch(x){}});
+ const mq=matchMedia("(max-width:1000px)"),mqL=matchMedia("(orientation:landscape) and (max-height:520px)");
+ setInterval(()=>{const want=mq.matches&&!mqL.matches&&nav==="race"&&sub.race==="live"&&["intro","lights","race","quali"].includes(state)&&!$("#title").classList.contains("on");if(want&&!on)enter();else if(!want&&on)leave()},250)}
 /* ---------- Handy: Platz für die Strecke ---------- */
 {const ck=$("#cockpit"),fb=$("#cfold"),hd=document.querySelector("header.top"),rt=document.documentElement.style;
  let fold=null;try{fold=localStorage.getItem("boxenfunk-cfold")}catch(e){}
