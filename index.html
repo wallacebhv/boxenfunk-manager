@@ -169,6 +169,11 @@ body.rfix .cfold{display:none!important}
 .rfx-tk{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px}
 .rfx-tk .row3{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-top:1px dashed var(--line);padding-top:8px}
 .rfx-pane .panel{margin:0}
+/* rfix2 */
+body.rfix #rfx{overflow-y:auto;overscroll-behavior:contain}
+body.rfix #rfx .fig{flex:1 1 0!important;height:auto!important;min-height:120px!important}
+body.rfix #rfx .rfx-pane{flex:0 0 auto;height:clamp(110px,30%,280px)}
+body.rfix #rfx .cockpit .card{position:static;box-shadow:none;margin:0}
 @media(max-height:700px){body.rfix #rfx .fig{height:clamp(170px,36%,100vw)!important}body.rfix #rfx .camstrip button{min-height:30px}body.rfix #rfx .cockpit .big{min-height:46px}}
 /* Handy: Strecke passt zwischen Kopfzeile und Cockpit, Cockpit einklappbar */
 .cfold{display:none}

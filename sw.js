@@ -1,5 +1,5 @@
 // Boxenfunk Manager Offline-Speicher. Bei jeder neuen Spielversion VERSION erhöhen.
-const VERSION = 'v5';
+const VERSION = 'v6';
 const CACHE = 'boxenfunk-' + VERSION;
 const CORE = ['./', './index.html', './manifest.webmanifest'];
 const BILDER = [
@@ -63,7 +63,7 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   // Spielseite: erst online versuchen (neue Version), sonst aus dem Speicher.
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then(res => {
+    e.respondWith(fetch(req.url, {cache: 'no-store', credentials: 'same-origin'}).then(res => {
       const copy = res.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); return res;
     }).catch(() => caches.match('./index.html')));
     return;
