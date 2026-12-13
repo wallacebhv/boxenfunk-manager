@@ -152,6 +152,15 @@ button:disabled{opacity:.45;cursor:default}
 .tr{display:inline-block;font-size:12px;border-radius:4px;padding:0 6px;background:var(--me);color:var(--ink);margin-left:4px}
 .mbtn{display:flex;flex-direction:column;gap:4px}
 .lenseg{display:inline-flex;gap:4px;align-items:center}.lenseg button{font:600 13px "Titillium Web";min-height:32px;padding:2px 10px;border-radius:999px;border:1px solid #3a3f45;background:#24282c;color:#eee;cursor:pointer}.lenseg button[aria-pressed=true]{background:#f2f2ee;color:#111}
+/* Handy: Strecke passt zwischen Kopfzeile und Cockpit, Cockpit einklappbar */
+.cfold{display:none}
+@media(max-width:1000px){
+ .fig{max-height:max(260px,calc(100svh - var(--hdrH,70px) - var(--cockH,300px) - 74px - env(safe-area-inset-bottom,0px) - 14px))}
+ .fig{scroll-margin-top:calc(var(--hdrH,70px) + 4px)}
+ .cfold{display:block;position:absolute;top:-15px;right:14px;z-index:2;font:700 12px "Titillium Web";min-height:26px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--mute);cursor:pointer;box-shadow:0 -3px 8px rgba(0,0,0,.12)}
+ .cockpit.fold .row2,.cockpit.fold .row3{display:none}
+}
+@media (orientation:landscape) and (max-height:520px){.cfold{display:none!important}.cockpit.fold .row2,.cockpit.fold .row3{display:grid}.cockpit.fold .row3{display:flex}}
 .keys{display:none;font-size:13px;color:var(--mute);margin:0}
 @media(hover:hover) and (pointer:fine){.keys{display:block}}
 @media(max-width:600px){.fig{aspect-ratio:1/1;min-height:0}.nm small{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.lap{font-size:20px}td{padding:4px 3px}.cam{top:auto;bottom:62px}.cam button{min-height:36px;font-size:13px;padding:2px 8px}.ctrl button{min-width:42px}}
@@ -533,6 +542,7 @@ body[data-cw=koenig] .nextc b.g{background:linear-gradient(180deg,#fff3c4,#d4af3
   </div>
   <div class="camstrip" id="cams" role="group" aria-label="Kamera"></div>
   <div class="cockpit" id="cockpit">
+   <button class="cfold" id="cfold" type="button" aria-expanded="true">▾ Weniger</button>
    <div class="card" id="card" hidden></div>
    <div class="helms" id="helms" role="group" aria-label="Fahrer im Fokus"></div>
    <div class="act">
@@ -1223,7 +1233,7 @@ const NAVL={home:"Home",team:"Team",race:"Rennen",table:"Wertung",market:"Markt"
 const subL=(n,k)=>{const x=(NAV[n]||[]).find(y=>y[0]===k);return x?x[1]:""};
 function pushNav(entry){navStack.push(entry);if(navStack.length>40)navStack.shift()}
 function go(n,sb,noPush){if(n&&!sb&&NAV[n]&&(NAV[n].find(x=>x[0]===sub[n])||[])[3])sb=NAV[n][0][0];const tgt=n||nav,ts=sb||sub[tgt];if(!noPush&&(tgt!==nav||ts!==sub[nav]))pushNav({nav,sub:sub[nav]});if(n)nav=n;if(sb&&sub[nav]!==undefined)sub[nav]=sb;for(const k of Object.keys(NAV)){const el=$("#v-"+k);if(el)el.hidden=k!==nav}
- document.querySelectorAll(".tabbar [data-nav]").forEach(b=>b.setAttribute("aria-current",b.dataset.nav===nav));$("#modal").classList.remove("on");renderNav();updBack();window.scrollTo(0,0)}
+ document.querySelectorAll(".tabbar [data-nav]").forEach(b=>b.setAttribute("aria-current",b.dataset.nav===nav));$("#modal").classList.remove("on");renderNav();updBack();window.scrollTo(0,0);if(nav==="race"&&sub.race==="live"&&matchMedia("(max-width:1000px)").matches)requestAnimationFrame(()=>{const f=$("#fig");if(f&&f.offsetParent)f.scrollIntoView({block:"start"})})}
 function backTarget(){const p=navStack[navStack.length-1];if(p)return p.title?"Hauptmenü":NAVL[p.nav]+(p.sub&&NAV[p.nav].length?" › "+subL(p.nav,p.sub):"");return nav==="home"?"Hauptmenü":"Home"}
 function updBack(){const t=backTarget(),here=NAVL[nav]+(NAV[nav].length?" › "+subL(nav,sub[nav]):"");document.querySelectorAll(".backb").forEach(b=>{b.textContent="‹ Zurück";b.title="Zurück zu "+t;b.setAttribute("aria-label","Zurück zu "+t)});document.querySelectorAll(".crumb").forEach(c=>c.textContent=here)}
 function goBack(){if($("#modal").classList.contains("on")){$("#modal").classList.remove("on");return}
@@ -2041,6 +2051,14 @@ document.addEventListener("change",e=>{if(!e.target||e.target.id!=="saveIn")retu
   if(canContinue()&&!confirm("Laufenden Spielstand durch die Datei ersetzen?"))return;
   try{if(o.slots)for(const i of [1,2,3])if(o.slots[i]&&!slotGet(i))slotSet(i,o.slots[i]);fixCareer(c);career.fresh=false;saveCareer();hadSave=true;mode="career";closeTitle();navStack=[];openTitle.inGame=true;newRace();go("home",null,true);toast("Spielstand aus Datei geladen")}catch(x){toast("Datei konnte nicht geladen werden")}};
  rd.readAsText(f)});
+/* ---------- Handy: Platz für die Strecke ---------- */
+{const ck=$("#cockpit"),fb=$("#cfold"),hd=document.querySelector("header.top"),rt=document.documentElement.style;
+ let fold=null;try{fold=localStorage.getItem("boxenfunk-cfold")}catch(e){}
+ const setF=f=>{ck.classList.toggle("fold",f);fb.textContent=f?"▴ Mehr Befehle":"▾ Weniger";fb.setAttribute("aria-expanded",!f)};
+ setF(fold==null?innerHeight<740:fold==="1");
+ fb.addEventListener("click",e=>{e.stopPropagation();const f=!ck.classList.contains("fold");setF(f);try{localStorage.setItem("boxenfunk-cfold",f?"1":"0")}catch(x){}});
+ const meas=()=>{const cd=$("#card"),cdH=cd&&!cd.hidden?cd.offsetHeight+8:0;if(ck.offsetHeight)rt.setProperty("--cockH",Math.max(0,ck.offsetHeight-cdH)+"px");if(hd)rt.setProperty("--hdrH",(getComputedStyle(hd).position==="sticky"?hd.offsetHeight:0)+"px")};
+ if(window.ResizeObserver){const ro2=new ResizeObserver(meas);ro2.observe(ck);hd&&ro2.observe(hd)}addEventListener("resize",meas);meas()}
 trackSvg();openTitle("main");updBack();
 }
 </script>
