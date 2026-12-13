@@ -170,6 +170,19 @@ body.rfix .cfold{display:none!important}
 .rfx-tk .row3{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-top:1px dashed var(--line);padding-top:8px}
 .rfx-pane .panel{margin:0}
 /* rfix2 */
+/* rfix3 */
+body.rfix #rfx .rfx-pane{height:clamp(150px,40%,340px)!important}
+body.rfix #rfx .fig{min-height:110px!important}
+body.rfix #rfx{gap:5px}
+body.rfix #rfx .camstrip button{min-height:30px;font-size:12px;padding:0 10px}
+body.rfix #rfx .cockpit{padding:6px;gap:5px}
+body.rfix #rfx .hbtn{min-height:40px;padding:2px 8px}
+body.rfix #rfx .act .big{min-height:46px;font-size:15px}
+.rfx-tabs button{min-height:36px}
+.rfx-tabs button[aria-selected=true]{background:var(--red)!important;color:#fff!important;border-color:var(--red)!important}
+body.rfix #rfx .pitfig{height:170px}
+body.rfix #rfx .rfx-pane .panel{padding:10px}
+body.rfix #rfx .rfx-pane[hidden]{display:none!important}
 body.rfix #rfx{overflow-y:auto;overscroll-behavior:contain}
 body.rfix #rfx .fig{flex:1 1 0!important;height:auto!important;min-height:120px!important}
 body.rfix #rfx .rfx-pane{flex:0 0 auto;height:clamp(110px,30%,280px)}
@@ -2081,9 +2094,9 @@ document.addEventListener("change",e=>{if(!e.target||e.target.id!=="saveIn")retu
 {const rfx=document.createElement("div");rfx.id="rfx";rfx.innerHTML='<div class="rfx-tabs" role="tablist"><button type="button" data-rt="tk">Taktik</button><button type="button" data-rt="zt">Zeiten</button><button type="button" data-rt="fk">Funk</button><button type="button" data-rt="bx">Box</button></div><div class="rfx-pane" id="rfxp"><div class="rfx-tk" data-p="tk"></div><div data-p="zt"></div><div data-p="fk"></div><div data-p="bx"></div></div>';document.body.append(rfx);const pane=$("#rfxp"),slot=k=>pane.querySelector(`[data-p=${k}]`);const ph=new Map();let on=false,tab="tk";try{tab=localStorage.getItem("boxenfunk-rtab")||"tk"}catch(e){}
  const parts=()=>[[$("#fig"),rfx,0],[$("#cams"),rfx,1],[$("#cockpit"),rfx,2],[$("#row2"),slot("tk")],[$("#row3"),slot("tk")],[$("#board").closest(".panel"),slot("zt")],[$("#mine"),slot("fk")],[$("#tick").closest(".panel"),slot("fk")],[$("#pitfig").closest(".panel"),slot("bx")]];
  const setTab=t=>{tab=t;rfx.querySelectorAll("[data-rt]").forEach(b=>b.setAttribute("aria-selected",b.dataset.rt===t));pane.querySelectorAll("[data-p]").forEach(d=>d.classList.toggle("on",d.dataset.p===t));pane.scrollTop=0};
- const enter=()=>{const tabs=rfx.firstElementChild;for(const [el,par,top] of parts()){if(!el)continue;const c=document.createComment("rfx");el.before(c);ph.set(el,c);if(par===rfx)rfx.insertBefore(el,tabs);else par.append(el)}setTab(tab);document.body.classList.add("rfix");on=true};
+ const enter=()=>{const tabs=rfx.firstElementChild;for(const [el,par,top] of parts()){if(!el)continue;const c=document.createComment("rfx");el.before(c);ph.set(el,c);if(par===rfx)rfx.insertBefore(el,tabs);else par.append(el)}let zu=false;try{zu=localStorage.getItem("boxenfunk-rzu")==="1"}catch(x){}pane.hidden=zu;if(zu)rfx.querySelectorAll("[data-rt]").forEach(x=>x.setAttribute("aria-selected",false));else setTab(tab);document.body.classList.add("rfix");on=true};
  const leave=()=>{for(const [el,c] of ph){c.replaceWith(el)}ph.clear();document.body.classList.remove("rfix");on=false;$("#fig").scrollIntoView({block:"start"})};
- rfx.addEventListener("click",e=>{const b=e.target.closest("[data-rt]");if(!b)return;e.stopPropagation();setTab(b.dataset.rt);try{localStorage.setItem("boxenfunk-rtab",b.dataset.rt)}catch(x){}});
+ rfx.addEventListener("click",e=>{const b=e.target.closest("[data-rt]");if(!b)return;e.stopPropagation();const z=b.dataset.rt===tab&&!pane.hidden;pane.hidden=z;if(z)rfx.querySelectorAll("[data-rt]").forEach(x=>x.setAttribute("aria-selected",false));else setTab(b.dataset.rt);try{localStorage.setItem("boxenfunk-rtab",b.dataset.rt);localStorage.setItem("boxenfunk-rzu",z?"1":"0")}catch(x){}});
  const mq=matchMedia("(max-width:1000px)"),mqL=matchMedia("(orientation:landscape) and (max-height:520px)");
  const tb=document.querySelector(".tabbar"),rs=document.documentElement.style;const meas=()=>{if(tb&&tb.offsetHeight&&getComputedStyle(tb).position==="fixed")rs.setProperty("--tabH",Math.ceil(innerHeight-tb.getBoundingClientRect().top)+"px");const hd=document.querySelector("header.top");if(hd&&on)rs.setProperty("--hdrH",Math.ceil(hd.getBoundingClientRect().bottom)+"px")};
  setInterval(()=>{meas();const want=mq.matches&&!mqL.matches&&nav==="race"&&sub.race==="live"&&["intro","lights","race","quali"].includes(state)&&!$("#title").classList.contains("on");if(want&&!on)enter();else if(!want&&on)leave()},250)}
