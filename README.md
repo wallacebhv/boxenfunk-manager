@@ -10,3 +10,5 @@ Spielen: https://wallacebhv.github.io/boxenfunk-manager/
 - **iPhone (Safari):** Link öffnen, Teilen-Symbol → „Zum Home-Bildschirm“.
 
 Spielstände bleiben auf dem jeweiligen Gerät gespeichert. Unter „Spiel laden“ kann man sie als Datei sichern und wieder laden.
+
+Neue Versionen werden ins selbe Repo geladen; die App aktualisiert sich beim nächsten Start.
