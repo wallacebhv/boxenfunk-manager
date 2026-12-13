@@ -2043,9 +2043,11 @@ function saveFile(){if(!career){toast("Noch kein Spielstand vorhanden");return}
  const data=JSON.stringify({app:"boxenfunk-manager",v:1,at:Date.now(),career,slots});
  const nm=("boxenfunk-"+((career.team&&career.team.n)||"team")+"-saison-"+(career.season||1)).toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+".json";
  const dl=()=>{try{const u=URL.createObjectURL(new Blob([data],{type:"application/json"})),a=document.createElement("a");a.href=u;a.download=nm;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},1500);toast("Spielstand wird als Datei gespeichert")}catch(e){toast("Speichern als Datei klappt hier leider nicht")}};
- const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+ const local=()=>{const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
  if(ios&&navigator.canShare){try{const f=new File([data],nm,{type:"application/json"});if(navigator.canShare({files:[f]})){navigator.share({files:[f],title:"Boxenfunk-Spielstand"}).then(()=>toast("Spielstand gesichert"),e=>{if(!e||e.name!=="AbortError")dl()});return}}catch(e){}}
- dl()}
+ dl()};
+ if(window.claude&&window.claude.use){toast("Speichere …");Promise.race([window.claude.use("downloads"),new Promise(r=>setTimeout(()=>r(null),4000))]).then(d=>{if(!d)return local();d.save({filename:nm,data}).then(()=>toast("Spielstand als Datei gesichert"),()=>toast("Speichern abgebrochen"))},local);return}
+ local()}
 document.addEventListener("change",e=>{if(!e.target||e.target.id!=="saveIn")return;const f=e.target.files&&e.target.files[0];if(!f)return;const rd=new FileReader();
  rd.onload=()=>{let o,c;try{o=JSON.parse(rd.result);c=o&&o.career?o.career:o;if(!c||!(c.v===1||c.v===2)||!c.drivers)throw 0}catch(x){toast("Diese Datei ist kein Boxenfunk-Spielstand");return}
   if(canContinue()&&!confirm("Laufenden Spielstand durch die Datei ersetzen?"))return;
