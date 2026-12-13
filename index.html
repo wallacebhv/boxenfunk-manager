@@ -172,6 +172,14 @@ body.rfix .cfold{display:none!important}
 /* rfix2 */
 /* rfix3 */
 /* rfix4 */
+/* rfix5 */
+.rfx-bar{display:none}
+html body.rfix #rfx .rfx-bar{display:flex;gap:6px;align-items:center;flex:none;min-width:0}
+html body.rfix #rfx .rfx-bar .ctrl{position:static;flex:none;gap:4px;display:flex}
+html body.rfix #rfx .rfx-bar .ctrl button{min-width:34px;min-height:32px;padding:0 6px;font-size:13px}
+html body.rfix #rfx .rfx-bar .camstrip{flex:1 1 auto;min-width:0}
+html body.rfix #rfx .fig{min-height:170px!important}
+html body.rfix #rfx .rfx-pane{height:clamp(130px,34%,320px)!important}
 body.rfix.inq #rfx .rfx-tabs,body.rfix.inq #rfx .rfx-pane,body.rfix.inq #rfx .camstrip{display:none!important}
 body.rfix.inq #rfx .act{grid-template-columns:1fr}
 body.rfix #rfx .rfx-pane{height:clamp(150px,40%,340px)!important}
@@ -2095,9 +2103,10 @@ document.addEventListener("change",e=>{if(!e.target||e.target.id!=="saveIn")retu
  rd.readAsText(f)});
 /* ---------- Handy: fester Rennbildschirm ---------- */
 {const rfx=document.createElement("div");rfx.id="rfx";rfx.innerHTML='<div class="rfx-tabs" role="tablist"><button type="button" data-rt="tk">Taktik</button><button type="button" data-rt="zt">Zeiten</button><button type="button" data-rt="fk">Funk</button><button type="button" data-rt="bx">Box</button></div><div class="rfx-pane" id="rfxp"><div class="rfx-tk" data-p="tk"></div><div data-p="zt"></div><div data-p="fk"></div><div data-p="bx"></div></div>';document.body.append(rfx);const pane=$("#rfxp"),slot=k=>pane.querySelector(`[data-p=${k}]`);const ph=new Map();let on=false,tab="tk";try{tab=localStorage.getItem("boxenfunk-rtab")||"tk"}catch(e){}
- const parts=()=>[[$("#fig"),rfx,0],[$("#cams"),rfx,1],[$("#cockpit"),rfx,2],[$("#row2"),slot("tk")],[$("#row3"),slot("tk")],[$("#board").closest(".panel"),slot("zt")],[$("#mine"),slot("fk")],[$("#tick").closest(".panel"),slot("fk")],[$("#pitfig").closest(".panel"),slot("bx")]];
+ const bar=document.createElement("div");bar.className="rfx-bar";rfx.prepend(bar);
+ const parts=()=>[[$("#fig"),rfx,0],[$("#fig .ctrl"),bar,1],[$("#cams"),bar,1],[$("#cockpit"),rfx,2],[$("#row2"),slot("tk")],[$("#row3"),slot("tk")],[$("#board").closest(".panel"),slot("zt")],[$("#mine"),slot("fk")],[$("#tick").closest(".panel"),slot("fk")],[$("#pitfig").closest(".panel"),slot("bx")]];
  const setTab=t=>{tab=t;rfx.querySelectorAll("[data-rt]").forEach(b=>b.setAttribute("aria-selected",b.dataset.rt===t));pane.querySelectorAll("[data-p]").forEach(d=>d.classList.toggle("on",d.dataset.p===t));pane.scrollTop=0};
- const enter=()=>{const tabs=rfx.firstElementChild;for(const [el,par,top] of parts()){if(!el)continue;const c=document.createComment("rfx");el.before(c);ph.set(el,c);if(par===rfx)rfx.insertBefore(el,tabs);else par.append(el)}let zu=false;try{zu=localStorage.getItem("boxenfunk-rzu")==="1"}catch(x){}pane.hidden=zu;if(zu)rfx.querySelectorAll("[data-rt]").forEach(x=>x.setAttribute("aria-selected",false));else setTab(tab);document.body.classList.add("rfix");on=true};
+ const enter=()=>{const tabs=rfx.firstElementChild;for(const [el,par,top] of parts()){if(!el)continue;const c=document.createComment("rfx");el.before(c);ph.set(el,c);if(par===rfx)rfx.insertBefore(el,top?rfx.querySelector(".rfx-tabs"):bar);else par.append(el)}let zu=false;try{zu=localStorage.getItem("boxenfunk-rzu")==="1"}catch(x){}pane.hidden=zu;if(zu)rfx.querySelectorAll("[data-rt]").forEach(x=>x.setAttribute("aria-selected",false));else setTab(tab);document.body.classList.add("rfix");on=true};
  const leave=()=>{for(const [el,c] of ph){c.replaceWith(el)}ph.clear();document.body.classList.remove("rfix");on=false;$("#fig").scrollIntoView({block:"start"})};
  rfx.addEventListener("click",e=>{const b=e.target.closest("[data-rt]");if(!b)return;e.stopPropagation();const z=b.dataset.rt===tab&&!pane.hidden;pane.hidden=z;if(z)rfx.querySelectorAll("[data-rt]").forEach(x=>x.setAttribute("aria-selected",false));else setTab(b.dataset.rt);try{localStorage.setItem("boxenfunk-rtab",b.dataset.rt);localStorage.setItem("boxenfunk-rzu",z?"1":"0")}catch(x){}});
  const mq=matchMedia("(max-width:1000px)"),mqL=matchMedia("(orientation:landscape) and (max-height:520px)");
