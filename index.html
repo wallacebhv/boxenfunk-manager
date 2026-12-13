@@ -173,6 +173,13 @@ body.rfix .cfold{display:none!important}
 /* rfix3 */
 /* rfix4 */
 /* rfix5 */
+/* rfix6 */
+html body.rfix #rfx .ktabs{flex:none;margin:0;padding:4px}
+html body.rfix #rfx .ktabs .khint{display:none}
+html body.rfix #rfx .ktabs button{min-height:34px!important}
+html body.rfix #rfx #tick li:nth-child(n+9){display:none}
+html body.rfix #rfx #mine .tchef{display:none}
+html body.rfix #rfx .rfx-tabs button{font-size:13px;padding:0 2px}
 .rfx-bar{display:none}
 html body.rfix #rfx .rfx-bar{display:flex;gap:6px;align-items:center;flex:none;min-width:0}
 html body.rfix #rfx .rfx-bar .ctrl{position:static;flex:none;gap:4px;display:flex}
@@ -1207,7 +1214,7 @@ function bnA(t){const T=TRACKS[t];if(!T)return"";let n=BNF[T.sc]||"park";try{if(
  return ` data-bn=${n}`}
 function gpBanner(){const T=TRACKS[trackId],km=(tkLen()/1000).toFixed(3).replace(".",",");
  const top=isCar()?(mode==="bonus"?`Bonusrennen · Saison ${career.season} · ${CLASSES[career.cls].name}`:`Rennen ${career.round+1} von ${career.cal.length} · Saison ${career.season} · ${CLASSES[career.cls].name}`):mode==="daily"?`Tages-Challenge · ${esc(daily.txt)}`:`Freies Rennen · ${C.name} · zählt nicht für die Karriere`;
- const right=isCar()?`<div class=gpr><b>${eur(career.money)}</b><small>${career.round?`Team P${tchamp().findIndex(x=>x.me)+1}`:"Saisonstart"} · ${esc(career.team.n)}</small></div><button class=hubbtn data-mode2=free ${busyNow()?"disabled":""}>Freies Rennen</button>`:`<button class=hubbtn data-mode2=career>Zur Karriere</button>`;
+ const right=isCar()?`<div class=gpr><b>${eur(career.money)}</b><small>${career.round?`Team P${tchamp().findIndex(x=>x.me)+1}`:"Saisonstart"} · ${esc(career.team.n)}</small></div>`:`<button class=hubbtn data-mode2=career>Zur Karriere</button>`;
  return `<div class=gp${bnA(trackId)} style="--fl:${FL[T.cc]||"#888"}"><i class=gpflag style="background:${FL[T.cc]||"#888"}" title="${esc(CN[T.cc]||"")}"></i><div class=gpt><small>${top}</small><b>${esc(T.gp)}</b><span>${esc(T.n)} · ${esc(T.city)}, ${esc(CN[T.cc]||"")} · ${km} km · ${C.laps} Runden${T.night?" · 🌙 Nachtrennen":""}</span></div>${right}</div>`}
 let hubTab="over";
 function renderCareer(){if(!career)return;
@@ -1889,7 +1896,7 @@ function renderMine(){
  <div class=stats><div><small>Letzte Runde</small><span>${fmt(c.last)}</span></div><div><small>Beste Runde</small><span>${fmt(c.best)}</span></div>
  <div><small>Reifen ${COMP[c.tire].n} · Verschleiß${mandOn()?(ruleOK(c)?" · Pflicht ✓":" · <b class=penl>Pflichtwechsel offen</b>"):""}</small><span>${Math.round(c.wear)} %</span>${gauge(c.wear,wcol)}</div>
  ${C.fuel?`<div><small>Sprit</small><span>${Math.round(c.fuel*100)} %</span>${gauge(c.fuel*100,c.fuel<.2?"#e1251b":"#2f9bff")}</div>`:`<div><small>Stopps</small><span>${c.stops}</span></div>`}<div><small>Kondition${isEnd()?` · am Steuer: ${esc(atWheel(c))}`:""}</small><span>${Math.round(c.sta)} %</span>${gauge(c.sta,c.sta<40?"#e1251b":"#b07cff")}</div></div>${mst?`<p class=funk><b>Teamkollege</b> ${esc(mst)}</p>`:""}
- <p class=funk>Du bist Teamchef: Beide Fahrer fahren selbst. Mit den Helmen im Cockpit wählst du, wen Kamera und Funk gerade verfolgen. Tempo, Box und Boost gibst du dem Fahrer im Fokus, und seine Kommandos bleiben, wenn du wechselst. Die Stallorder gilt für das ganze Team.</p>
+ <p class="funk tchef">Du bist Teamchef: Beide Fahrer fahren selbst. Mit den Helmen im Cockpit wählst du, wen Kamera und Funk gerade verfolgen. Tempo, Box und Boost gibst du dem Fahrer im Fokus, und seine Kommandos bleiben, wenn du wechselst. Die Stallorder gilt für das ganze Team.</p>
 `;
 }
 function results(){
@@ -2102,16 +2109,16 @@ document.addEventListener("change",e=>{if(!e.target||e.target.id!=="saveIn")retu
   try{if(o.slots)for(const i of [1,2,3])if(o.slots[i]&&!slotGet(i))slotSet(i,o.slots[i]);fixCareer(c);career.fresh=false;saveCareer();hadSave=true;mode="career";closeTitle();navStack=[];openTitle.inGame=true;newRace();go("home",null,true);toast("Spielstand aus Datei geladen")}catch(x){toast("Datei konnte nicht geladen werden")}};
  rd.readAsText(f)});
 /* ---------- Handy: fester Rennbildschirm ---------- */
-{const rfx=document.createElement("div");rfx.id="rfx";rfx.innerHTML='<div class="rfx-tabs" role="tablist"><button type="button" data-rt="tk">Taktik</button><button type="button" data-rt="zt">Zeiten</button><button type="button" data-rt="fk">Funk</button><button type="button" data-rt="bx">Box</button></div><div class="rfx-pane" id="rfxp"><div class="rfx-tk" data-p="tk"></div><div data-p="zt"></div><div data-p="fk"></div><div data-p="bx"></div></div>';document.body.append(rfx);const pane=$("#rfxp"),slot=k=>pane.querySelector(`[data-p=${k}]`);const ph=new Map();let on=false,tab="tk";try{tab=localStorage.getItem("boxenfunk-rtab")||"tk"}catch(e){}
+{const rfx=document.createElement("div");rfx.id="rfx";rfx.innerHTML='<div class="rfx-tabs" role="tablist"><button type="button" data-rt="tk">Taktik</button><button type="button" data-rt="zt">Zeiten</button><button type="button" data-rt="fa">Fahrer</button><button type="button" data-rt="fk">Funk</button><button type="button" data-rt="bx">Box</button></div><div class="rfx-pane" id="rfxp"><div class="rfx-tk" data-p="tk"></div><div data-p="zt"></div><div data-p="fa"></div><div data-p="fk"></div><div data-p="bx"></div></div>';document.body.append(rfx);const pane=$("#rfxp"),slot=k=>pane.querySelector(`[data-p=${k}]`);const ph=new Map();let on=false,tab="tk";try{tab=localStorage.getItem("boxenfunk-rtab")||"tk"}catch(e){}
  const bar=document.createElement("div");bar.className="rfx-bar";rfx.prepend(bar);
- const parts=()=>[[$("#fig"),rfx,0],[$("#fig .ctrl"),bar,1],[$("#cams"),bar,1],[$("#cockpit"),rfx,2],[$("#row2"),slot("tk")],[$("#row3"),slot("tk")],[$("#board").closest(".panel"),slot("zt")],[$("#mine"),slot("fk")],[$("#tick").closest(".panel"),slot("fk")],[$("#pitfig").closest(".panel"),slot("bx")]];
+ const parts=()=>[[$("#k-race"),rfx,0],[$("#fig"),rfx,0],[$("#fig .ctrl"),bar,1],[$("#cams"),bar,1],[$("#cockpit"),rfx,2],[$("#row2"),slot("tk")],[$("#row3"),slot("tk")],[$("#board").closest(".panel"),slot("zt")],[$("#mine"),slot("fa")],[$("#tick").closest(".panel"),slot("fk")],[$("#pitfig").closest(".panel"),slot("bx")]];
  const setTab=t=>{tab=t;rfx.querySelectorAll("[data-rt]").forEach(b=>b.setAttribute("aria-selected",b.dataset.rt===t));pane.querySelectorAll("[data-p]").forEach(d=>d.classList.toggle("on",d.dataset.p===t));pane.scrollTop=0};
  const enter=()=>{const tabs=rfx.firstElementChild;for(const [el,par,top] of parts()){if(!el)continue;const c=document.createComment("rfx");el.before(c);ph.set(el,c);if(par===rfx)rfx.insertBefore(el,top?rfx.querySelector(".rfx-tabs"):bar);else par.append(el)}let zu=false;try{zu=localStorage.getItem("boxenfunk-rzu")==="1"}catch(x){}pane.hidden=zu;if(zu)rfx.querySelectorAll("[data-rt]").forEach(x=>x.setAttribute("aria-selected",false));else setTab(tab);document.body.classList.add("rfix");on=true};
  const leave=()=>{for(const [el,c] of ph){c.replaceWith(el)}ph.clear();document.body.classList.remove("rfix");on=false;$("#fig").scrollIntoView({block:"start"})};
  rfx.addEventListener("click",e=>{const b=e.target.closest("[data-rt]");if(!b)return;e.stopPropagation();const z=b.dataset.rt===tab&&!pane.hidden;pane.hidden=z;if(z)rfx.querySelectorAll("[data-rt]").forEach(x=>x.setAttribute("aria-selected",false));else setTab(b.dataset.rt);try{localStorage.setItem("boxenfunk-rtab",b.dataset.rt);localStorage.setItem("boxenfunk-rzu",z?"1":"0")}catch(x){}});
  const mq=matchMedia("(max-width:1000px)"),mqL=matchMedia("(orientation:landscape) and (max-height:520px)");
  const tb=document.querySelector(".tabbar"),rs=document.documentElement.style;const meas=()=>{if(tb&&tb.offsetHeight&&getComputedStyle(tb).position==="fixed")rs.setProperty("--tabH",Math.ceil(innerHeight-tb.getBoundingClientRect().top)+"px");const hd=document.querySelector("header.top");if(hd&&on)rs.setProperty("--hdrH",Math.ceil(hd.getBoundingClientRect().bottom)+"px")};
- setInterval(()=>{meas();const want=mq.matches&&!mqL.matches&&nav==="race"&&sub.race==="live"&&["intro","lights","race","quali"].includes(state)&&!$("#title").classList.contains("on");if(want&&!on)enter();else if(!want&&on)leave()},250)}
+ setInterval(()=>{meas();const want=mq.matches&&!mqL.matches&&nav==="race"&&sub.race==="live"&&["grid","intro","lights","race","quali"].includes(state)&&!$("#title").classList.contains("on");if(want&&!on)enter();else if(!want&&on)leave()},250)}
 /* ---------- Handy: Platz für die Strecke ---------- */
 {const ck=$("#cockpit"),fb=$("#cfold"),hd=document.querySelector("header.top"),rt=document.documentElement.style;
  let fold=null;try{fold=localStorage.getItem("boxenfunk-cfold")}catch(e){}
