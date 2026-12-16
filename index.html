@@ -2075,7 +2075,7 @@ function frame(now){const rdt=Math.min(.1,(now-lastT)/1000);lastT=now;
  if(state==="intro"){introT+=rdt;if(introT>7.5)beginLights()}
  if(state==="lights"){lightsT+=rdt;if(lightsT>lightsOut){state="race";{const p0=[...cars].sort((a,b)=>a.grid-b.grid)[0];setTimeout(()=>{rec.ev.unshift({t:BASE/18*2.4,id:p0.id,id2:null,txt:"Der Start",pr:6})})}reactT0=now;const me=cars.find(c=>c.player);reactWait=!!me&&me.react>=99;say("Lichter aus, los geht's!","")}}
  if(reactWait&&now-reactT0>1000)reactTap(true);
- if(state==="quali"&&speed>0&&quali){let s=rdt*BASE/22;while(s>0&&state==="quali"){const d=Math.min(s,.25);qualiStep(d);s-=d}}
+ if(state==="quali"&&speed>0&&quali){let s=rdt*BASE/22*Math.min(speed,40);while(s>0&&state==="quali"){const d=Math.min(s,.25);qualiStep(d);s-=d}}
  if(replay)replayStep(rdt);
  else if(state==="race"&&speed>=999){const t0=performance.now();while(state==="race"&&performance.now()-t0<30){if(card)resolveCard(card.def,true);if(reactWait)reactTap(true);step(.25);recSnap()}}
  else if((state==="race"||state==="cool")&&speed>0){let rate=speed*BASE/18;const me=cars.find(c=>c.player);if(me&&me.pit&&$("#slow").checked)rate=Math.min(rate,me.pit.ph==="stop"?1:2.5);if(card)rate=Math.min(rate,BASE/10);if(reactWait)rate=1;
