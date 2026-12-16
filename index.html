@@ -1705,7 +1705,7 @@ function sprTint(S,k,col,v){const key=col+"|"+(v?v.p+v.c2:"");if(S.c[key])return
  g.globalCompositeOperation="multiply";g.drawImage(S.b,0,0);g.globalCompositeOperation="destination-in";g.drawImage(S.m,0,0);
  const f=document.createElement("canvas");f.width=W;f.height=H;const fg=f.getContext("2d");fg.drawImage(S.b,0,0);fg.drawImage(c,0,0);S.c[key]=f;S.n++;return f}
 /* Schauraumbilder der Klassen (img/klassen): <canvas class=klimg data-k=… data-c=…> wird in Teamfarbe gemalt, fehlt das Bild, bleibt es versteckt. */
-const KLI={},ILLUP={motor:"motor"}; /* weitere: aero:"aero",crew:"boxencrew",rel:"zuverlaessigkeit", sobald die Bilder da sind */
+const KLI={},ILLUP={motor:"motor",aero:"aero",crew:"boxencrew",rel:"zuverlaessigkeit"};
 function klPaint(cv){const k=cv.dataset.k,col=cv.dataset.c||"#e1251b";if(!SPRF[k])return;const S=KLI[k];
  if(S===undefined){KLI[k]=null;const im=new Image(),all=()=>document.querySelectorAll(`canvas.klimg[data-k=${k}]`);im.onload=()=>{try{KLI[k]=sprPrep(im,900)}catch(e){KLI[k]=false}all().forEach(klPaint)};im.onerror=()=>{KLI[k]=false};im.src=`img/klassen/${SPRF[k]}.png`;return}
  if(!S||cv.dataset.p===col)return;const T=sprTint(S,k,col,null);cv.width=T.width;cv.height=T.height;const g=cv.getContext("2d");g.clearRect(0,0,T.width,T.height);g.drawImage(T,0,0);cv.dataset.p=col;cv.hidden=false;if(cv.parentNode&&cv.parentNode.classList.contains("klw"))cv.parentNode.hidden=false}

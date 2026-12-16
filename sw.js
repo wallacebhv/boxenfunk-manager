@@ -1,5 +1,5 @@
 // Boxenfunk Manager Offline-Speicher. Bei jeder neuen Spielversion VERSION erhöhen.
-const VERSION = 'v11';
+const VERSION = 'v12';
 const CACHE = 'boxenfunk-' + VERSION;
 const CORE = ['./', './index.html', './manifest.webmanifest'];
 const BILDER = [
@@ -28,7 +28,10 @@ const BILDER = [
   './img/boden/rasen.jpg',
   './img/boden/sand.jpg',
   './img/boden/stadt.jpg',
+  './img/illus/aero.png',
+  './img/illus/boxencrew.png',
   './img/illus/motor.png',
+  './img/illus/zuverlaessigkeit.png',
   './img/klassen/formel-nachwuchs.png',
   './img/klassen/gt.png',
   './img/klassen/kart.png',
