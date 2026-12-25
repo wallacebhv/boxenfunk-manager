@@ -250,9 +250,6 @@ details.info b{color:inherit;font-weight:700}details.info{display:block;max-widt
 .tipbox{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));width:min(520px,calc(100vw - 24px));z-index:65;background:#192f44;color:#eef0f2;border-radius:14px;padding:14px 16px;box-shadow:0 14px 40px rgba(0,0,0,.45);border:1px solid #2a4f72}.tipbox h4{margin:0 0 6px;font-size:16px}.tipbox p{margin:0 0 10px;font-size:14px;line-height:1.45}.tipbox button{background:var(--red);color:var(--onacc);border:0;border-radius:10px;padding:8px 16px;font-weight:700;cursor:pointer}
 .todo{display:grid;gap:8px;margin:12px 0}.todo button{display:flex;align-items:center;gap:10px;text-align:left;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--yel);border-radius:12px;padding:10px 12px;font:600 15px "Exo 2";color:var(--ink);cursor:pointer}.todo button span{font-size:22px}.todo button small{display:block;color:var(--mute);font-weight:400;font-size:13px}.todo button::after{content:"›";margin-left:auto;font-size:22px;color:var(--mute)}
 .trl{margin:0;font-size:14px}.dstat{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.dstat>span{background:var(--bg);border-radius:8px;padding:4px 8px;font-size:12px;color:var(--mute);display:flex;flex-direction:column;align-items:center;min-width:54px}.dstat b{font-size:16px;color:var(--ink)}.dstat .dform{background:none;flex-direction:row;gap:6px}
-.tour{position:fixed;inset:0;z-index:70;background:rgba(4,16,36,.62)}.tour[hidden]{display:none}.tourc{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom,0px));width:min(480px,calc(100vw - 24px));z-index:75;background:var(--panel);color:var(--ink);border-radius:16px;padding:16px 18px;box-shadow:0 18px 50px rgba(0,0,0,.5);border-top:6px solid var(--red)}
-.tourc h4{margin:0 0 6px;font-size:19px}.tourc p{margin:0 0 12px;font-size:15px;line-height:1.45}.tourc .tb{display:flex;gap:8px;align-items:center}.tourc .tb small{margin-right:auto;color:var(--mute)}.tourc button{border-radius:10px;padding:9px 16px;font-weight:700;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--ink)}.tourc button.pri{background:var(--red);color:var(--onacc);border-color:var(--red)}
-body.touring .tabbar,body.touring header.top{z-index:72}.tourhl{outline:3px solid var(--yel)!important;outline-offset:2px;border-radius:12px;animation:tpulse 1.2s ease-in-out infinite}@keyframes tpulse{50%{outline-color:#fff}}
 .helms{display:grid;grid-template-columns:1fr 1fr;gap:6px}.helms.one{grid-template-columns:1fr}
 .hbtn{display:flex;align-items:center;gap:7px;min-height:48px;padding:3px 8px;border:2px solid var(--line);border-radius:11px;background:var(--panel);color:var(--ink);text-align:left;cursor:pointer;font:inherit;min-width:0}
 .hbtn[aria-pressed=true]{border-color:var(--red);box-shadow:0 0 0 3px rgba(225,37,27,.18)}
@@ -727,7 +724,6 @@ html body.rfix #rfx .cap{top:8px;font-size:12px}html body.rfix #rfx .hud{left:8p
 /* Fenster */
 .modal{background:rgba(4,11,20,.74)}.res{background:var(--panel);border:1px solid #6c9ebd;border-radius:18px}.res h2{font-size:25px}
 .qmenu,.tipbox{background:#12283d;border-color:#3d6b8a}.qmenu button:hover,.qmenu button:focus-visible{background:#1b3c52}
-.tourc{background:#12283d;border:1px solid #6c9ebd;border-top:4px solid var(--red)}.tourc h4{font:400 18px "Russo One",sans-serif}
 .splash{background:radial-gradient(ellipse at 50% 40%,#17436b,#081120 70%)}.splash b{font-family:"Russo One",sans-serif;font-weight:400}.splash b span{color:var(--red);font-family:"Exo 2",sans-serif}
 .warn{background:#3a1a22;border-color:var(--bad)}
 @media(min-width:1001px){.left>.stage{order:-1}.gpr{display:none}#k-race .khint{display:none}#v-race .backbar{margin-bottom:6px}#v-race .vin{padding-top:10px;max-width:1640px}#v-race .ktabs{margin-bottom:0}.racegrid{padding-top:12px}}
@@ -811,6 +807,18 @@ body.img-erg .res .pd::after{content:"";height:10.5%;flex:none}
 @media(max-width:600px){body.img-erg .res .podium{aspect-ratio:4/3;padding:0 6%}.pd .pn{font-size:13px}}
 .klw canvas.klimg{filter:drop-shadow(0 14px 14px rgba(0,0,0,.45))}
 .up img.upi{width:60px;height:60px}
+/* Tutorial mit Toni Funk */
+.tour{position:fixed;inset:0;z-index:70;background:linear-gradient(180deg,rgba(4,12,22,0) 35%,rgba(4,12,22,.82) 78%)}.tour[hidden]{display:none}
+.tourc{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(88px + env(safe-area-inset-bottom,0px));width:min(620px,calc(100vw - 20px));z-index:75;display:flex;align-items:flex-end;color:var(--ink)}
+.tourf{flex:none;width:200px;height:250px;object-fit:contain;object-position:50% 100%;margin-right:-14px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.6));pointer-events:none}
+.tourb{position:relative;flex:1;min-width:0;background:#12283d;border:1px solid #6c9ebd;border-top:4px solid var(--red);border-radius:10px;padding:14px 16px;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.tourn{display:block;color:var(--yel);font-weight:700;font-size:13px;margin-bottom:4px}
+.tourb h4{margin:0 0 6px;font:400 19px "Russo One",sans-serif}.tourb p{margin:0 0 12px;font-size:16px;line-height:1.4}
+.tourb .tb{display:flex;gap:8px;justify-content:flex-end}.tourb button{min-height:44px;font-family:"Exo 2",sans-serif;font-size:15px;border-radius:10px;padding:8px 18px;font-weight:700;cursor:pointer;border:1px solid var(--line);background:none;color:var(--ink)}.tourb button.pri{background:var(--red);color:var(--onacc);border-color:var(--red)}
+@media(max-width:600px){.tourc{display:block}.tourf{display:block;width:150px;height:150px;margin:0 0 -6px 6px;object-position:0 100%}.tourb p{font-size:15px}}
+@media(max-width:600px) and (max-height:700px){.tourf{width:105px;height:105px;margin:0 6px -6px auto;transform:scaleX(-1)}}
+@media(max-height:560px){.tourc{bottom:8px;display:flex}.tourf{width:120px;height:150px;margin:0}}
+.tourhl{outline:3px solid var(--yel)!important;outline-offset:2px;border-radius:12px;animation:tpulse 1.2s ease-in-out infinite}@keyframes tpulse{50%{outline-color:#fff}}
 </style></head><body>
 <div id=splash class=splash role=button tabindex=0 aria-label="Wallace Simulations, tippen zum Überspringen"><svg class=wsm viewBox="0 0 120 120" aria-hidden=true><defs><linearGradient id=wsg x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color="#ffd21f"/><stop offset=1 stop-color="#ff8a1f"/></linearGradient></defs><rect x=6 y=6 width=108 height=108 rx=26 fill="#14161a" stroke="url(#wsg)" stroke-width=5 /><path d="M24 36l14 50 12-34 10 34 12-34 10 34 14-50" fill=none stroke="url(#wsg)" stroke-width=9 stroke-linejoin=round stroke-linecap=round /><path d="M18 98h30M56 98h22M86 98h16" stroke="#ffd21f" stroke-width=4 stroke-linecap=round opacity=.55 /></svg><b>WALLACE<span>SIMULATIONS</span></b><small>Tippen zum Überspringen</small></div>
 <header class="top" id="topbar"><div class="tin2">
@@ -824,7 +832,7 @@ body.img-erg .res .pd::after{content:"";height:10.5%;flex:none}
  <button role="menuitem" data-qmgo="more:rules">📖 Regeln</button>
  <button role="menuitem" data-qmgo="more:saves">💾 Spielstände</button><button data-qmgo="team:office">🏆 Sponsor &amp; Erfolge</button>
  <button role="menuitem" data-qmgo="table:st">📊 Statistik</button>
- <button role="menuitem" data-tour="start">🎓 Einführung ansehen</button><button role="menuitem" data-fs>⛶ Vollbild an/aus</button>
+ <button role="menuitem" data-tour="start">🎓 Tutorial ansehen</button><button role="menuitem" data-fs>⛶ Vollbild an/aus</button>
  <hr>
  <button role="menuitem" data-title>🏠 Hauptmenü</button>
 </div>
@@ -1671,16 +1679,26 @@ const tip=k=>`<button class=tip data-tip=${k} aria-label="Erklärung: ${TIPS[k][
 function showTip(k){const T=TIPS[k];if(!T)return;let el=$("#tipbox");if(!el){el=document.createElement("div");el.id="tipbox";el.className="tipbox";el.setAttribute("role","dialog");document.body.append(el)}el.innerHTML=`<h4>ⓘ ${T[0]}</h4><p>${T[1]}</p><button data-tipclose>Verstanden</button>`;el.hidden=false}
 let introSeen={};try{introSeen=JSON.parse(localStorage.getItem("boxenfunk-intro")||"{}")}catch(e){}
 function wrapIntro(el,key){const f=el&&el.firstElementChild;if(!f||!f.matches("p.note"))return;const d=document.createElement("details");d.className="info";d.open=!introSeen[key];d.innerHTML=`<summary>ⓘ So funktioniert's</summary>`;f.replaceWith(d);f.className="";d.append(f);if(!introSeen[key]){introSeen[key]=1;try{localStorage.setItem("boxenfunk-intro",JSON.stringify(introSeen))}catch(e){}}}
-const TOUR=[[null,"Willkommen, Teamchef! 🏁","Du führst einen Rennstall mit zwei Autos. Deine Fahrer fahren selbst, du triffst die Entscheidungen. Diese kurze Tour zeigt dir in 6 Schritten, wo du was findest."],
- [".tabbar [data-nav=team]","Team","Hier sind deine beiden Fahrer. Nach jedem Rennen sammeln sie XP, mit Entwicklungspunkten verbesserst du ihre Werte. Im Büro findest du Erfolge und Spielstände."],
- [".tabbar [data-nav=race]","Rennen","Vor dem Start kannst du das Setup anpassen (musst du aber nicht) und das Qualifying fahren. Im Rennen wechselst du mit den zwei Helmen zwischen deinen Fahrern und gibst Tempo, Box, Boost und Stallorder vor."],
- [".tabbar [data-nav=table]","Wertung","Fahrer- und Teamwertung. Die Top 3 der Teamwertung steigen am Saisonende in die nächste Klasse auf, vom Kart bis in die Formel-Königsklasse."],
- [".tabbar [data-nav=market]","Markt","Neue Fahrer verpflichten, das Auto in der Garage verbessern und die Fabrik ausbauen. Geld bekommst du für Platzierungen, Sponsor-Ziele und Erfolge."],
- ["#gearb","Einstellungen und Hilfe","Unter ⚙ stellst du zum Beispiel „Nur managen“, Grafik und Namen ein. Im ☰ findest du Regeln, Speichern und das Hauptmenü. Die blauen ⓘ erklären dir überall das Wichtigste. Viel Erfolg!"]];
-let tourI=-1;function tourShow(i){document.querySelectorAll(".tourhl").forEach(x=>x.classList.remove("tourhl"));tourI=i;let o=$("#tour");if(!o){o=document.createElement("div");o.id="tour";o.className="tour";o.innerHTML=`<div class=tourc role=dialog aria-modal=true></div>`;document.body.append(o)}
- if(i<0||i>=TOUR.length){o.hidden=true;document.body.classList.remove("touring");try{localStorage.setItem("boxenfunk-tour","1")}catch(e){}return}
- const [sel,h,t]=TOUR[i];o.hidden=false;document.body.classList.add("touring");const tg=sel&&$(sel);if(tg)tg.classList.add("tourhl");
- o.firstChild.innerHTML=`<h4>${h}</h4><p>${t}</p><div class=tb><small>${i+1} / ${TOUR.length}</small>${i<TOUR.length-1?`<button data-tour=skip>Überspringen</button><button class=pri data-tour=next>Weiter</button>`:`<button class=pri data-tour=end>Los geht's!</button>`}</div>`}
+/* ===== Tutorial mit Toni Funk ===== */
+/* [Bereich, Reiter, Markierung, Überschrift, Text, Pose] */
+const TOUR=[["home","",null,"Hallo, Teamchef!","Ich bin <b>Toni Funk</b>, dein Sportdirektor. Du führst einen Rennstall mit zwei Autos. Fahren können die beiden selbst, du triffst die Entscheidungen. Ich zeige dir kurz alles.",1],
+ ["home","","#v-home .hero","Dein nächstes Rennen","Hier siehst du, wo es als Nächstes hingeht. Mit <b>Zum Rennen</b> geht es direkt an die Strecke. Darunter stehen Tipps, was gerade sinnvoll ist.",1],
+ ["team","drv","#k-team [data-sub=drv]","Deine zwei Fahrer","Nach jedem Rennen sammeln sie XP. Mit den <b>Entwicklungspunkten</b> machst du sie besser. Tempo zählt dabei am meisten.",1],
+ ["team","office","#k-team [data-sub=office]","Geld vom Sponsor","Such dir hier zuerst einen <b>Hauptsponsor</b> aus. Er zahlt für jedes Rennen. Für den Anfang ist der sichere Vertrag eine gute Wahl.",1],
+ ["market","gar","#k-market [data-sub=gar]","Garage und Fabrik","Neue Teile machen beide Autos sofort schneller. Steigst du auf, gibt es ein neues Auto und du fängst bei den Teilen neu an. Die <b>Fabrik</b> weiter unten bleibt dir immer.",1],
+ ["race","setup","#k-race [data-sub=setup]","Vor dem Rennen","Unter <b>Setup</b> holst du mit dem Feedback der Fahrer ein paar Zehntel. Im <b>Qualifying</b> geht es um den Startplatz. Beides ist freiwillig.",1],
+ ["race","live","#v-race","Im Rennen","Jetzt bist du am Boxenfunk! Mit den zwei <b>Helmen</b> wechselst du den Fahrer. Dann gibst du Tempo, Boxenstopp und Boost vor. Geht es dir zu schnell, stell das Tempo auf 1×.",1],
+ ["table","tt","#k-table [data-sub=tt]","Auf- und Abstieg","Am Saisonende zählt die <b>Teamwertung</b>. Die Top 3 steigen auf, vom Kart bis in die Königsklasse. Nur der letzte Platz steigt ab, im Kart kann dir das nicht passieren.",1],
+ ["home","",null,"Los geht’s!","Mehr musst du nicht wissen. Das kleine <b>ⓘ</b> erklärt dir überall die Einzelheiten, und im Menü <b>☰</b> kannst du mich jederzeit wieder rufen. Viel Erfolg!",2]];
+let tourI=-1;
+function tourMark(sel){document.querySelectorAll(".tourhl").forEach(x=>x.classList.remove("tourhl"));const L=sel?[...document.querySelectorAll(sel)].filter(x=>x.offsetParent&&!x.closest(".tabbar")):[];if(L[0])L[0].classList.add("tourhl");return L[0]}
+function tourShow(i){let o=$("#tour");if(!o){o=document.createElement("div");o.id="tour";o.className="tour";o.innerHTML=`<div class=tourc role=dialog aria-modal=true aria-label="Tutorial"></div>`;document.body.append(o)}
+ if(i<0||i>=TOUR.length){tourI=-1;tourMark();o.hidden=true;document.body.classList.remove("touring");try{localStorage.setItem("boxenfunk-tour","1")}catch(e){}if(nav!=="home")go("home");return}
+ tourI=i;const [n,sb,sel,h,t,p]=TOUR[i],ok=sb&&NAV[n].some(x=>x[0]===sb);
+ if(nav!==n||(ok&&sub[n]!==sb))go(n,ok?sb:undefined,true);
+ o.hidden=false;document.body.classList.add("touring");
+ o.firstChild.innerHTML=`<img class=tourf src="img/tutorial/toni-${p}.webp" alt="" onerror="this.remove()"><div class=tourb><small class=tourn>Toni Funk · ${i+1}/${TOUR.length}</small><h4>${h}</h4><p>${t}</p><div class=tb>${i<TOUR.length-1?`<button data-tour=skip>Überspringen</button><button class=pri data-tour=next>Weiter</button>`:`<button class=pri data-tour=end>Los geht’s</button>`}</div></div>`;
+ requestAnimationFrame(()=>{if(tourI!==i)return;tourMark(sel);window.scrollTo(0,0);const b=o.querySelector(".pri");if(b)b.focus({preventScroll:true})})}
 function maybeTour(){let done=false;try{done=localStorage.getItem("boxenfunk-tour")==="1"}catch(e){}if(!done&&career&&career.races===0&&tourI<0&&mode==="career")setTimeout(()=>{if(!$("#title").classList.contains("on"))tourShow(0)},400)}
 function spTeams(){return Math.round(CLASSES[career.cls].field/2)}
 function spGen(){const T=CLASSES[career.cls].tier,n=spTeams(),nm=[...SPN].sort(()=>rnd()-.5),R=x=>Math.round(x*T/100)*100;
