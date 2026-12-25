@@ -136,9 +136,11 @@ const BILDER = [
   './img/wappen/wwo.webp'
 ];
 
+// Beim Update immer frisch laden, nie alte Dateien aus dem Browser-Zwischenspeicher übernehmen.
+const neu = u => new Request(u, {cache: 'reload'});
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE).then(() =>
-    Promise.all(BILDER.map(u => c.add(u).catch(() => {})))))
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE.map(neu)).then(() =>
+    Promise.all(BILDER.map(u => c.add(neu(u)).catch(() => {})))))
     .then(() => self.skipWaiting()));
 });
 
