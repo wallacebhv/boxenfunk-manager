@@ -34,14 +34,30 @@ const SKY = {
   gl_FragColor=vec4(c,1.);}`
 };
 
+/* Gemalter Horizont (img/szenerie/): Ring um die Kamera vor dem berechneten Himmel, oben weich ausgeblendet */
+const HOR = {
+  vertexShader: "varying vec3 d;void main(){d=position;vec4 p=projectionMatrix*vec4(mat3(viewMatrix)*position,1.);gl_Position=vec4(p.xy,p.w*.99999,p.w);}",
+  fragmentShader: `varying vec3 d;uniform sampler2D day,ngt;uniform float dark,dusk,wet,tint;uniform vec3 sun,hcol;
+  void main(){vec3 n=normalize(d);float el=asin(clamp(n.y,-1.,1.)),a=atan(n.z,n.x)/6.2831853+.5;
+  vec3 c=vec3(0.);
+  if(dark<.99){c=texture2D(day,vec2(a*4.,clamp(.07+el*1.35,0.,1.))).rgb;float land=smoothstep(.12,.05,el),l=dot(c,vec3(.3,.6,.1));
+   c=mix(c,hcol*(.35+l*1.1),land*tint);c=mix(c,vec3(l)*vec3(1.45,.74,.40)+vec3(.14,.015,.0),dusk*.85);c=mix(c,vec3(l)*vec3(.72,.77,.84),wet*.85);
+   float sd=max(0.,dot(n,normalize(sun)));c+=(1.-wet)*(1.-land)*(vec3(1.,.9,.7)*pow(sd,900.)*6.+mix(vec3(1.,.95,.8),vec3(1.,.5,.2),dusk)*pow(sd,7.)*.22);}
+  if(dark>.01){vec3 g=texture2D(ngt,vec2(a*2.+.5,clamp(.1+el*.78,0.,1.))).rgb*1.5;g=mix(g,vec3(dot(g,vec3(.33)))*vec3(.8,.95,1.2),wet*.4);c=mix(c,g,dark);}
+  gl_FragColor=vec4(c,mix(smoothstep(.66,.36,el),smoothstep(.95,.45,el),dark)*smoothstep(-.14,-.08,el));
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+  }`
+};
+
 export function create(cv, opt = {}) {
   const R = new T.WebGLRenderer({canvas: cv, antialias: opt.level !== "low", powerPreference: "high-performance"});
   R.outputColorSpace = T.SRGBColorSpace; R.toneMapping = T.NeutralToneMapping; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap;
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(45, 1, .06, 420), hemi = new T.HemisphereLight("#cfe6ff", "#6a7a55", 1), sunL = new T.DirectionalLight("#fff2d8", 3), fill = new T.DirectionalLight("#9fc8ff", 0);
   scene.add(hemi, sunL, sunL.target, fill, fill.target); sunL.castShadow = true; scene.fog = new T.Fog("#bcd8ec", 40, 190);
-  const hi = opt.level === "high"; sunL.shadow.mapSize.set(hi ? 2048 : 1024, hi ? 2048 : 1024); sunL.shadow.bias = -.0006; sunL.shadow.normalBias = .02;
+  const hi = opt.level === "high"; sunL.shadow.mapSize.set(hi ? 2048 : 1536, hi ? 2048 : 1536); sunL.shadow.bias = -.0006; sunL.shadow.normalBias = .02;
   const uni = {time: {value: 0}, night: {value: 0}, wet: {value: 0}, cheer: {value: .3}};
-  let W = 1, H = 1, trk = null, world = null, cars = null, carKey = "", hgt = () => 0;
+  let qual = 1, dprW = 1, W = 1, H = 1, trk = null, world = null, cars = null, carKey = "", hgt = () => 0;
 
   /* ---------- Himmel ---------- */
   const skyRT = new T.WebGLRenderTarget(hi ? 2048 : 1024, hi ? 1024 : 512, {type: T.HalfFloatType, wrapS: T.RepeatWrapping}); skyRT.texture.mapping = T.EquirectangularReflectionMapping;
@@ -49,10 +65,18 @@ export function create(cv, opt = {}) {
   const skyScene = new T.Scene(), skyCam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1), sq = new T.Mesh(new T.PlaneGeometry(2, 2), skyMat); sq.frustumCulled = false; skyScene.add(sq);
   const pm = new T.PMREMGenerator(R); let env = null, skyKey = "";
   const sunDir = new T.Vector3();
+  // Bilder aus img/szenerie/: fehlt eines, bleibt alles wie berechnet
+  const pic = {}, picLoad = (n, f) => { if (!opt.img) return; new T.TextureLoader().load(opt.img + n, t => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = Math.min(hi ? 8 : 4, R.capabilities.getMaxAnisotropy()); f(t); t.needsUpdate = true; }, undefined, () => {}); };
+  const horMat = new T.ShaderMaterial({...HOR, side: T.BackSide, transparent: true, depthWrite: false, uniforms: {day: {value: null}, ngt: {value: null}, dark: {value: 0}, dusk: {value: 0}, wet: {value: 0}, tint: {value: 0}, sun: {value: sunDir}, hcol: {value: new T.Color()}}});
+  const horM = new T.Mesh(new T.SphereGeometry(1, 48, 24), horMat); horM.frustumCulled = false; horM.renderOrder = -100; horM.visible = false; scene.add(horM);
+  for (const [n, k] of [["horizont-tag.jpg", "day"], ["horizont-nacht.jpg", "ngt"]]) picLoad(n, t => { t.wrapS = T.MirroredRepeatWrapping; t.generateMipmaps = false; t.minFilter = T.LinearFilter; horMat.uniforms[k].value = t; horM.visible = !!(horMat.uniforms.day.value && horMat.uniforms.ngt.value); });
+  const crowdM = new T.MeshLambertMaterial({side: T.DoubleSide, color: "#d8dde2"}); crowdM.visible = false;
+  picLoad("publikum.jpg", t => { t.wrapS = T.RepeatWrapping; crowdM.map = t; crowdM.visible = true; crowdM.needsUpdate = true; });
   function sky(dark, dusk, wet) {
     const k = [dark, dusk, wet].map(v => Math.round(v * 14)).join() + (trk && trk.key); if (k === skyKey) return; skyKey = k;
     const u = skyMat.uniforms; u.dark.value = dark; u.dusk.value = dusk; u.wet.value = wet; sunDir.set(-.55, lerp(.8, .22, Math.max(dusk, 0)), .5).normalize(); u.sun.value.copy(sunDir);
     const city = trk.sc === "city"; u.hill.value = {forest: 1.5, desert: .55, dunes: .4, city: .8, kart: .7}[trk.sc] || 1; u.hcol.value.set(city ? "#6d7f92" : trk.g[1]);
+    const h = horMat.uniforms; h.dark.value = dark; h.dusk.value = dusk; h.wet.value = wet; h.hcol.value.copy(u.hcol.value); h.tint.value = {forest: .15, desert: .85, dunes: .8, city: .55, kart: .1}[trk.sc] ?? .25;
     R.setRenderTarget(skyRT); const tm = R.toneMapping; R.toneMapping = T.NoToneMapping; R.render(skyScene, skyCam); R.toneMapping = tm; R.setRenderTarget(null);
     scene.background = skyRT.texture; const e = pm.fromEquirectangular(skyRT.texture); if (env) env.dispose(); env = e; scene.environment = env.texture; scene.environmentIntensity = lerp(.55, .75, dark);
     const f = col("#a9cbe4").lerp(col("#e8a77f"), dusk).lerp(col("#8e9aa6"), wet * .8).lerp(col("#0a1730"), dark); scene.fog.color.copy(f); scene.fog.near = lerp(45, 16, wet); scene.fog.far = lerp(210, 95, wet);
@@ -64,7 +88,7 @@ export function create(cv, opt = {}) {
 
   /* ---------- Material-Helfer ---------- */
   const lam = o => new T.MeshLambertMaterial(o), std = o => new T.MeshStandardMaterial(o);
-  const tex = (c, rx, ry, srgb = true) => { const t = new T.CanvasTexture(c); t.wrapS = rx ? T.RepeatWrapping : T.ClampToEdgeWrapping; t.wrapT = ry ? T.RepeatWrapping : T.ClampToEdgeWrapping; t.anisotropy = Math.min(hi ? 12 : 6, R.capabilities.getMaxAnisotropy()); if (srgb) t.colorSpace = T.SRGBColorSpace; return t; };
+  const tex = (c, rx, ry, srgb = true) => { const t = new T.CanvasTexture(c); t.wrapS = rx ? T.RepeatWrapping : T.ClampToEdgeWrapping; t.wrapT = ry ? T.RepeatWrapping : T.ClampToEdgeWrapping; t.anisotropy = Math.min(hi ? 16 : 8, R.capabilities.getMaxAnisotropy()); if (srgb) t.colorSpace = T.SRGBColorSpace; return t; };
   const noiseTex = (() => { const c = canvas(256, 256), g = c.getContext("2d"), r = rng(5); g.fillStyle = "#808080"; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 5200; i++) { const v = r() < .5 ? 0 : 255; g.fillStyle = `rgba(${v},${v},${v},${.03 + r() * .1})`; const s = 1 + r() * 3; g.fillRect(r() * 256, r() * 256, s, s * (1 + r() * 2)); } return tex(c, 1, 1, false); })();
 
   function build(d) { // komplette Strecke
@@ -157,17 +181,19 @@ export function create(cv, opt = {}) {
 
     /* Tribünen */
     const person = [], frames = [], SM = [];
-    const stand = (f, l, len, main) => { const q = F(f, l), out = Math.sign(l), rows = main ? 9 : 7, dep = .17, rise = .105, i0 = Math.round(fr(f) * N); for (const [u, w] of [[-len / 2, 0], [len / 2, 0], [0, 0], [-len / 2, rows * dep], [len / 2, rows * dep], [0, rows * dep]]) { const c = Math.cos(q.a), s = Math.sin(q.a), x = q.x + c * u - s * w * out, z = q.z + s * u + c * w * out; if (near(x, z, null, 1.12)) return false; }
+    const crowdG = []; const stand = (f, l, len, main) => { const q = F(f, l), out = Math.sign(l), rows = main ? 9 : 7, dep = .17, rise = .105, i0 = Math.round(fr(f) * N); for (const [u, w] of [[-len / 2, 0], [len / 2, 0], [0, 0], [-len / 2, rows * dep], [len / 2, rows * dep], [0, rows * dep]]) { const c = Math.cos(q.a), s = Math.sin(q.a), x = q.x + c * u - s * w * out, z = q.z + s * u + c * w * out; if (near(x, z, null, 1.12)) return false; }
       const y = hgt(q.x, q.z), g = [], a = -q.a, back = rows * dep;
       for (let k = 0; k < rows; k++) g.push(paint(box(len, .3 + k * rise, dep, 0, (.3 + k * rise) / 2 - .15, (k + .5) * dep * out), k % 2 ? "#75818d" : "#8996a3"));
       const top = .3 + rows * rise; g.push(paint(box(len, .06, .05, 0, .24, -.03 * out), main ? "#5ccbf5" : "#e9eef2"));
       for (let u = -len / 2 + .1; u <= len / 2; u += (len - .2) / Math.max(1, Math.round(len / 1.4))) { g.push(paint(bar([u, -.2, back * out], [u, top + .55, back * out], .03, 5), "#dfe6ec")); g.push(paint(bar([u, top + .55, back * out], [u, top + .43, back * .12 * out], .022, 4), "#dfe6ec")); }
       const roof = box(len + .2, .035, back * 1.12, 0, 0, 0); roof.rotateX(.14 * out).translate(0, top + .52, back * .55 * out); g.push(paint(roof, main ? "#f4f7fa" : "#d6dde4")); g.push(paint(box(len + .2, .1, .03, 0, top + .43, back * .02 * out), main ? "#0c2944" : "#e1251b")); g.push(paint(box(len, top + .2, .03, 0, (top + .2) / 2 - .15, (back + .02) * out), "#4a5563"));
       frames.push(merge(g).rotateY(a).translate(q.x, y, q.z));
+      { const n = Math.max(1, Math.round(len / 1.18)), e = .02, h0 = .36, h1 = h0 + rows * rise, pg = new T.BufferGeometry(), L = len / 2 - .04; pg.setAttribute("position", new T.Float32BufferAttribute([-L, h0, e * out, L, h0, e * out, L, h1, back * out, -L, h1, back * out], 3)); pg.setAttribute("uv", new T.Float32BufferAttribute([0, 0, n, 0, n, 1, 0, 1], 2)); pg.setAttribute("normal", new T.Float32BufferAttribute([0, .6, -.8 * out, 0, .6, -.8 * out, 0, .6, -.8 * out, 0, .6, -.8 * out], 3)); pg.setIndex([0, 1, 2, 0, 2, 3]); crowdG.push(pg.rotateY(a).translate(q.x, y, q.z)); }
       const c = Math.cos(q.a), s = Math.sin(q.a); for (let k = 0; k < rows; k++) for (let u = -len / 2 + .07; u < len / 2 - .05; u += .098) if (r() < (hi ? .9 : .62)) { const w = (k + .45) * dep * out, uu = u + (r() - .5) * .03; person.push({x: q.x + c * uu - s * w, y: y + .15 + k * rise - .0, z: q.z + s * uu + c * w, r: a + r() * .6, s: .115 + r() * .02, c: CROWD[Math.floor(r() * CROWD.length)]}); }
       nogo.push([q.x - s * back * .5 * out, q.z + c * back * .5 * out, len * .6 + .6]); SM.push({x: q.x, z: q.z, y: y + top + .6, a: q.a, len, out, back}); return true; };
     if (d.sc !== "kart") { for (let f = -.0225; f <= .0226; f += .009) { const len = .0088 * TL; stand(f, -side * 1.62, Math.min(len, 3), true); } } else for (const f of [-.012, .012]) stand(f, -side * 1.6, 2.2, true);
     { const big = [...d.corners].sort((a, b) => b.turn - a.turn).slice(0, d.sc === "kart" ? 2 : hi ? 9 : 6); for (const c of big) if (!mainOn(c.i / N)) stand(c.i / N, -c.sg * (city ? 1.15 : 2.32), 2.8, false) || stand(c.i / N, c.sg * (city ? 1.15 : 2.32), 2, false); }
+    if (crowdG.length) { const m = new T.Mesh(own(merge(crowdG)), crowdM); m.receiveShadow = true; G.add(m); }
     if (frames.length) mesh(merge(frames), lam({vertexColors: true}), {cs: 1});
     { const m = lam({vertexColors: true}); m.onBeforeCompile = s => { s.uniforms.time = uni.time; s.uniforms.cheer = uni.cheer; s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nuniform float time,cheer;").replace("#include <begin_vertex>", "#include <begin_vertex>\nfloat ph=fract(sin(dot(instanceMatrix[3].xz,vec2(12.9,78.2)))*437.5);transformed.y+=max(0.,sin(time*(5.+ph*4.)+ph*40.))*cheer*step(.35,ph)*.55;"); }; if (person.length) tiles(personGeo(), m, person, {cs: false}); }
 
@@ -233,7 +259,7 @@ export function create(cv, opt = {}) {
   const ZERO = new T.Matrix4().makeScale(0, 0, 0);
   function buildCars(d) {
     if (cars) { scene.remove(cars.G); for (const o of cars.gone) o.dispose(); } const G = new T.Group(), M = carModel(d.cls), n = d.list.length + 1, gone = [M.body, M.dark]; scene.add(G);
-    const body = {}; const paintM = (key, c) => { if (body[key]) return body[key]; const q = canvas(512, 256), g = q.getContext("2d"); g.fillStyle = c.col; g.fillRect(0, 0, 512, 256); g.save(); g.translate(256, 128); const L = 512 / 1.3; g.scale(1, 1); if (c.liv && d.livP) d.livP(g, L, L * .48, c.liv); g.restore();
+    const body = {}; const paintM = (key, c) => { if (body[key]) return body[key]; const q = canvas(1024, 512), g = q.getContext("2d"); g.scale(2, 2); g.fillStyle = c.col; g.fillRect(0, 0, 512, 256); g.save(); g.translate(256, 128); const L = 512 / 1.3; g.scale(1, 1); if (c.liv && d.livP) d.livP(g, L, L * .48, c.liv); g.restore();
       if (c.num != null) { const at = {gt: [[-.1, 0]], proto: [[-.33, .19], [.36, 0]], kart: [[.3, 0]], koenig: [[.3, 0], [-.27, 0]], fn: [[.3, 0], [-.27, 0]]}[d.cls] || [[.3, 0]], R0 = d.cls === "gt" ? 34 : d.cls === "proto" ? 20 : 17; for (const [x, z] of at) { g.save(); g.translate(256 + x * L, 128 + z * 256 / .65); g.rotate(PI / 2); g.fillStyle = "#fff"; g.beginPath(); g.arc(0, 0, R0, 0, 7); g.fill(); g.fillStyle = "#0c1420"; g.font = `900 ${R0 * 1.15}px "Russo One","Arial Black",sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(c.num, 0, R0 * .08); g.restore(); } }
       const t = tex(q); t.flipY = false; const m = new T.MeshPhysicalMaterial({map: t, roughness: .32, metalness: .12, clearcoat: hi ? 1 : 0, clearcoatRoughness: .08, envMapIntensity: 1.25}); if (!hi) m.roughness = .26; gone.push(t, m); return body[key] = m; };
     const bodies = d.list.map(c => { const m = new T.Mesh(M.body, paintM([c.col, c.num, c.liv && c.liv.p + c.liv.c2].join("|"), c)); m.castShadow = m.receiveShadow = true; m.matrixAutoUpdate = false; G.add(m); return m; });
@@ -289,7 +315,9 @@ export function create(cv, opt = {}) {
     renderer: R, cam, scene,
     track(d) { if (trk && trk.key === d.key) return; if (world) world.dispose(); trk = d; world = build(d); skyKey = ""; cut = true; tcam = null; pa.l.fill(0); },
     cut() { cut = true; },
-    size(w, h, dpr) { W = w; H = h; R.setPixelRatio(Math.min(dpr, hi ? 2 : 1.6)); R.setSize(w, h, false); pMat.uniforms.h.value = h * R.getPixelRatio(); },
+    quality(k) { qual = k; this.size(W, H, dprW); },
+    // Schärfe: volle Auflösung des Bildschirms (mindestens 1,5-fach gerechnet), begrenzt durch die Pixelzahl
+    size(w, h, dpr) { W = w; H = h; dprW = dpr; R.setPixelRatio(Math.max(.75, Math.min(Math.max(dpr, 1.5), 3, Math.sqrt((hi ? 3.4e6 : 1.9e6) / Math.max(1, w * h))) * qual)); R.setSize(w, h, false); pMat.uniforms.h.value = h * R.getPixelRatio(); },
     // s: {now, dt, cars:[{x,y,a,...}], cam, zoom, orbit, dark, dusk, wet, lights, go, sc, tgt, intro ...}
     frame(s) {
       if (!world) return; const dt = clamp(s.dt, 0, .1), w = world, TW = trk.TW; uni.time.value = s.now / 1000 % 1000; uni.cheer.value += ((s.cheer || .25) - uni.cheer.value) * .05;

@@ -113,8 +113,8 @@ export function wheelGeo(lo) { // Radius 1, Breite 1, Achse z
   return merge([tyre, ...rim]).rotateX(Math.PI / 2);
 }
 export const wheelRing = () => merge([1, -1].map(s => new T.RingGeometry(.7, .82, 24).rotateY(s < 0 ? Math.PI : 0).translate(0, 0, .505 * s)));
-export function helmetGeo() { return merge([paint(new T.SphereGeometry(1, 16, 12).scale(1.08, 1, .95), "#ffffff"), paint(new T.SphereGeometry(1.02, 14, 6, -.95 + Math.PI, 1.9, 1.15, .62).scale(1.09, 1, .97), "#0b1420")]); }
-export const visorGeo = () => new T.SphereGeometry(1.03, 14, 6, Math.PI - .95, 1.9, 1.12, .62).scale(1.09, 1, .97);
+export function helmetGeo() { return merge([paint(new T.SphereGeometry(1, 28, 20).scale(1.08, 1, .95), "#ffffff"), paint(new T.SphereGeometry(1.02, 22, 8, -.95 + Math.PI, 1.9, 1.15, .62).scale(1.09, 1, .97), "#0b1420")]); }
+export const visorGeo = () => new T.SphereGeometry(1.03, 22, 8, Math.PI - .95, 1.9, 1.12, .62).scale(1.09, 1, .97);
 
 function rnd(seed) { let s = seed; return () => (s = s * 16807 % 2147483647) / 2147483647; }
 function blob(r, d, seed, sq = .9) { const g = new T.IcosahedronGeometry(r, d), p = g.attributes.position, m = new Map(), R = rnd(seed); for (let i = 0; i < p.count; i++) { const k = [p.getX(i), p.getY(i), p.getZ(i)].map(v => v.toFixed(3)).join(); if (!m.has(k)) m.set(k, .88 + R() * .24); const f = m.get(k); p.setXYZ(i, p.getX(i) * f, p.getY(i) * f * sq, p.getZ(i) * f); } const q = g.attributes.normal; for (let i = 0; i < p.count; i++) { const l = Math.hypot(p.getX(i), p.getY(i), p.getZ(i)) || 1; q.setXYZ(i, p.getX(i) / l, p.getY(i) / l, p.getZ(i) / l); } return g; }
