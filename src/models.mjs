@@ -148,5 +148,36 @@ export function treeGeo(kind, v, fine = true) { // Höhe ca. 1
   return merge(l);
 }
 export function personGeo() { return merge([paint(box(.5, .62, .3, 0, .31, 0), "#ffffff"), paint(new T.IcosahedronGeometry(.2, 0).translate(0, .8, 0), "#ffffff")]); }
-export function crewGeo() { return merge([paint(box(.34, .5, .24, 0, .62, 0), "#ffffff"), paint(box(.12, .4, .14, .1, .2, 0), "#1b222b"), paint(box(.12, .4, .14, -.1, .2, 0), "#1b222b"), paint(new T.SphereGeometry(.17, 10, 8).translate(0, 1.02, 0), "#ffffff"), paint(box(.1, .08, .26, .14, 1.02, 0), "#0b1420")]); }
+/* Boxencrew: Mechaniker aus Gelenkpunkten, Höhe 1, Blick nach +x. Helle Farben nehmen die Teamfarbe an, dunkle bleiben dunkel. */
+export function crewGeo(pose, lo) {
+  const out = [], sg = lo ? 7 : 12, V = a => new T.Vector3(...a), Y = new T.Vector3(0, 1, 0), PANTS = "#24282e", SUIT = "#b9bcc0", SUIT2 = "#d2d4d6", STRIPE = "#ffffff", BLK = "#0d0f12", GREY = "#33383e";
+  const seg = (a, b, r1, r2, c, wide = 1, c2) => { const A = V(a), d = V(b).sub(A), g = new T.CylinderGeometry(r2, r1, d.length(), sg).scale(1, 1, wide); g.applyQuaternion(new T.Quaternion().setFromUnitVectors(Y, d.clone().normalize())); g.translate(A.x + d.x / 2, A.y + d.y / 2, A.z + d.z / 2); out.push(paint(g, c, c2)); };
+  const ball = (a, r, c, sx = 1, sy = 1, sz = 1) => out.push(paint(new T.SphereGeometry(r, sg, lo ? 5 : 8).scale(sx, sy, sz).translate(...a), c));
+  const joint = (a, b, l, pole) => { const A = V(a), B = V(b), d = B.clone().sub(A), D = Math.min(d.length(), l * 1.98), h = Math.sqrt(Math.max(0, l * l - D * D / 4)), n = V(pole); d.normalize(); n.addScaledVector(d, -n.dot(d)).normalize(); return A.clone().addScaledVector(d, D / 2).addScaledVector(n, h).toArray(); };
+  const mix = (a, b, t) => a.map((v, k) => v + (b[k] - v) * t);
+  const P = {
+    gun: {hip: [-.06, .25, 0], neck: [.07, .575, 0], h: [[.24, .27, .035], [.17, .25, -.05]], f: [[.13, .035, .1], [-.33, .05, -.08]], kn: [[1, .6, .2], [.8, -1, 0]]},
+    carry: {hip: [-.13, .4, 0], neck: [.09, .68, 0], h: [[.27, .3, .27], [.27, .3, -.27]], f: [[-.02, .035, .12], [-.16, .035, -.12]]},
+    jack: {hip: [-.16, .46, 0], neck: [.07, .73, 0], h: [[.22, .42, .05], [.22, .42, -.05]], f: [[.05, .035, .08], [-.25, .035, -.09]]},
+    hold: {hip: [-.1, .47, 0], neck: [.05, .78, 0], h: [[.27, .6, .12], [.27, .6, -.12]], f: [[.02, .035, .09], [-.2, .035, -.09]]},
+    fuel: {hip: [-.08, .48, 0], neck: [.03, .8, 0], h: [[.27, .5, .07], [.2, .52, -.08]], f: [[.07, .035, .09], [-.2, .035, -.09]]},
+    board: {hip: [0, .5, 0], neck: [.01, .83, 0], h: [[.2, .58, .1], [.17, .46, .02]], f: [[.02, .035, .09], [-.03, .035, -.09]]},
+    stand: {hip: [0, .5, 0], neck: [0, .83, 0], h: [[.05, .47, .17], [.05, .47, -.17]], f: [[.03, .035, .08], [-.02, .035, -.09]]},
+    runA: {hip: [0, .47, 0], neck: [.07, .79, 0], h: [[.24, .62, .1], [-.12, .5, -.17]], f: [[-.27, .12, .07], [.2, .05, -.07]]},
+    runB: {hip: [0, .47, 0], neck: [.07, .79, 0], h: [[-.12, .5, .17], [.24, .62, -.1]], f: [[.2, .05, .07], [-.27, .12, -.07]]}
+  }[pose];
+  const {hip, neck} = P, up = V(neck).sub(V(hip)).normalize(), at = (t, z = 0) => { const m = mix(hip, neck, t); m[2] += z; return m; };
+  // Rumpf: Hüfte, Taille, Brustkorb, Schultern
+  ball(hip, .083, PANTS, 1, .85, 1.25); seg(at(-.04), at(.2), .078, .074, PANTS, 1.35); seg(at(.2), at(.42), .074, .07, SUIT, 1.35); seg(at(.38), at(.86), .072, .09, SUIT2, 1.5); ball(at(.86), .09, SUIT2, 1, .62, 1.5); seg(at(.1), at(.17), .0815, .0805, BLK, 1.36); seg(at(.6), at(.66), .0862, .0878, STRIPE, 1.5); seg(at(.95), at(1.08), .042, .04, BLK);
+  // Helm mit Visier und Funkgerät
+  const hd = [neck[0] + up.x * .11 + .012, neck[1] + up.y * .1, 0]; ball(hd, .079, STRIPE, 1.1, 1.1, .94); out.push(paint(new T.SphereGeometry(.081, sg, 5, Math.PI - .95, 1.9, 1.2, .55).scale(1.12, 1.08, .97).translate(...hd), BLK)); for (const z of [.074, -.074]) ball([hd[0] - .012, hd[1] - .012, z], .025, GREY, 1, 1.1, .5);
+  for (const k of [0, 1]) { const s = k ? -1 : 1, hp = [hip[0], hip[1] - .02, .062 * s], ft = P.f[k], an = [ft[0] - .02, ft[1] + .045, ft[2]], kn = joint(hp, an, .235, P.kn ? P.kn[k] : [1, 0, .15 * s]);
+    seg(hp, kn, .062, .046, PANTS); ball(kn, .049, GREY, 1.05, 1.1, 1); seg(kn, an, .044, .031, PANTS); const toe = pose === "gun" && k ? [ft[0] - .04, .02, ft[2]] : ft; out.push(paint(box(.14, .05, .062, toe[0] + .03, Math.max(.025, ft[1] - .008), ft[2]), BLK)); seg(an, [an[0], an[1] + .05, an[2]], .036, .037, BLK);
+    const sh = at(.84, .135 * s), ha = P.h[k], el = joint(sh, ha, .165, [-.6, -.7, .8 * s]); ball(sh, .05, SUIT2); seg(sh, el, .043, .035, SUIT2); ball(el, .036, PANTS); seg(el, ha, .034, .026, PANTS); const w = mix(el, ha, .82); seg(w, ha, .031, .031, BLK); ball(ha, .036, BLK, 1.1, .95, .85); }
+  if (pose === "gun") { seg([.12, .3, 0], [.33, .3, 0], .032, .036, GREY); seg([.33, .3, 0], [.42, .3, 0], .02, .024, "#8b939b"); seg([.2, .3, 0], [.19, .2, 0], .018, .02, BLK); let a = [.19, .2, 0]; for (const b of [[.1, .06, -.1], [-.1, .02, -.2], [-.4, .015, -.16], [-.75, .015, -.24]]) { seg(a, b, .011, .011, BLK); a = b; } }
+  if (pose === "jack") { seg([.22, .42, -.09], [.22, .42, .09], .013, .013, BLK); seg([.22, .42, 0], [.52, .1, 0], .016, .02, "#8b939b"); out.push(paint(box(.34, .05, .13, .66, .06, 0), GREY)); out.push(paint(box(.07, .1, .16, .8, .1, 0), "#6d757d")); for (const z of [.1, -.1]) out.push(paint(cyl(.045, .045, .03, 10).rotateX(Math.PI / 2).translate(.52, .045, z), BLK)); }
+  if (pose === "fuel") { seg([.12, .53, 0], [.4, .47, 0], .04, .045, GREY); seg([.4, .47, 0], [.47, .455, 0], .03, .03, "#c9ced3"); let a = [.12, .53, 0]; for (const b of [[-.02, .6, -.14], [-.18, .5, -.2], [-.32, .2, -.2], [-.5, .03, -.16], [-1.1, .025, -.1]]) { seg(a, b, .03, .03, BLK); a = b; } }
+  if (pose === "board") { seg([.18, .05, .06], [.2, 1.12, .1], .011, .011, "#c9ced3"); }
+  return merge(out);
+}
 export function balloonGeo() { const g = new T.SphereGeometry(1, 20, 14), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i); if (y < 0) { const f = 1 - y * y * .55; p.setX(i, p.getX(i) * f); p.setZ(i, p.getZ(i) * f); p.setY(i, y * 1.35); } } g.computeVertexNormals(); const n = g.toNonIndexed(), q = n.attributes.position, c = new Float32Array(q.count * 3); for (let i = 0; i < q.count; i += 3) { const a = Math.atan2(q.getZ(i) + q.getZ(i + 1) + q.getZ(i + 2), q.getX(i) + q.getX(i + 1) + q.getX(i + 2)), w = Math.floor((a + Math.PI) / (Math.PI / 5)) % 2; for (let j = 0; j < 3; j++) c.set(w ? [1, 1, 1] : [.75, .75, .75], (i + j) * 3); } n.setAttribute("color", new T.BufferAttribute(c, 3)); return merge([n, paint(box(.28, .22, .28, 0, -1.75, 0), "#6b4a2a")]); }
