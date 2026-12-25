@@ -1636,7 +1636,7 @@ function setupHint(S,who){const ds=S.v.map((v,i)=>[Math.abs(v-S.id[i]),i]).filte
 function setupLocked(){return busyNow()||!!(quali&&quali.done)||state!=="grid"}
 function t0Note(){const n=C.laps,w=k=>Math.round(100/(COMP[k].w*C.wear))||99;return `Beide Autos starten auf dieser Mischung. Soft ist schnell und hält etwa ${w("S")} Runden, Medium etwa ${w("M")}, Hart etwa ${w("H")} (Rennen: ${n} Runden).${mandOn()?" Pflicht: Im Rennen muss jedes Auto mindestens eine andere Mischung fahren, sonst gibt es 20 Sekunden Strafe. Bei Regen entfällt die Pflicht für Autos auf Regenreifen.":""}`}
 /* Bild eines Designs: fertiges Bild, wenn vorhanden, sonst das Klassenfoto mit aufgemaltem Muster */
-function desImg(c,v,w){const d=v&&desOf(v.p,c,v.c2);return d&&DIMG[career.cls]?`<img class=klpic src="img/designs/${SPRF[career.cls]}-${d[0]}.webp" alt="">`:`<canvas class=klimg hidden data-k=${career.cls} data-c="${esc(c)}"${v?` data-pt=${v.p} data-c2="${esc(v.c2)}"`:""}${w?` data-w=${w}`:""}></canvas>`}
+function desImg(c,v,w){const d=v&&desOf(v.p,c,v.c2);return d&&DES.indexOf(d)<(DIMG[career.cls]||0)?`<img class=klpic src="img/designs/${SPRF[career.cls]}-${d[0]}.webp" alt="">`:`<canvas class=klimg hidden data-k=${career.cls} data-c="${esc(c)}"${v?` data-pt=${v.p} data-c2="${esc(v.c2)}"`:""}${w?` data-w=${w}`:""}></canvas>`}
 function carPic(){return `<div class=klw><b>${CLASSES[career.cls].name}</b>${desImg(career.team.c,career.liv)}</div>`}
 const dOpen={};let hDrv=0;
 document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.dataset&&d.dataset.dop)dOpen[d.dataset.dop]=d.open},true);
@@ -1999,8 +1999,8 @@ let livOv=null;
 function livO(g,L,w,col){const v=livOv||(isCar()&&career.liv&&col===career.team.c?career.liv:null);if(!v||v.p==="none")return;g.save();g.clip();livP(g,L,w,v);g.restore();g.stroke()}
 /* Fertige Designs: [Muster, Name, Hauptfarbe, Zweitfarbe, Akzent]. Das Muster gilt auf dem Foto, von oben und im 3D-Rennen. */
 const DES=[["blitz","Blitz","#d81f1a","#ffffff","#101318"],["splitter","Splitter","#123a9c","#58c6ff","#0a1c52"],["linien","Goldlinie","#17191d","#d9ae4a","#3a3221"],["streifen","Tempo","#f2f3f1","#ff6a00","#41474e"],["waben","Wabe","#12924a","#0b1a12","#ffd21f"],["krallen","Kralle","#ffcc0a","#111316","#a87600"],["flammen","Flamme","#141518","#ff8a00","#d81f1a"],["carbon","Carbon","#b9c0c6","#19c9c0","#24282d"]];
-/* Fertige Fotos je Klasse und Design (img/designs/<Klasse wie in SPRF>-<Muster>.webp). Nur Klassen eintragen, deren acht Dateien da sind, sonst wird das Muster gezeichnet. */
-const DIMG={kart:1,fn:1};
+/* Fertige Fotos je Klasse und Design (img/designs/<Klasse wie in SPRF>-<Muster>.webp). Die Zahl sagt, für wie viele Designs (Reihenfolge wie in DES) das Foto da ist, der Rest wird gezeichnet. */
+const DIMG={kart:8,fn:8,gt:4};
 const desOf=(p,c,c2)=>DES.find(d=>d[0]===p&&d[2]===c&&d[3]===c2);
 function desP(g,L,w,v){const D=DES.find(d=>d[0]===v.p);if(!D)return false;const c2=v.c2,c3=v.c3||D[4],Y=w/2,P=(c,a)=>{g.fillStyle=c;g.beginPath();a.forEach(([x,y],i)=>i?g.lineTo(x*L,y*Y):g.moveTo(x*L,y*Y));g.closePath();g.fill()},M=f=>{for(const m of [1,-1])f(m)};let sd=7;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;
  if(v.p==="blitz")M(m=>{const b=(o,k)=>[[.56,.1],[.2,.62-k],[.24,.4-k],[-.06,.86-k],[.02,.56-k],[-.5,1.02],[-.12,.36+k],[-.1,.56+k*.4],[.12,.16+k],[.14,.36+k*.4],[.56,-.02]].map(([x,y])=>[x+o,y*m]);P(c3,b(-.025,-.07));P(c2,b(0,0))});
