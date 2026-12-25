@@ -112,10 +112,8 @@ tr.out td{opacity:.45}
 .camstrip button{flex:none;font:600 14px "Exo 2";min-height:40px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
 .camstrip button[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
 .cockpit{position:sticky;bottom:0;z-index:4;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:0 -6px 22px rgba(0,0,0,.18);display:grid;gap:8px}
-.act{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:8px}
+.act{display:grid;gap:8px}
 .big{position:relative;min-height:66px;border-radius:12px;border:0;font:900 17px/1.15 "Exo 2",sans-serif;color:#fff;cursor:pointer;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;padding:6px 10px 18px;-webkit-tap-highlight-color:transparent}
-#boost{background:#1f5fc4;cursor:default;display:grid;place-content:center;text-align:center}#boost small{display:block;font:600 12px/1.25 "Exo 2",sans-serif;opacity:.85}#boost.on{background:#18c6f0;color:#122232}
-#boost .en{position:absolute;left:0;bottom:0;height:7px;background:var(--yel);transition:width .2s}
 #act{background:#2a4f72;color:#bdcbd8;font-size:15px}#act.att{background:var(--red);color:var(--onacc)}#act.def{background:#ff7a00;color:#122232}#act.rel{background:#25a46f;color:#fff}
 .tbar{position:absolute;left:10px;right:10px;bottom:6px;height:10px;border-radius:5px;background:rgba(0,0,0,.4)}
 .tbar .z{position:absolute;top:0;bottom:0;background:#9dff57;border-radius:5px}.tbar .m{position:absolute;top:-4px;width:5px;height:18px;margin-left:-2px;background:#fff;border-radius:2px;box-shadow:0 0 0 1px #000}
@@ -254,6 +252,7 @@ details.info b{color:inherit;font-weight:700}details.info{display:block;max-widt
 .hbtn{display:flex;align-items:center;gap:7px;min-height:48px;padding:3px 8px;border:2px solid var(--line);border-radius:11px;background:var(--panel);color:var(--ink);text-align:left;cursor:pointer;font:inherit;min-width:0}
 .hbtn[aria-pressed=true]{border-color:var(--red);box-shadow:0 0 0 3px rgba(225,37,27,.18)}
 .hbtn svg{width:32px;height:32px;flex:none}.hbtn .hi{display:flex;flex-direction:column;min-width:0;line-height:1.2;flex:1}
+.hbtn .hl{display:flex;align-items:center;gap:6px;min-width:0}.hbtn .hb{flex:none;font-size:11px;line-height:1.35;color:var(--yel)}.hbtn .hb.on{padding:0 6px;border-radius:6px;background:var(--yel);color:#122232;font-weight:800;letter-spacing:.03em}.hbtn .hb:empty{display:none}
 .hbtn .hi b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hbtn .hs{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hbtn .hm{font-size:17px;flex:none}.hbtn .fk{font-size:10px;font-weight:800;letter-spacing:.04em;color:#fff;background:var(--red);border-radius:6px;padding:1px 5px;flex:none}
 .hbtn[aria-pressed=false] .fk{display:none}@media(max-width:600px){.hbtn .fk{display:none}.hbtn{gap:5px;padding:3px 6px}.hbtn svg{width:28px;height:28px}}.hbtn.out{opacity:.6}
@@ -331,7 +330,6 @@ body.noscroll{overflow:hidden}
 .intro button{margin-left:auto;flex:none;font:700 14px "Exo 2";min-height:40px;border-radius:8px;border:0;background:#213e5b;color:#fff;padding:4px 12px;cursor:pointer}
 @keyframes inS{from{transform:translateY(20px);opacity:0}}
 .rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}.rules section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}.rules h3{margin:0 0 4px;font-size:16px}.rules p{margin:0;font-size:15px}
-#boost .bc{letter-spacing:2px}
 .logo{all:unset;cursor:pointer;font:900 clamp(22px,2.8vw,32px)/1.05 "Exo 2",sans-serif;letter-spacing:.02em;color:#fff}.logo span{background:var(--red);color:var(--onacc);padding:0 8px;border-radius:6px;font-size:.55em;vertical-align:.2em;letter-spacing:.12em}
 .logo:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
 .title{position:fixed;inset:0;z-index:9;background:radial-gradient(ellipse at 70% 20%,#3a1418 0%,#15283a 55%,#101e2b 100%);color:#f2f2ee;display:none;overflow:auto}
@@ -531,7 +529,7 @@ body[data-cw=koenig] .nextc b.g{background:linear-gradient(180deg,#fff3c4,#d4af3
 .splash small{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));color:#587895;font-size:12px;animation:fu .5s .9s both}
 @media(prefers-reduced-motion:reduce){.splash .wsm,.splash b,.splash small{animation:none}}
 
-.inq #row2,.inq #row3,.inq #boost{display:none}
+.inq #row2,.inq #row3{display:none}
 
 @media (orientation:landscape) and (max-height:520px){
  header.top{position:static;padding:4px 10px}
@@ -695,7 +693,7 @@ body.nosb .lap{display:block;background:rgba(9,25,43,.84);font-size:20px}
 .cockpit{box-shadow:0 -6px 22px rgba(0,0,0,.28);padding:12px}
 .stt{display:none}
 .hbtn{border:1px solid var(--line);background:rgba(8,20,34,.55);border-radius:12px}.hbtn[aria-pressed=true]{border-color:var(--red);background:#1b3c52;box-shadow:none}.hbtn .fk{background:var(--red);color:var(--onacc)}
-.big{border-radius:13px}#boost{background:#1a3045;color:#c7dcec}#boost.on{background:var(--red);color:var(--onacc)}
+.big{border-radius:13px}
 #act{background:#1a3045;color:#c7dcec}#act.att{background:#e5484d;color:#fff}#act.def{background:#ffb04d;color:#2a1700}#act.rel{background:#25a46f;color:#fff}
 .seg2{background:rgba(8,20,34,.62);border-radius:12px;padding:3px;border:1px solid var(--line)}.seg2 .opt{border:0;background:transparent;border-radius:9px}.seg2 .opt[aria-pressed=true]{background:var(--red);color:var(--onacc);box-shadow:none}.seg2 .tch[aria-pressed=true]{background:#1b3c52;box-shadow:inset 0 0 0 1px var(--red)}
 #row2>.seg2:first-child{flex:1 1 230px}#row2>.seg2:first-child .opt{flex:1}
@@ -892,7 +890,6 @@ body.img-erg .res .pd::after{content:"";height:10.5%;flex:none}
    <div class="card" id="card" hidden></div>
    <div class="helms" id="helms" role="group" aria-label="Fahrer im Fokus"></div>
    <div class="act">
-    <div class="big" id="boost" title="Den Boost zündet dein Renningenieur"><span id="boostT">Boost</span><i class="en" id="boostE"></i></div>
     <button class="big" id="act"><span id="actT">Warte auf den Start</span><span class="tbar" id="tbar" hidden><i class="z" id="tz"></i><i class="m" id="tm"></i></span></button>
    </div>
    <div class="row2" id="row2"></div>
@@ -1366,21 +1363,21 @@ function ownCars(){return cars.filter(c=>c.own).sort((a,b)=>a.id-b.id)}
 function helmOf(c){const d=isCar()&&career.drivers.find(x=>x.id===c.did);return d?{h:d.helm,n:d.num}:{h:{c1:c.team.c,c2:"#ffffff",p:c.id%4},n:""}}
 function buildCockpit(){const o=ownCars();
  $("#helms").className="helms"+(o.length<2?" one":"");
- $("#helms").innerHTML=o.map(c=>{const H=helmOf(c);return `<button class=hbtn data-focus=${c.id} aria-pressed=${!!c.player} title="Kamera und Funk auf ${esc(c.drv)}">${helmet(H.h,H.n,32)}<span class=hi><b>${esc(short(c))}</b><span class=hs data-hs=${c.id}></span></span><span class=hm data-hm=${c.id}></span><span class=fk>FUNK</span></button>`}).join("");
+ $("#helms").innerHTML=o.map(c=>{const H=helmOf(c);return `<button class=hbtn data-focus=${c.id} aria-pressed=${!!c.player} title="Kamera und Funk auf ${esc(c.drv)}">${helmet(H.h,H.n,32)}<span class=hi><b>${esc(short(c))}</b><span class=hl><span class=hs data-hs=${c.id}></span><span class=hb data-hb=${c.id} title="Boost-Ladungen"></span></span></span><span class=hm data-hm=${c.id}></span><span class=fk>FUNK</span></button>`}).join("");
  $("#row2").innerHTML=`<div class=seg2 role=group aria-label=Fahrmodus>${Object.entries(MODEI).map(([v,[i,t]])=>`<button class=opt data-mode=${v}>${i} ${t}</button>`).join("")}</div>${C.pits?`<div class=seg2 role=group aria-label="Reifen für den nächsten Stopp">${["S","M","H","W"].map(t=>`<button class="opt tch" data-tire=${t} aria-label="${COMP[t].n}" title="${COMP[t].n}"><span class="ty ${t}">${t}</span></button>`).join("")}</div><button class="opt box" id="boxbtn">Box</button>`:`<span class=note>Kart: keine Boxenstopps</span>`}`;
  $("#row3").innerHTML=o.length>1?`<span class=tol>Stallorder${tip("order")}</span><div class=seg2 role=group aria-label=Stallorder><button class="opt sm" data-to=free>Freie Fahrt</button><button class="opt sm" data-to=hold>Nicht angreifen</button><button class="opt sm" data-to=swap>⇅ Platz tauschen</button></div>`:"";
  $("#row3").hidden=o.length<2;updCockpit()}
 function updCockpit(){const me=cars.find(c=>c.player);if(!me)return;
  for(const c of ownCars()){const b=document.querySelector(`[data-focus="${c.id}"]`);if(!b)continue;b.setAttribute("aria-pressed",!!c.player);b.classList.toggle("out",c.dnf);
-  const st=c.dnf?"Aus":c.done?`Ziel P${posOf(c)}`:state==="grid"||state==="intro"||state==="lights"?`Startplatz ${c.grid+1}`:c.pit?"Box":`P${posOf(c)}`;
-  const t=`${st} · ${"⚡".repeat(c.bc)||"–"}${c.box&&!c.pit?" · BOX":""}`,hs=b.querySelector("[data-hs]");if(hs.textContent!==t)hs.textContent=t;
+  const st=c.dnf?"Aus":c.done?`Ziel P${posOf(c)}`:state==="grid"||state==="intro"||state==="lights"?`Start P${c.grid+1}`:c.pit?"Box":`P${posOf(c)}`;
+  const t=`${st}${c.box&&!c.pit?" · BOX":""}`,hs=b.querySelector("[data-hs]");if(hs.textContent!==t)hs.textContent=t;
+  {const on=c.bT>0&&!c.done&&!c.dnf,hb=b.querySelector("[data-hb]"),x=c.done||c.dnf?"":on?"BOOST":"⚡".repeat(c.bc);if(hb.textContent!==x)hb.textContent=x;hb.classList.toggle("on",on)}
   const hm=b.querySelector("[data-hm]"),mi=MODEI[c.mode]||MODEI.norm;if(hm.textContent!==mi[0]){hm.textContent=mi[0];hm.title=mi[1]}}
  const off=me.dnf||me.done;
  document.querySelectorAll("#row2 [data-mode]").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.mode===me.mode);b.disabled=off});
  document.querySelectorAll("#row2 [data-tire]").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.tire===me.next);b.disabled=off});
  const bb=$("#boxbtn");if(bb){bb.setAttribute("aria-pressed",me.box);bb.textContent=me.pit?"In der Box":me.box?"Box ✓":"Box";bb.disabled=!!me.pit||off}
- document.querySelectorAll("#row3 [data-to]").forEach(b=>{const v=b.dataset.to;b.setAttribute("aria-pressed",v==="swap"?swapPend:v===teamOrd&&!swapPend);if(v==="swap")b.textContent=swapPend?"Tausch läuft …":"⇅ Platz tauschen"});
- const on=me.bT>0,D=me.bD||BASE*.3;$("#boostE").style.width=(on?me.bT/D*100:me.bc/3*100)+"%";$("#boost").classList.toggle("on",on);const bt=(on?"BOOST!":me.bc<1?"Boost leer":`Boost ${"⚡".repeat(me.bc)}`)+`<small>Ingenieur: ${engWord(engR())}</small>`;if(updCockpit.bt!==bt)$("#boostT").innerHTML=updCockpit.bt=bt}
+ document.querySelectorAll("#row3 [data-to]").forEach(b=>{const v=b.dataset.to;b.setAttribute("aria-pressed",v==="swap"?swapPend:v===teamOrd&&!swapPend);if(v==="swap")b.textContent=swapPend?"Tausch läuft …":"⇅ Platz tauschen"});}
 function trySwap(){const o=cars.filter(c=>c.own&&!c.dnf&&!c.done);if(o.length<2||state!=="race"){swapPend=false;return}if(sc||o.some(c=>c.pit))return;
  const [a,b]=o.sort((x,y)=>y.prog-x.prog);if(cars.some(c=>!c.own&&!c.dnf&&!c.pit&&!c.done&&c.prog<a.prog&&c.prog>b.prog)||(a.prog-b.prog)*BASE>1.6)return;
  a.yieldT=16;a.swapLost=1;b.pass=a.id;b.passT=20;b.qte=true;swapPend=false;teamOrd="hold";say(`Stallorder: ${a.drv} lässt ${b.drv} vorbei. Danach Positionen halten.`,"me");toast(`${short(a)} lässt ${short(b)} vorbei`);updCockpit()}
@@ -1389,7 +1386,7 @@ function teamOrder(v){const o=cars.filter(c=>c.own&&!c.dnf&&!c.done);
   swapPend=true;const [a,b]=[...o].sort((x,y)=>y.prog-x.prog);say(`Funk an ${a.drv}: „Lass ${b.drv} vorbei, sobald er dran ist.“`,"me");trySwap()}
  else{teamOrd=v;swapPend=false;say(v==="hold"?"Stallorder: Positionen halten, kein Angriff auf den Teamkollegen.":"Stallorder: Freie Fahrt, ihr dürft gegeneinander fahren.","me")}
  updCockpit()}
-function useBoost(c,why){if(state!=="race"||!c||c.bc<=0||c.bT>0||c.pit||c.dnf||c.done)return false;c.bc--;c.bT=c.bD=BASE*.3*(c.own?.85+.5*engQ():1);if(c.own){if(c.player)toast(`Ingenieur: Boost! Noch ${c.bc} Ladung${c.bc===1?"":"en"}`);say(`Ingenieur zündet den Boost für ${c.drv}: ${why}.`,"me");updCockpit()}return true}
+function useBoost(c,why){if(state!=="race"||!c||c.bc<=0||c.bT>0||c.pit||c.dnf||c.done)return false;c.bc--;c.bT=BASE*.3*(c.own?.85+.5*engQ():1);if(c.own){if(c.player)toast(`Ingenieur: Boost! Noch ${c.bc} Ladung${c.bc===1?"":"en"}`);say(`Ingenieur zündet den Boost für ${c.drv}: ${why}.`,"me");updCockpit()}return true}
 function autoPilot(now){const me=cars.find(c=>c.player);if(!me)return;
  if(actMode==="brake"&&quali){if(quali.apI!==quali.idx){quali.apI=quali.idx;quali.apOk=rnd()<.35+.55*me.cons}const zs=.84-actW;if(quali.apOk?actMk>=zs+actW*.4:actMk>.87)actTap()}}
 const relWin=p=>p.tot-(C.stop<5?.45:1.2)*(1+.15*(isCar()?career.up.crew:0));
