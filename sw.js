@@ -1,5 +1,5 @@
 // Boxenfunk Manager Offline-Speicher. Bei jeder neuen Spielversion VERSION erhöhen.
-const VERSION = 'v14';
+const VERSION = 'v15';
 const CACHE = 'boxenfunk-' + VERSION;
 const CORE = ['./', './index.html', './manifest.webmanifest', './race3d.js', './fonts/russo-one-latin-400-normal.woff2', './fonts/exo-2-latin-wght-normal.woff2', './fonts/icons.woff2'];
 const BILDER = [
@@ -136,9 +136,11 @@ const BILDER = [
   './img/wappen/wwo.webp'
 ];
 
+// Beim Update immer frisch laden, nie alte Dateien aus dem Browser-Zwischenspeicher übernehmen.
+const neu = u => new Request(u, {cache: 'reload'});
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE).then(() =>
-    Promise.all(BILDER.map(u => c.add(u).catch(() => {})))))
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE.map(neu)).then(() =>
+    Promise.all(BILDER.map(u => c.add(neu(u)).catch(() => {})))))
     .then(() => self.skipWaiting()));
 });
 
