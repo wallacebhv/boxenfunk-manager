@@ -5,60 +5,55 @@
 <meta name="claude:search" content="Boxenfunk Manager von Wallace Simulations: ein spielbares Motorsport-Managerspiel für Handy und Browser mit einer kompletten Grand-Prix-Saison auf 24 nachgebildeten echten Strecken von Melbourne bis Abu Dhabi, dazu die komplette Nordschleife als Bonusrennen. Man führt einen erfundenen Rennstall mit zwei Autos, einem erfahrenen Fahrer und einem jungen Talent, gestaltet Fahrerprofile mit Helm, Nation und Startnummer, sammelt XP und verteilt Entwicklungspunkte, steigt von Kart bis Prototyp auf und erfüllt Sponsor-Ziele. Im Rennen ist man Teamchef: beide Fahrer fahren selbst, man wechselt per Helm zwischen ihnen, gibt Funkkommandos für Tempo, Box und Boost und setzt Stallorder.">
 <link rel="icon" type="image/png" sizes="32x32" href="img/app/icon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="img/app/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="img/app/icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#16181b">
+<meta name="theme-color" content="#101e2d">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Boxenfunk">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700;900&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/russo-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/exo-2-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* VOICE: Boxenmauer am Renntag, knapp, schnell, lebendig
-   IDEA: der Zeitenmonitor an der Boxenmauer neben Streckenplan und Boxengassen-Kamera
-   PICTURE: echte Streckenverläufe von oben mit Kiesbetten, Curbs, Tribünen, Bäumen; darunter die Boxengasse als Querschnitt mit Garagen und Crew
-   COLOUR and TYPE: Asphaltgrau und Rasengrün, Rennrot als Akzent, Flaggengelb für den eigenen Fahrer; Titillium Web + Barlow Condensed für Zahlen
-   LAYOUT: Klassen- und Streckenwahl oben, Strecke groß links mit Boxengasse darunter, Zeitentabelle rechts */
-:root{color-scheme:light dark;--bg:light-dark(#e8eae5,#111315);--panel:light-dark(#ffffff,#1b1e21);--ink:light-dark(#14161a,#eef0ec);--mute:light-dark(#5b626a,#98a0a8);--line:light-dark(#d6d9d2,#2b2f34);--red:#e1251b;--yel:#ffd21f;--me:light-dark(#fff6c8,#3a3313)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@font-face{font-family:"Russo One";src:url(fonts/russo-one-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Exo 2";src:url(fonts/exo-2-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--bg:#08111d;--panel:#112031;--ink:#f3f8fd;--mute:#a1b5c8;--line:#273d50;--red:#74d7fa;--onacc:#072333;--yel:#ffd178;--me:#1d3f56;--ok:#5fe0a8;--bad:#ff7b7b;--cw:#ffd178;--cwt:#2a1f00}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Titillium Web",system-ui,sans-serif;overflow-x:clip}
-.num,.g,.p,.tt{font-family:"Barlow Condensed","Titillium Web",sans-serif;font-variant-numeric:tabular-nums}
-header{background:#16181b;color:#f2f2ee;padding:14px max(2.5vw,14px) 12px;border-bottom:4px solid var(--red)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Exo 2",system-ui,sans-serif;overflow-x:clip}
+.num,.g,.p,.tt{font-family:"Exo 2","Exo 2",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#16293c;color:#f2f2ee;padding:14px max(2.5vw,14px) 12px;border-bottom:4px solid var(--red)}
 .hrow{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;max-width:1640px;margin:0 auto}
 h1{margin:0;font-size:clamp(24px,3vw,34px);line-height:1.05;font-weight:900;letter-spacing:-.01em}
 h1 span{color:var(--red)}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
-.seg button,.btn{font:600 15px "Titillium Web",sans-serif;min-height:40px;padding:6px 14px;border-radius:8px;border:1px solid #3a3f45;background:#24282c;color:#eee;cursor:pointer}
-.seg button[aria-pressed=true]{background:#f2f2ee;color:#111;border-color:#f2f2ee}
+.seg button,.btn{font:600 15px "Exo 2",sans-serif;min-height:40px;padding:6px 14px;border-radius:8px;border:1px solid #2a4f72;background:#1e3852;color:#eee;cursor:pointer}
+.seg button[aria-pressed=true]{background:#f2f2ee;color:#122232;border-color:#f2f2ee}
 button:focus-visible,select:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-.info{max-width:1640px;margin:8px auto 0;color:#b9bec4;font-size:14px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.info{max-width:1640px;margin:8px auto 0;color:#aebfcf;font-size:14px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
 .info b{color:#fff;font-weight:600}
 .info>*{flex:none}
-select{font:600 15px "Titillium Web",sans-serif;min-height:40px;border-radius:8px;padding:4px 8px;background:#24282c;color:#eee;border:1px solid #3a3f45}
+select{font:600 15px "Exo 2",sans-serif;min-height:40px;border-radius:8px;padding:4px 8px;background:#1e3852;color:#eee;border:1px solid #2a4f72}
 .racegrid{max-width:1640px;margin:0 auto;padding:12px max(2.5vw,14px) 20px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}
 @media(max-width:1000px){.racegrid{grid-template-columns:minmax(0,1fr)}}
 .fig{position:relative;aspect-ratio:16/11;max-height:84vh;min-height:340px;border-radius:14px;overflow:hidden;background:#2d6a37;box-shadow:0 8px 30px rgba(0,0,0,.25)}
-.fig canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}.fig #gl3{pointer-events:none}.v3bar{display:flex;gap:6px;align-items:center}
 .hud{position:absolute;left:12px;top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;pointer-events:none}
-.lap{background:rgba(10,12,14,.82);color:#fff;border-radius:8px;padding:2px 12px;font:700 26px/1.3 "Barlow Condensed",sans-serif}
-.lap small{font-size:16px;color:#aaa}
-.chip{border-radius:999px;padding:3px 12px;font-weight:700;font-size:14px;background:#1f9d55;color:#fff}
-.chip.sc{background:var(--yel);color:#111}.chip.fin{background:#fff;color:#111}.chip.rain{background:#2f6fd6}
+.lap{background:rgba(7,20,36,.82);color:#fff;border-radius:8px;padding:2px 12px;font:700 26px/1.3 "Exo 2",sans-serif}
+.lap small{font-size:16px;color:#94abc0}
+.chip{border-radius:999px;padding:3px 12px;font-weight:700;font-size:14px;background:#25a46f;color:#fff}
+.chip.sc{background:var(--yel);color:#122232}.chip.fin{background:#fff;color:#122232}.chip.rain{background:#2f6fd6}
 .cam{position:absolute;right:10px;top:10px;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
-.cam button,.ctrl button{min-height:40px;border-radius:8px;border:0;background:rgba(10,12,14,.82);color:#fff;font:700 15px "Titillium Web",sans-serif;cursor:pointer;padding:4px 10px}
-.cam button[aria-pressed=true],.ctrl button[aria-pressed=true]{background:var(--yel);color:#111}
+.cam button,.ctrl button{min-height:40px;border-radius:8px;border:0;background:rgba(7,20,36,.82);color:#fff;font:700 15px "Exo 2",sans-serif;cursor:pointer;padding:4px 10px}
+.cam button[aria-pressed=true],.ctrl button[aria-pressed=true]{background:var(--yel);color:#122232}
 .ctrl{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}
-.ctrl button{min-width:48px;min-height:44px;font-family:"Barlow Condensed",sans-serif;font-size:16px}
+.ctrl button{min-width:48px;min-height:44px;font-family:"Exo 2",sans-serif;font-size:16px}
 .go{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
-.go button{pointer-events:auto;font:900 22px "Titillium Web",sans-serif;padding:14px 30px;border-radius:12px;border:0;background:var(--red);color:#fff;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.go button{pointer-events:auto;font:900 22px "Exo 2",sans-serif;padding:14px 30px;border-radius:12px;border:0;background:var(--red);color:var(--onacc);cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .side{display:flex;flex-direction:column;gap:16px}
 .left{display:flex;flex-direction:column;gap:16px}
 h2{margin:0 0 8px;font-size:18px;line-height:1.2;font-weight:700}
 .ph{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
 .ph label{font-size:14px;color:var(--mute);display:flex;gap:6px;align-items:center}
-.pitfig{position:relative;height:250px;border-radius:10px;overflow:hidden;background:#3a3f45}
+.pitfig{position:relative;height:250px;border-radius:10px;overflow:hidden;background:#2a4f72}
 .pitfig canvas{position:absolute;inset:0;width:100%;height:100%}
 table{width:100%;border-collapse:collapse;font-size:15px}
 td{padding:4px 6px;border-top:1px solid var(--line);vertical-align:middle;white-space:nowrap}
@@ -66,12 +61,12 @@ tr.me td{background:var(--me)}
 tr.me td:first-child{box-shadow:inset 4px 0 0 var(--yel)}
 tr.out td{opacity:.45}
 .p{font-weight:700;font-size:18px;text-align:right;width:2em}
-.ar{font-size:12px;width:2.6em;font-weight:700}.up{color:#1f9d55}.dn{color:var(--red)}
+.ar{font-size:12px;width:2.6em;font-weight:700}.up{color:var(--ok)}.dn{color:var(--bad)}
 .nm{overflow:hidden;text-overflow:ellipsis;max-width:0;width:100%}
 .nm small{color:var(--mute);margin-left:6px;font-size:13px}
 .sw{display:inline-block;width:6px;height:16px;border-radius:2px;margin-right:7px;vertical-align:-3px;outline:1px solid rgba(0,0,0,.3)}
-.ty{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:3px solid;font:700 11px "Barlow Condensed";margin-right:4px;vertical-align:-4px}
-.ty.S{border-color:#e1251b}.ty.M{border-color:#f2c200}.ty.H{border-color:#cfd3d6}.ty.W{border-color:#2f6fd6}
+.ty{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:3px solid;font:700 11px "Exo 2";margin-right:4px;vertical-align:-4px}
+.ty.S{border-color:#e1251b}.ty.M{border-color:#f2c200}.ty.H{border-color:#c7d3de}.ty.W{border-color:#2f6fd6}
 .tt small{color:var(--mute)}
 .g{text-align:right;font-size:16px}
 .radio{display:grid;gap:10px}
@@ -80,20 +75,20 @@ tr.out td{opacity:.45}
 .stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .stats div{background:var(--bg);border-radius:8px;padding:6px 8px}
 .stats small{display:block;color:var(--mute);font-size:13px}
-.stats span{font:700 22px/1.1 "Barlow Condensed",sans-serif}
-.bar{height:6px;border-radius:3px;background:var(--line);margin-top:4px;overflow:hidden}.bar i{display:block;height:100%;background:#1f9d55}
+.stats span{font:700 22px/1.1 "Exo 2",sans-serif}
+.bar{height:6px;border-radius:3px;background:var(--line);margin-top:4px;overflow:hidden}.bar i{display:block;height:100%;background:#25a46f}
 .opts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .opts .lbl{color:var(--mute);font-size:14px;width:5.5em}
-.opt{font:600 15px "Titillium Web",sans-serif;min-height:44px;padding:4px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opt{font:600 15px "Exo 2",sans-serif;min-height:44px;padding:4px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .opt[aria-pressed=true]{background:var(--ink);color:var(--panel)}
-.box{background:var(--red);color:#fff;border-color:var(--red);font-weight:700}
-.box[aria-pressed=true]{background:var(--yel);color:#111;border-color:var(--yel)}
+.box{background:var(--red);color:var(--onacc);border-color:var(--red);font-weight:700}
+.box[aria-pressed=true]{background:var(--yel);color:#122232;border-color:var(--yel)}
 .funk{font-size:14px;color:var(--mute);margin:0}
 #tick{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 #tick li{display:flex;gap:10px;padding:5px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.35}
 #tick li:first-child{font-weight:600}
 #tick .tt{color:var(--mute);width:2.6em;flex:none}
-#tick .sc{color:#b58900}#tick .bad{color:var(--red)}#tick .me{background:var(--me)}
+#tick .sc{color:#b58900}#tick .bad{color:var(--bad)}#tick .me{background:var(--me)}
 .note{font-size:13px;color:var(--mute);margin:0}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;place-items:center;padding:max(12px,env(safe-area-inset-top,0px)) 12px max(12px,env(safe-area-inset-bottom,0px));z-index:50}
 .modal.on{display:grid}
@@ -106,52 +101,52 @@ tr.out td{opacity:.45}
 .res .btn.alt{background:var(--bg);color:var(--ink);border-color:var(--line)}
 .scroll{overflow-x:auto}
 .hbtns{display:flex;flex-wrap:wrap;gap:10px}
-#mode button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+#mode button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--onacc)}
 .cstrip{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:15px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
-.cstrip button{font:600 14px "Titillium Web";border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;min-height:34px;padding:2px 10px;cursor:pointer;margin-left:auto}
-.cap{position:absolute;left:50%;transform:translateX(-50%);top:58px;background:rgba(10,12,14,.84);color:#fff;border-radius:8px;padding:3px 12px;font-weight:600;font-size:14px;white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.cstrip button{font:600 14px "Exo 2";border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;min-height:34px;padding:2px 10px;cursor:pointer;margin-left:auto}
+.cap{position:absolute;left:50%;transform:translateX(-50%);top:58px;background:rgba(7,20,36,.84);color:#fff;border-radius:8px;padding:3px 12px;font-weight:600;font-size:14px;white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 .cap i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#e1251b;margin-right:7px;vertical-align:1px;animation:bl 1.2s infinite}
 @keyframes bl{50%{opacity:.2}}
-.toast{position:absolute;left:50%;bottom:70px;transform:translateX(-50%);background:var(--yel);color:#111;font-weight:700;border-radius:10px;padding:8px 14px;box-shadow:0 6px 18px rgba(0,0,0,.35);max-width:90%;text-align:center;pointer-events:none}
+.toast{position:absolute;left:50%;bottom:70px;transform:translateX(-50%);background:var(--yel);color:#122232;font-weight:700;border-radius:10px;padding:8px 14px;box-shadow:0 6px 18px rgba(0,0,0,.35);max-width:90%;text-align:center;pointer-events:none}
 .camstrip{display:flex;gap:6px;overflow-x:auto;padding:2px 0;scrollbar-width:none}
-.camstrip button{flex:none;font:600 14px "Titillium Web";min-height:40px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.camstrip button{flex:none;font:600 14px "Exo 2";min-height:40px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
 .camstrip button[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
 .cockpit{position:sticky;bottom:0;z-index:4;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:0 -6px 22px rgba(0,0,0,.18);display:grid;gap:8px}
 .act{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:8px}
-.big{position:relative;min-height:66px;border-radius:12px;border:0;font:900 17px/1.15 "Titillium Web",sans-serif;color:#fff;cursor:pointer;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;padding:6px 10px 18px;-webkit-tap-highlight-color:transparent}
-#boost{background:#1f5fc4}#boost.on{background:#18c6f0;color:#111}
+.big{position:relative;min-height:66px;border-radius:12px;border:0;font:900 17px/1.15 "Exo 2",sans-serif;color:#fff;cursor:pointer;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;padding:6px 10px 18px;-webkit-tap-highlight-color:transparent}
+#boost{background:#1f5fc4}#boost.on{background:#18c6f0;color:#122232}
 #boost .en{position:absolute;left:0;bottom:0;height:7px;background:var(--yel);transition:width .2s}
-#act{background:#3a3f45;color:#c5cad0;font-size:15px}#act.att{background:var(--red);color:#fff}#act.def{background:#ff7a00;color:#111}#act.rel{background:#1f9d55;color:#fff}
+#act{background:#2a4f72;color:#bdcbd8;font-size:15px}#act.att{background:var(--red);color:var(--onacc)}#act.def{background:#ff7a00;color:#122232}#act.rel{background:#25a46f;color:#fff}
 .tbar{position:absolute;left:10px;right:10px;bottom:6px;height:10px;border-radius:5px;background:rgba(0,0,0,.4)}
 .tbar .z{position:absolute;top:0;bottom:0;background:#9dff57;border-radius:5px}.tbar .m{position:absolute;top:-4px;width:5px;height:18px;margin-left:-2px;background:#fff;border-radius:2px;box-shadow:0 0 0 1px #000}
 .row2{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .seg2{display:flex;gap:4px}.row2 .opt{min-height:42px;padding:2px 10px}.row2 .tch{padding:2px 6px}.row2 .box{margin-left:auto}
-.card{position:absolute;left:0;right:0;bottom:calc(100% + 8px);background:#16181b;color:#f2f2ee;border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.45);border-left:6px solid var(--yel)}
-.card h3{margin:0;font-size:17px;line-height:1.2}.card p{margin:4px 0 10px;font-size:15px;color:#cfd3d6}
-.card .opts{display:flex;gap:8px;flex-wrap:wrap}.card .opt{flex:1 1 40%;background:#2a2e33;color:#fff;border-color:#444}.card .opt:first-child{background:var(--yel);color:#111;border-color:var(--yel)}
-.card .tm{height:5px;background:#333;border-radius:3px;margin-top:10px;overflow:hidden}.card .tm i{display:block;height:100%;background:var(--yel)}
-.cal{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}.cal span{font-size:13px;border-radius:6px;padding:2px 8px;background:var(--bg);color:var(--mute)}.cal .done{text-decoration:line-through}.cal .cur{background:var(--red);color:#fff;font-weight:700}
+.card{position:absolute;left:0;right:0;bottom:calc(100% + 8px);background:#16293c;color:#f2f2ee;border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.45);border-left:6px solid var(--yel)}
+.card h3{margin:0;font-size:17px;line-height:1.2}.card p{margin:4px 0 10px;font-size:15px;color:#c7d3de}
+.card .opts{display:flex;gap:8px;flex-wrap:wrap}.card .opt{flex:1 1 40%;background:#213e5b;color:#fff;border-color:#2d5378}.card .opt:first-child{background:var(--yel);color:#122232;border-color:var(--yel)}
+.card .tm{height:5px;background:#244361;border-radius:3px;margin-top:10px;overflow:hidden}.card .tm i{display:block;height:100%;background:var(--yel)}
+.cal{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}.cal span{font-size:13px;border-radius:6px;padding:2px 8px;background:var(--bg);color:var(--mute)}.cal .done{text-decoration:line-through}.cal .cur{background:var(--red);color:var(--onacc);font-weight:700}
 .h3{font-size:16px;margin:12px 0 6px}
 .ups{display:grid;gap:6px}.up{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--bg);border-radius:10px;padding:6px 8px}
 .up small{display:block;color:var(--mute);font-size:13px}.lv{color:var(--red);letter-spacing:1px;font-size:13px;margin-left:4px}.up .opt{min-height:40px;white-space:nowrap}
-.daily{margin-top:12px;border:2px dashed var(--yel);border-radius:12px;padding:10px}.daily p{margin:4px 0 8px;font-size:15px}.okk{color:#1f9d55;font-weight:700;margin-right:8px}
-.linkbtn{background:none;border:0;color:var(--mute);text-decoration:underline;font:14px "Titillium Web";cursor:pointer;margin-top:10px;min-height:36px}
+.daily{margin-top:12px;border:2px dashed var(--yel);border-radius:12px;padding:10px}.daily p{margin:4px 0 8px;font-size:15px}.okk{color:var(--ok);font-weight:700;margin-right:8px}
+.linkbtn{background:none;border:0;color:var(--mute);text-decoration:underline;font:14px "Exo 2";cursor:pointer;margin-top:10px;min-height:36px}
 .season{background:var(--me);border-radius:10px;padding:10px;margin:8px 0}
 .up img.upi{width:52px;height:52px;flex:none;object-fit:contain;margin-right:-2px}
 canvas.klimg{display:block;width:100%;max-width:400px;height:auto;margin:0 auto}
-.klw{position:relative;border-radius:14px;overflow:hidden;background:radial-gradient(70% 90% at 50% 75%,#3a4048,#15181c 75%);padding:8px 8px 2px;margin:0 0 10px}
-.klw b{position:absolute;left:12px;top:10px;color:#f2f2ee;font:900 18px "Titillium Web",sans-serif;text-shadow:0 2px 6px rgba(0,0,0,.7)}
-body.img-champ .season.champ{background:linear-gradient(90deg,rgba(10,10,12,.9),rgba(10,10,12,.6)),url(img/menue/meistertitel.jpg) center/cover no-repeat,#111;color:#f2f2ee;padding:14px}
-body.img-erg .res .podium{background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.3)),url(img/menue/ergebnis.jpg) center 35%/cover no-repeat,#2b2e33;border-radius:14px;padding:70px 10px 0;overflow:hidden}
+.klw{position:relative;border-radius:14px;overflow:hidden;background:radial-gradient(70% 90% at 50% 75%,#2b5074,#16293c 75%);padding:8px 8px 2px;margin:0 0 10px}
+.klw b{position:absolute;left:12px;top:10px;color:#f2f2ee;font:900 18px "Exo 2",sans-serif;text-shadow:0 2px 6px rgba(0,0,0,.7)}
+body.img-champ .season.champ{background:linear-gradient(90deg,rgba(7,18,34,.9),rgba(7,18,34,.6)),url(img/menue/meistertitel.jpg) center/cover no-repeat,#122232;color:#f2f2ee;padding:14px}
+body.img-erg .res .podium{background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.3)),url(img/menue/ergebnis.jpg) center 35%/cover no-repeat,#223f5b;border-radius:14px;padding:70px 10px 0;overflow:hidden}
 body.img-erg .res .podium .pn,body.img-erg .res .podium small{color:#fff;text-shadow:0 1px 3px #000,0 0 8px rgba(0,0,0,.8)}
 button:disabled{opacity:.45;cursor:default}
-.go{flex-direction:column;gap:10px}.go button.alt{background:#24282c;font-size:17px;padding:10px 22px}
+.go{flex-direction:column;gap:10px}.go button.alt{background:#1e3852;font-size:17px;padding:10px 22px}
 .goals{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.goals:empty{display:none}
-.gl{flex:none;font-size:13px;border-radius:999px;padding:4px 10px;background:var(--panel);border:1px solid var(--line)}.gl b{font-weight:700}.gl.ok{background:#1f9d55;color:#fff;border-color:#1f9d55}.gl.no{opacity:.5;text-decoration:line-through}
-.rv{background:var(--red);color:#fff;font-size:11px;border-radius:4px;padding:0 5px;font-weight:700;margin-left:4px;vertical-align:1px}
+.gl{flex:none;font-size:13px;border-radius:999px;padding:4px 10px;background:var(--panel);border:1px solid var(--line)}.gl b{font-weight:700}.gl.ok{background:#25a46f;color:#fff;border-color:#25a46f}.gl.no{opacity:.5;text-decoration:line-through}
+.rv{background:var(--red);color:var(--onacc);font-size:11px;border-radius:4px;padding:0 5px;font-weight:700;margin-left:4px;vertical-align:1px}
 .tr{display:inline-block;font-size:12px;border-radius:4px;padding:0 6px;background:var(--me);color:var(--ink);margin-left:4px}
 .mbtn{display:flex;flex-direction:column;gap:4px}
-.lenseg{display:inline-flex;gap:4px;align-items:center}.lenseg button{font:600 13px "Titillium Web";min-height:32px;padding:2px 10px;border-radius:999px;border:1px solid #3a3f45;background:#24282c;color:#eee;cursor:pointer}.lenseg button[aria-pressed=true]{background:#f2f2ee;color:#111}
+.lenseg{display:inline-flex;gap:4px;align-items:center}.lenseg button{font:600 13px "Exo 2";min-height:32px;padding:2px 10px;border-radius:999px;border:1px solid #2a4f72;background:#1e3852;color:#eee;cursor:pointer}.lenseg button[aria-pressed=true]{background:#f2f2ee;color:#122232}
 /* Handy: fester Rennbildschirm während des Rennens */
 #rfx{display:none}
 body.rfix{overflow:hidden}
@@ -162,8 +157,8 @@ body.rfix #rfx .camstrip button{min-height:34px;font-size:13px;padding:2px 10px}
 body.rfix #rfx .cockpit{position:relative;bottom:auto;flex:none;box-shadow:none;padding:8px;gap:6px}
 body.rfix .cfold{display:none!important}
 .rfx-tabs{display:flex;gap:4px;flex:none}
-.rfx-tabs button{flex:1;min-width:0;min-height:38px;font:700 14px "Titillium Web";border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;padding:0 4px}
-.rfx-tabs button[aria-selected=true]{background:#16181b;color:#fff;border-color:#16181b}
+.rfx-tabs button{flex:1;min-width:0;min-height:38px;font:700 14px "Exo 2";border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;padding:0 4px}
+.rfx-tabs button[aria-selected=true]{background:#16293c;color:#fff;border-color:#16293c}
 .rfx-pane{flex:1 1 0;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border-radius:12px}
 .rfx-pane>div{display:none}.rfx-pane>div.on{display:grid;gap:8px;align-content:start}
 .rfx-tk{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px}
@@ -197,7 +192,7 @@ body.rfix #rfx .cockpit{padding:6px;gap:5px}
 body.rfix #rfx .hbtn{min-height:40px;padding:2px 8px}
 body.rfix #rfx .act .big{min-height:46px;font-size:15px}
 .rfx-tabs button{min-height:36px}
-.rfx-tabs button[aria-selected=true]{background:var(--red)!important;color:#fff!important;border-color:var(--red)!important}
+.rfx-tabs button[aria-selected=true]{background:var(--red)!important;color:var(--onacc)!important;border-color:var(--red)!important}
 body.rfix #rfx .pitfig{height:170px}
 body.rfix #rfx .rfx-pane .panel{padding:10px}
 body.rfix #rfx .rfx-pane[hidden]{display:none!important}
@@ -211,7 +206,7 @@ body.rfix #rfx .cockpit .card{position:static;box-shadow:none;margin:0}
 @media(max-width:1000px){
  .fig{max-height:max(260px,calc(100svh - var(--hdrH,70px) - var(--cockH,300px) - 74px - env(safe-area-inset-bottom,0px) - 14px))}
  .fig{scroll-margin-top:calc(var(--hdrH,70px) + 4px)}
- .cfold{display:block;position:absolute;top:-15px;right:14px;z-index:2;font:700 12px "Titillium Web";min-height:26px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--mute);cursor:pointer;box-shadow:0 -3px 8px rgba(0,0,0,.12)}
+ .cfold{display:block;position:absolute;top:-15px;right:14px;z-index:2;font:700 12px "Exo 2";min-height:26px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--mute);cursor:pointer;box-shadow:0 -3px 8px rgba(0,0,0,.12)}
  .cockpit.fold .row2,.cockpit.fold .row3{display:none}
 }
 @media (orientation:landscape) and (max-height:520px){.cfold{display:none!important}.cockpit.fold .row2,.cockpit.fold .row3{display:grid}.cockpit.fold .row3{display:flex}}
@@ -220,23 +215,23 @@ body.rfix #rfx .cockpit .card{position:static;box-shadow:none;margin:0}
 @media(max-width:600px){.fig{aspect-ratio:1/1;min-height:0}.nm small{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.lap{font-size:20px}td{padding:4px 3px}.cam{top:auto;bottom:62px}.cam button{min-height:36px;font-size:13px;padding:2px 8px}.ctrl button{min-width:42px}}
 @media(max-width:600px){header{padding:10px 12px 8px}h1{font-size:21px}.hrow{gap:8px}.hbtns{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}.seg{flex-wrap:nowrap}.seg button{flex:none;min-height:38px;padding:4px 10px;font-size:14px}.info{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;font-size:13px;scrollbar-width:none}.fig{aspect-ratio:4/5}.card{padding:10px 12px}.card h3{font-size:15px}.card p{font-size:14px;margin:2px 0 8px}.big{min-height:58px;font-size:15px}main{padding-top:10px;gap:12px}.left{gap:12px}}
 /* v5: Grand-Prix-Saison, Teamzentrale, Fahrerprofile */
-header{background:linear-gradient(100deg,#121417 0%,#1b1f24 60%,#23161a 100%);position:relative}
-header:after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:4px;background:repeating-linear-gradient(90deg,#fff 0 8px,#111 8px 16px);opacity:.9}
-h1 span{background:var(--red);color:#fff;padding:0 8px;border-radius:6px;font-size:.62em;vertical-align:.18em;letter-spacing:.04em}
+header{background:linear-gradient(100deg,#142636 0%,#1a3046 60%,#23161a 100%);position:relative}
+header:after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:4px;background:repeating-linear-gradient(90deg,#fff 0 8px,#122232 8px 16px);opacity:.9}
+h1 span{background:var(--red);color:var(--onacc);padding:0 8px;border-radius:6px;font-size:.62em;vertical-align:.18em;letter-spacing:.04em}
 .cstrip{padding:0;overflow:hidden;border-radius:14px;border:0;box-shadow:0 6px 22px rgba(0,0,0,.18)}
-.gp{display:flex;align-items:center;gap:14px;width:100%;background:#15181c;color:#f2f2ee;padding:10px 14px;position:relative}
+.gp{display:flex;align-items:center;gap:14px;width:100%;background:#16293c;color:#f2f2ee;padding:10px 14px;position:relative}
 .gpflag{position:relative;flex:none;width:54px;height:36px;border-radius:5px;box-shadow:0 0 0 2px rgba(255,255,255,.85),0 4px 10px rgba(0,0,0,.4)}
-.cstrip .hubbtn{margin-left:0;background:var(--red);color:#fff;border:0;min-height:44px;font-weight:700}
+.cstrip .hubbtn{margin-left:0;background:var(--red);color:var(--onacc);border:0;min-height:44px;font-weight:700}
 .gp:before{content:"";position:absolute;inset:0;background:var(--fl);opacity:.16;pointer-events:none;mask:linear-gradient(90deg,#000,transparent 70%);-webkit-mask:linear-gradient(90deg,#000,transparent 70%)}
 .gpt{display:flex;flex-direction:column;min-width:0;flex:1;position:relative}
-.gpt small{color:#aeb4ba;font-size:13px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gpt small{color:#a0b5c7;font-size:13px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gpt b{font-size:clamp(19px,2.2vw,26px);line-height:1.1;font-weight:900;letter-spacing:-.01em}
 .gpt span{font-size:14px;color:#dfe3e6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.gpr{display:flex;flex-direction:column;align-items:flex-end;position:relative;flex:none}.gpr b{font:700 20px "Barlow Condensed"}.gpr small{color:#aeb4ba;font-size:13px}
-.hubbtn{position:relative;flex:none;font:700 15px "Titillium Web";min-height:44px;padding:4px 16px;border-radius:10px;border:0;background:var(--red);color:#fff;cursor:pointer}
+.gpr{display:flex;flex-direction:column;align-items:flex-end;position:relative;flex:none}.gpr b{font:700 20px "Exo 2"}.gpr small{color:#a0b5c7;font-size:13px}
+.hubbtn{position:relative;flex:none;font:700 15px "Exo 2";min-height:44px;padding:4px 16px;border-radius:10px;border:0;background:var(--red);color:var(--onacc);cursor:pointer}
 .fl{display:inline-block;width:21px;height:14px;border-radius:2px;vertical-align:-2px;box-shadow:0 0 0 1px rgba(0,0,0,.35);flex:none}
 .fl.big{width:30px;height:20px}
-.form{display:inline-flex;gap:3px;vertical-align:middle}.form i{font-style:normal;min-width:26px;padding:1px 4px;border-radius:5px;font-size:11px;font-weight:700;text-align:center;background:#8a9099;color:#fff}.form .f1{background:#d4a400}.form .fp{background:#1f9d55}.form .fz{background:#2f7bff}.form .fa{background:var(--red)}
+.form{display:inline-flex;gap:3px;vertical-align:middle}.form i{font-style:normal;min-width:26px;padding:1px 4px;border-radius:5px;font-size:11px;font-weight:700;text-align:center;background:#7593ae;color:#fff}.form .f1{background:#d4a400}.form .fp{background:#25a46f}.form .fz{background:#2f7bff}.form .fa{background:var(--red)}
 .stcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}.stc{border:1px solid var(--line);border-left:5px solid var(--hc);border-radius:12px;padding:10px;background:var(--panel)}
 .sth{display:flex;gap:10px;align-items:center}.sth div{display:flex;flex-direction:column}.sth small{color:var(--mute)}.stg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}.stg div{background:rgba(127,127,127,.1);border-radius:8px;padding:5px 6px;display:flex;flex-direction:column}.stg small{font-size:11px;color:var(--mute)}.stg b{font-size:18px}
 .stf{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.stf small{color:var(--mute)}
@@ -244,19 +239,19 @@ h1 span{background:var(--red);color:#fff;padding:0 8px;border-radius:6px;font-si
 .dl{display:grid;grid-template-columns:34px 1fr 34px;gap:6px;align-items:center;margin:6px 0}.dl small{grid-column:1/-1;order:-1;text-align:center;color:var(--mute);font-size:12px;margin-bottom:-3px}.dlv{font-weight:800;text-align:center}.dlb{display:flex;height:12px;border-radius:6px;overflow:hidden;background:rgba(127,127,127,.15)}
 .hist{width:100%}.hist th{text-align:left;font-size:12px;color:var(--mute);font-weight:600}
 .setup{display:grid;gap:12px;margin:12px 0}.sl{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--panel)}.slh{display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px}.slr{display:grid;grid-template-columns:44px 1fr 44px;gap:8px;align-items:center}.slr .opt{min-height:40px;font-size:20px;padding:0}
-.sld{display:flex;justify-content:space-between;align-items:center;height:28px;background:linear-gradient(90deg,#2f7bff33,#e1251b33);border-radius:14px;padding:0 8px}.sld i{width:12px;height:12px;border-radius:50%;background:#8a9099;opacity:.5;box-sizing:border-box}.sld i.eng{outline:2px solid #fff;outline-offset:2px;opacity:.9}.sld i.on{width:20px;height:20px;background:var(--red);opacity:1;box-shadow:0 2px 6px rgba(0,0,0,.3)}.sl small{display:block;color:var(--mute);margin-top:6px}
+.sld{display:flex;justify-content:space-between;align-items:center;height:28px;background:linear-gradient(90deg,#2f7bff33,#e1251b33);border-radius:14px;padding:0 8px}.sld i{width:12px;height:12px;border-radius:50%;background:#7593ae;opacity:.5;box-sizing:border-box}.sld i.eng{outline:2px solid #fff;outline-offset:2px;opacity:.9}.sld i.on{width:20px;height:20px;background:var(--red);opacity:1;box-shadow:0 2px 6px rgba(0,0,0,.3)}.sl small{display:block;color:var(--mute);margin-top:6px}
 .shints{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-bottom:10px}.shint{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--panel)}.shd{display:flex;align-items:center;gap:8px;margin-bottom:6px}.shint p{margin:4px 0 8px;font-style:italic}
 .fabs{display:grid;gap:10px}.fab{display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--panel)}.fabi{font-size:30px;text-align:center}.fabt{display:flex;flex-direction:column;gap:2px}.fabt small{color:var(--mute)}.fabt .fabe{color:var(--ink);font-weight:600}
 @media(max-width:420px){.fab{grid-template-columns:36px 1fr}.fab .opt{grid-column:1/-1}.fabi{font-size:24px}}
 .ups .up{color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.ups .up b{font-size:16px}
 .h3{font-size:17px;margin:18px 0 8px;font-weight:800}
 details.info b{color:inherit;font-weight:700}details.info{display:block;max-width:none;background:var(--panel);border:1px solid var(--line);border-left:5px solid #2f7bff;border-radius:12px;padding:8px 12px;margin:0 0 12px}details.info summary{cursor:pointer;font-weight:700;font-size:14px;color:#2f7bff;list-style:none}details.info summary::-webkit-details-marker{display:none}details.info summary::after{content:" ▾"}details.info[open] summary::after{content:" ▴"}details.info p{white-space:normal;margin:6px 0 2px;font-size:14px;color:var(--ink)}
-.tip{border:0;background:#2f7bff;color:#fff;width:22px;height:22px;border-radius:50%;font:700 13px/22px "Titillium Web";cursor:pointer;vertical-align:middle;margin-left:6px;padding:0;flex:none}
-.tipbox{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));width:min(520px,calc(100vw - 24px));z-index:65;background:#1b1e21;color:#eef0f2;border-radius:14px;padding:14px 16px;box-shadow:0 14px 40px rgba(0,0,0,.45);border:1px solid #3a3f45}.tipbox h4{margin:0 0 6px;font-size:16px}.tipbox p{margin:0 0 10px;font-size:14px;line-height:1.45}.tipbox button{background:var(--red);color:#fff;border:0;border-radius:10px;padding:8px 16px;font-weight:700;cursor:pointer}
-.todo{display:grid;gap:8px;margin:12px 0}.todo button{display:flex;align-items:center;gap:10px;text-align:left;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--yel);border-radius:12px;padding:10px 12px;font:600 15px "Titillium Web";color:var(--ink);cursor:pointer}.todo button span{font-size:22px}.todo button small{display:block;color:var(--mute);font-weight:400;font-size:13px}.todo button::after{content:"›";margin-left:auto;font-size:22px;color:var(--mute)}
+.tip{border:0;background:#2f7bff;color:#fff;width:22px;height:22px;border-radius:50%;font:700 13px/22px "Exo 2";cursor:pointer;vertical-align:middle;margin-left:6px;padding:0;flex:none}
+.tipbox{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));width:min(520px,calc(100vw - 24px));z-index:65;background:#192f44;color:#eef0f2;border-radius:14px;padding:14px 16px;box-shadow:0 14px 40px rgba(0,0,0,.45);border:1px solid #2a4f72}.tipbox h4{margin:0 0 6px;font-size:16px}.tipbox p{margin:0 0 10px;font-size:14px;line-height:1.45}.tipbox button{background:var(--red);color:var(--onacc);border:0;border-radius:10px;padding:8px 16px;font-weight:700;cursor:pointer}
+.todo{display:grid;gap:8px;margin:12px 0}.todo button{display:flex;align-items:center;gap:10px;text-align:left;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--yel);border-radius:12px;padding:10px 12px;font:600 15px "Exo 2";color:var(--ink);cursor:pointer}.todo button span{font-size:22px}.todo button small{display:block;color:var(--mute);font-weight:400;font-size:13px}.todo button::after{content:"›";margin-left:auto;font-size:22px;color:var(--mute)}
 .trl{margin:0;font-size:14px}.dstat{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.dstat>span{background:var(--bg);border-radius:8px;padding:4px 8px;font-size:12px;color:var(--mute);display:flex;flex-direction:column;align-items:center;min-width:54px}.dstat b{font-size:16px;color:var(--ink)}.dstat .dform{background:none;flex-direction:row;gap:6px}
-.tour{position:fixed;inset:0;z-index:70;background:rgba(5,8,14,.62)}.tour[hidden]{display:none}.tourc{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom,0px));width:min(480px,calc(100vw - 24px));z-index:75;background:var(--panel);color:var(--ink);border-radius:16px;padding:16px 18px;box-shadow:0 18px 50px rgba(0,0,0,.5);border-top:6px solid var(--red)}
-.tourc h4{margin:0 0 6px;font-size:19px}.tourc p{margin:0 0 12px;font-size:15px;line-height:1.45}.tourc .tb{display:flex;gap:8px;align-items:center}.tourc .tb small{margin-right:auto;color:var(--mute)}.tourc button{border-radius:10px;padding:9px 16px;font-weight:700;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--ink)}.tourc button.pri{background:var(--red);color:#fff;border-color:var(--red)}
+.tour{position:fixed;inset:0;z-index:70;background:rgba(4,16,36,.62)}.tour[hidden]{display:none}.tourc{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom,0px));width:min(480px,calc(100vw - 24px));z-index:75;background:var(--panel);color:var(--ink);border-radius:16px;padding:16px 18px;box-shadow:0 18px 50px rgba(0,0,0,.5);border-top:6px solid var(--red)}
+.tourc h4{margin:0 0 6px;font-size:19px}.tourc p{margin:0 0 12px;font-size:15px;line-height:1.45}.tourc .tb{display:flex;gap:8px;align-items:center}.tourc .tb small{margin-right:auto;color:var(--mute)}.tourc button{border-radius:10px;padding:9px 16px;font-weight:700;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--ink)}.tourc button.pri{background:var(--red);color:var(--onacc);border-color:var(--red)}
 body.touring .tabbar,body.touring header.top{z-index:72}.tourhl{outline:3px solid var(--yel)!important;outline-offset:2px;border-radius:12px;animation:tpulse 1.2s ease-in-out infinite}@keyframes tpulse{50%{outline-color:#fff}}
 .helms{display:grid;grid-template-columns:1fr 1fr;gap:6px}.helms.one{grid-template-columns:1fr}
 .hbtn{display:flex;align-items:center;gap:7px;min-height:48px;padding:3px 8px;border:2px solid var(--line);border-radius:11px;background:var(--panel);color:var(--ink);text-align:left;cursor:pointer;font:inherit;min-width:0}
@@ -268,7 +263,7 @@ body.touring .tabbar,body.touring header.top{z-index:72}.tourhl{outline:3px soli
 .tol{font-size:13px;color:var(--mute);white-space:nowrap}
 .cockpit .row3{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-top:1px dashed var(--line);padding-top:8px}
 .opt.sm{min-height:38px;padding:2px 10px;font-size:14px}
-.opt.ap[aria-pressed=true]{background:#1f9d55;color:#fff;border-color:#1f9d55}
+.opt.ap[aria-pressed=true]{background:#25a46f;color:#fff;border-color:#25a46f}
 .mtn{font-size:14px;color:var(--mute);margin-right:4px;white-space:nowrap}
 .mtn #mtT{color:var(--ink);font-weight:600}
 tr.mine td{background:color-mix(in srgb,var(--me) 55%,transparent)}
@@ -278,21 +273,21 @@ tr.mine td{background:color-mix(in srgb,var(--me) 55%,transparent)}
 .md b{display:block;font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.md small{color:var(--mute);font-size:12px}
 .apx{color:var(--red);font-weight:700}
 .btn.wide{width:100%;margin-top:12px;background:var(--red);border-color:var(--red);min-height:46px;font-size:16px}
-.hub{position:fixed;inset:0;z-index:6;background:rgba(5,6,8,.62);display:none;align-items:center;justify-content:center;padding:18px}
+.hub{position:fixed;inset:0;z-index:6;background:rgba(4,14,30,.62);display:none;align-items:center;justify-content:center;padding:18px}
 .hub.on{display:flex}
 .sheet{background:var(--bg);width:min(1080px,100%);max-height:94vh;border-radius:18px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-.shh{background:#15181c;color:#f2f2ee;padding:12px 16px 0;position:relative}
+.shh{background:#16293c;color:#f2f2ee;padding:12px 16px 0;position:relative}
 .shh h2{font-size:22px;margin:0;display:flex;gap:10px;align-items:center}.shh h2 i.tc{width:14px;height:14px;border-radius:4px;display:inline-block}
-.shh .x{position:absolute;right:10px;top:8px;width:44px;height:44px;border-radius:10px;border:0;background:#2a2e33;color:#fff;font-size:22px;cursor:pointer}
+.shh .x{position:absolute;right:10px;top:8px;width:44px;height:44px;border-radius:10px;border:0;background:#213e5b;color:#fff;font-size:22px;cursor:pointer}
 .tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-top:10px}
-.tabs button{flex:none;font:600 15px "Titillium Web";min-height:44px;padding:4px 14px;border:0;border-radius:10px 10px 0 0;background:transparent;color:#b9bec4;cursor:pointer}
+.tabs button{flex:none;font:600 15px "Exo 2";min-height:44px;padding:4px 14px;border:0;border-radius:10px 10px 0 0;background:transparent;color:#aebfcf;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
-.badge{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:0 5px}
+.badge{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:var(--red);color:var(--onacc);font-size:12px;font-weight:700;padding:0 5px}
 .hubc{padding:16px;overflow:auto;flex:1}
 .hubc .note{margin-bottom:8px}
 .welcome{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--yel);border-radius:12px;padding:12px 14px;margin-bottom:12px}.welcome ol{margin:6px 0 0;padding-left:20px;font-size:15px}.welcome li{margin:3px 0}
 .calg{display:flex;flex-wrap:wrap;gap:6px}.calg span{display:inline-flex;gap:6px;align-items:center;font-size:13px;border-radius:8px;padding:4px 8px;background:var(--panel);border:1px solid var(--line)}
-.calg span b{font-family:"Barlow Condensed";font-size:14px}.calg .done{opacity:.5}.calg .cur{background:var(--red);color:#fff;border-color:var(--red);font-weight:700}
+.calg span b{font-family:"Exo 2";font-size:14px}.calg .done{opacity:.5}.calg .cur{background:var(--red);color:var(--onacc);border-color:var(--red);font-weight:700}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .bonus{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(110deg,#123018,#24602e);color:#eef3ea;border-radius:12px;padding:12px 14px;margin-top:14px}.bonus p{margin:2px 0 0;font-size:14px;color:#cfe0c8;max-width:560px}
 .dcs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -301,144 +296,144 @@ tr.mine td{background:color-mix(in srgb,var(--me) 55%,transparent)}
 .dch{display:flex;gap:12px;align-items:center}.dci{flex:1;min-width:0}
 .dnm{font-size:20px;line-height:1.15;display:block}
 .meta{font-size:14px;color:var(--mute);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.role{font-size:12px;font-weight:700;border-radius:4px;padding:0 6px;color:#fff}.role.exp{background:#3a3fbf}.role.tal{background:#1f9d55}
+.role{font-size:12px;font-weight:700;border-radius:4px;padding:0 6px;color:#fff}.role.exp{background:#3a3fbf}.role.tal{background:#25a46f}
 .lvl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;margin-top:2px}.lvl small{color:var(--mute);font-size:12px;width:100%}
 .xpb{flex:1;min-width:80px;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.xpb i{display:block;height:100%;background:linear-gradient(90deg,#18c6f0,#2f7bff)}
-.ovr{display:flex;flex-direction:column;align-items:center;font:700 34px/1 "Barlow Condensed";background:var(--bg);border-radius:10px;padding:6px 10px}.ovr small{font:600 11px "Titillium Web";color:var(--mute)}
-.apn{margin:0;background:var(--yel);color:#111;border-radius:8px;padding:4px 10px;font-weight:700;font-size:14px}
+.ovr{display:flex;flex-direction:column;align-items:center;font:700 34px/1 "Exo 2";background:var(--bg);border-radius:10px;padding:6px 10px}.ovr small{font:600 11px "Exo 2";color:var(--mute)}
+.apn{margin:0;background:var(--yel);color:#122232;border-radius:8px;padding:4px 10px;font-weight:700;font-size:14px}
 .attrs{display:grid;gap:4px}
 .at{display:grid;grid-template-columns:6.2em 1fr 2.2em 40px;gap:8px;align-items:center;font-size:14px}
-.ab{position:relative;height:9px;border-radius:5px;background:var(--line);overflow:visible}.ab i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#f2c200,#1f9d55)}
+.ab{position:relative;height:9px;border-radius:5px;background:var(--line);overflow:visible}.ab i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#f2c200,#25a46f)}
 .ab u{position:absolute;top:-3px;width:2px;height:15px;background:var(--ink);opacity:.55}
-.at b{font-family:"Barlow Condensed";font-size:17px;text-align:right}
-.pl{width:40px;height:34px;border-radius:8px;border:0;background:var(--red);color:#fff;font:700 20px "Titillium Web";cursor:pointer;line-height:1}
+.at b{font-family:"Exo 2";font-size:17px;text-align:right}
+.pl{width:40px;height:34px;border-radius:8px;border:0;background:var(--red);color:var(--onacc);font:700 20px "Exo 2";cursor:pointer;line-height:1}
 .mentor{margin:0;font-size:14px;background:var(--bg);border-radius:8px;padding:6px 10px}
 .dcb{display:flex;gap:6px;flex-wrap:wrap}.dcb .opt{flex:1 1 45%;min-height:42px;font-size:14px}
 .pf summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center}
 .pfg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
 .pfg label,.setg label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:2px}
-.pfg input,.pfg select,.setg input{font:600 15px "Titillium Web";min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:4px 8px}
+.pfg input,.pfg select,.setg input{font:600 15px "Exo 2";min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:4px 8px}
 .pfg input[type=color],.setg input[type=color]{padding:2px;width:100%}
 .mks{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
 .mk{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}.mk b{font-size:16px}.mk .opt{min-height:42px;font-size:14px}
 .achs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
-.ach{display:flex;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;opacity:.6}.ach.ok{opacity:1;border-color:#1f9d55}
+.ach{display:flex;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;opacity:.6}.ach.ok{opacity:1;border-color:#25a46f}
 .ach .ai{font-size:22px}.ach b{display:block;font-size:15px}.ach small{color:var(--mute);font-size:12px}
 .setg{display:grid;gap:14px;max-width:620px}.lbl2{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}.seg3{display:flex;gap:6px;flex-wrap:wrap}.wt{background:var(--panel);border:1px solid var(--line);border-left:5px solid #4dabf7;border-radius:12px;padding:6px 12px 10px;margin:12px 0}.wtb{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px}.wtb .opt{display:flex;flex-direction:column;align-items:center;gap:2px}.wtb small{font-size:12px;color:var(--mute)}.wtc{margin-top:10px;padding:8px 10px;border-radius:10px;background:rgba(77,171,247,.1)}.wtc p{margin:4px 0 8px;font-size:14px}.stf .lv{font-size:12px;font-weight:700;color:var(--mute)}.poach{background:var(--panel);border:1px solid var(--line);border-left:5px solid #f59f00;border-radius:12px;padding:10px 12px;margin:0 0 12px}.poach p{margin:6px 0 8px;font-size:14px}.rpbar{position:absolute;left:8px;right:8px;bottom:56px;display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;z-index:5}.rpbar[hidden]{display:none}.rpbar span{background:rgba(0,0,0,.7);color:#fff;padding:6px 10px;border-radius:8px;font-weight:700}.rpbar button{background:rgba(0,0,0,.75);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer}.spo .lv{font-size:12px;font-weight:700;color:var(--mute)}.spo.gone{opacity:.55}.ups .up.spo{flex-direction:column;align-items:stretch;gap:8px}.spb{display:flex;gap:6px;flex-wrap:wrap}.spb .opt{flex:1;min-width:130px}.wxl{display:block;font-size:14px;margin:4px 0}.livb{display:grid;gap:8px}#livc{width:100%;max-width:480px;height:auto;aspect-ratio:16/5;border-radius:12px;display:block}.livr{display:flex;gap:16px;flex-wrap:wrap}.livr label{display:flex;align-items:center;gap:8px;font-size:14px}.livn{display:grid;gap:6px}.livn>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.livn>div>b{flex:1;min-width:80px}.livn span{display:flex;align-items:center;gap:6px}.livn .nb{min-width:2.2em;text-align:center;font-size:18px}.penl{color:#e5484d;font-weight:700}.lend{display:grid;gap:4px;margin-top:8px}.lend>div{font-size:13px;padding:6px 8px;border-radius:8px;background:rgba(127,127,127,.08);border:1px solid transparent}.lend>div.on{border-color:var(--acc,#e1251b)}.lend span{color:var(--mute)}.lend small{display:block;color:var(--mute);font-size:12px;margin-top:1px}
 .podium{display:flex;justify-content:center;align-items:flex-end;gap:8px;margin:10px 0 14px}
 .pd{display:flex;flex-direction:column;align-items:center;width:31%;max-width:180px;text-align:center}
 .pd .pn{font-weight:700;font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.pd small{color:var(--mute);font-size:12px}
-.pd .blk{width:100%;border-radius:10px 10px 0 0;display:grid;place-items:center;font:900 34px "Barlow Condensed";color:#fff;background:linear-gradient(180deg,var(--tc),color-mix(in srgb,var(--tc) 55%,#000));text-shadow:0 2px 0 rgba(0,0,0,.4);margin-top:4px}
+.pd .blk{width:100%;border-radius:10px 10px 0 0;display:grid;place-items:center;font:900 34px "Exo 2";color:#fff;background:linear-gradient(180deg,var(--tc),color-mix(in srgb,var(--tc) 55%,#000));text-shadow:0 2px 0 rgba(0,0,0,.4);margin-top:4px}
 .pd.p1 .blk{height:96px}.pd.p2 .blk{height:70px}.pd.p3 .blk{height:52px}.pd.own .pn{color:var(--red)}
-.xpl{margin:0;padding-left:18px;font-size:15px}.xpl li{margin:2px 0}.xpl small{color:var(--mute)}.lvup{color:#1f9d55;font-weight:700}
-.achnew{display:flex;flex-direction:column;gap:4px;margin-top:8px}.achnew span{background:var(--yel);color:#111;border-radius:8px;padding:4px 10px;font-weight:700;font-size:14px}
+.xpl{margin:0;padding-left:18px;font-size:15px}.xpl li{margin:2px 0}.xpl small{color:var(--mute)}.lvup{color:var(--ok);font-weight:700}
+.achnew{display:flex;flex-direction:column;gap:4px;margin-top:8px}.achnew span{background:var(--yel);color:#122232;border-radius:8px;padding:4px 10px;font-weight:700;font-size:14px}
 body.noscroll{overflow:hidden}
 .helm{flex:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
 @media(max-width:760px){.two,.dcs{grid-template-columns:1fr}.hub{padding:0}.sheet{max-height:100vh;height:100%;border-radius:0}.gp{flex-wrap:wrap;padding:10px 12px;gap:8px 12px}.gpflag{width:42px;height:28px}.gpt{flex:1 1 calc(100% - 60px)}.gpr{flex-direction:row;gap:8px;align-items:baseline}.gpr b{font-size:17px}.hubbtn{margin-left:auto;min-height:40px}.gpt span{white-space:normal}}
 @media(max-width:600px){.at{grid-template-columns:5.6em 1fr 2em 38px;gap:6px}.pfg{grid-template-columns:1fr}.dnm{font-size:18px}.mini{grid-template-columns:1fr}}
-.intro{position:absolute;left:12px;right:12px;bottom:14px;display:flex;gap:12px;align-items:center;background:rgba(12,14,17,.88);color:#f2f2ee;border-radius:14px;padding:12px 14px;border-left:8px solid var(--red);animation:inS .5s ease-out;max-width:620px}
-.go button.rl{font-size:14px;padding:6px 16px;background:rgba(20,22,26,.8)}
-.intro .gpflag{width:48px;height:32px}.intro b{display:block;font-size:20px;line-height:1.15}.intro small{display:block;color:#c5cad0;font-size:14px;line-height:1.35}
-.intro button{margin-left:auto;flex:none;font:700 14px "Titillium Web";min-height:40px;border-radius:8px;border:0;background:#2a2e33;color:#fff;padding:4px 12px;cursor:pointer}
+.intro{position:absolute;left:12px;right:12px;bottom:14px;display:flex;gap:12px;align-items:center;background:rgba(9,22,39,.88);color:#f2f2ee;border-radius:14px;padding:12px 14px;border-left:8px solid var(--red);animation:inS .5s ease-out;max-width:620px}
+.go button.rl{font-size:14px;padding:6px 16px;background:rgba(17,30,48,.8)}
+.intro .gpflag{width:48px;height:32px}.intro b{display:block;font-size:20px;line-height:1.15}.intro small{display:block;color:#bdcbd8;font-size:14px;line-height:1.35}
+.intro button{margin-left:auto;flex:none;font:700 14px "Exo 2";min-height:40px;border-radius:8px;border:0;background:#213e5b;color:#fff;padding:4px 12px;cursor:pointer}
 @keyframes inS{from{transform:translateY(20px);opacity:0}}
 .rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}.rules section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}.rules h3{margin:0 0 4px;font-size:16px}.rules p{margin:0;font-size:15px}
 #boost .bc{letter-spacing:2px}
-.logo{all:unset;cursor:pointer;font:900 clamp(22px,2.8vw,32px)/1.05 "Titillium Web",sans-serif;letter-spacing:.02em;color:#fff}.logo span{background:var(--red);color:#fff;padding:0 8px;border-radius:6px;font-size:.55em;vertical-align:.2em;letter-spacing:.12em}
+.logo{all:unset;cursor:pointer;font:900 clamp(22px,2.8vw,32px)/1.05 "Exo 2",sans-serif;letter-spacing:.02em;color:#fff}.logo span{background:var(--red);color:var(--onacc);padding:0 8px;border-radius:6px;font-size:.55em;vertical-align:.2em;letter-spacing:.12em}
 .logo:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
-.title{position:fixed;inset:0;z-index:9;background:radial-gradient(ellipse at 70% 20%,#3a1418 0%,#14161a 55%,#0b0c0e 100%);color:#f2f2ee;display:none;overflow:auto}
+.title{position:fixed;inset:0;z-index:9;background:radial-gradient(ellipse at 70% 20%,#3a1418 0%,#15283a 55%,#101e2b 100%);color:#f2f2ee;display:none;overflow:auto}
 .title.on{display:block}
-@media not all and (orientation:portrait) and (max-aspect-ratio:3/4){.title.picq{background:radial-gradient(ellipse 42% 75% at 50% 50%,rgba(11,12,14,.82),rgba(11,12,14,.55) 65%,rgba(11,12,14,.15) 100%),url(img/menue/titel-quer.jpg) center/cover no-repeat,#0b0c0e}.title.picq .tbg{display:none}}
-@media (orientation:portrait) and (max-aspect-ratio:3/4){.title.pich{background:linear-gradient(180deg,rgba(11,12,14,.6) 0%,rgba(11,12,14,.5) 20%,rgba(11,12,14,.62) 40%,rgba(11,12,14,.9) 54%,rgba(11,12,14,.96) 100%),url(img/menue/titel-hoch.jpg) center top/cover no-repeat,#0b0c0e}.title.pich .tbg{display:none}}
+@media not all and (orientation:portrait) and (max-aspect-ratio:3/4){.title.picq{background:radial-gradient(ellipse 42% 75% at 50% 50%,rgba(8,20,36,.82),rgba(8,20,36,.55) 65%,rgba(8,20,36,.15) 100%),url(img/menue/titel-quer.jpg) center/cover no-repeat,#101e2b}.title.picq .tbg{display:none}}
+@media (orientation:portrait) and (max-aspect-ratio:3/4){.title.pich{background:linear-gradient(180deg,rgba(8,20,36,.6) 0%,rgba(8,20,36,.5) 20%,rgba(8,20,36,.62) 40%,rgba(8,20,36,.9) 54%,rgba(8,20,36,.96) 100%),url(img/menue/titel-hoch.jpg) center top/cover no-repeat,#101e2b}.title.pich .tbg{display:none}}
 .title.picq .ttag,.title.pich .ttag,.title.picq .tsub,.title.pich .tsub{text-shadow:0 2px 8px rgba(0,0,0,.9)}
-.title:before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(90deg,#fff 0 14px,#111 14px 28px)}
+.title:before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(90deg,#fff 0 14px,#122232 14px 28px)}
 .tbg{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;opacity:.5}
 .tbg svg{width:min(130vw,1300px);height:auto;transform:rotate(-8deg) translateX(12%)}
 .tbg path{fill:none;stroke:#e1251b;stroke-width:3.5;stroke-linejoin:round;stroke-dasharray:14 10;animation:dash 2.2s linear infinite;filter:drop-shadow(0 0 6px rgba(225,37,27,.7))}
-.tbg path.base{stroke:#2a2e33;stroke-width:12;stroke-dasharray:none;animation:none;filter:none}
+.tbg path.base{stroke:#213e5b;stroke-width:12;stroke-dasharray:none;animation:none;filter:none}
 @keyframes dash{to{stroke-dashoffset:-48}}
 .tin{position:relative;max-width:560px;margin:0 auto;padding:clamp(40px,9vh,110px) 20px 40px;display:flex;flex-direction:column;gap:14px}
-.tlogo{font:900 clamp(48px,11vw,92px)/.9 "Titillium Web",sans-serif;letter-spacing:-.02em;margin:0;text-shadow:0 6px 24px rgba(0,0,0,.6)}
+.tlogo{font:900 clamp(48px,11vw,92px)/.9 "Exo 2",sans-serif;letter-spacing:-.02em;margin:0;text-shadow:0 6px 24px rgba(0,0,0,.6)}
 .tlogo i{font-style:normal;color:var(--red)}
-.tsub{display:flex;align-items:center;gap:12px;font:700 clamp(18px,3.4vw,26px) "Barlow Condensed",sans-serif;letter-spacing:.5em;text-transform:uppercase;color:#cfd3d6;margin-top:-4px}
+.tsub{display:flex;align-items:center;gap:12px;font:700 clamp(18px,3.4vw,26px) "Exo 2",sans-serif;letter-spacing:.5em;text-transform:uppercase;color:#c7d3de;margin-top:-4px}
 .tsub:after{content:"";flex:1;height:3px;background:linear-gradient(90deg,var(--red),transparent)}
-.ttag{color:#aeb4ba;font-size:16px;margin:0 0 10px}
-.tbtn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;font:700 20px "Titillium Web";min-height:64px;padding:10px 18px;border-radius:14px;border:1px solid #33383e;background:rgba(30,33,38,.88);color:#fff;cursor:pointer;backdrop-filter:blur(4px)}
-.tbtn small{display:block;font:400 14px "Titillium Web";color:#aeb4ba}
+.ttag{color:#a0b5c7;font-size:16px;margin:0 0 10px}
+.tbtn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;font:700 20px "Exo 2";min-height:64px;padding:10px 18px;border-radius:14px;border:1px solid #274868;background:rgba(27,41,60,.88);color:#fff;cursor:pointer;backdrop-filter:blur(4px)}
+.tbtn small{display:block;font:400 14px "Exo 2";color:#a0b5c7}
 .tbtn.pri{background:var(--red);border-color:var(--red)}.tbtn.pri small{color:#ffd9d6}
 .tbtn:hover:not(:disabled){transform:translateY(-1px);border-color:#fff}
 .tbtn .ar2{font-size:24px;opacity:.8}
 .trow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .trow .tbtn{min-height:52px;font-size:17px}
-.tcard{background:rgba(22,24,28,.92);border:1px solid #33383e;border-radius:14px;padding:14px;display:grid;gap:10px}
-.tcard label{display:flex;flex-direction:column;font-size:14px;color:#aeb4ba;gap:4px}
-.tcard input{font:600 17px "Titillium Web";min-height:46px;border-radius:10px;border:1px solid #3a3f45;background:#111316;color:#fff;padding:4px 10px}
+.tcard{background:rgba(19,32,50,.92);border:1px solid #274868;border-radius:14px;padding:14px;display:grid;gap:10px}
+.tcard label{display:flex;flex-direction:column;font-size:14px;color:#a0b5c7;gap:4px}
+.tcard input{font:600 17px "Exo 2";min-height:46px;border-radius:10px;border:1px solid #2a4f72;background:#142535;color:#fff;padding:4px 10px}
 .tcard input[type=color]{padding:3px;width:100%}
-.tcard .seg3 .opt{background:#24282c;color:#eee;border-color:#3a3f45}.tcard .seg3 .opt[aria-pressed=true]{background:#f2f2ee;color:#111}
-.slot{display:flex;gap:12px;align-items:center;justify-content:space-between;background:#111316;border-radius:10px;padding:10px 12px;flex-wrap:wrap}
-.slot b{display:block}.slot small{color:#aeb4ba;font-size:13px}.slot .btns{display:flex;gap:6px}
-.slot button{font:600 14px "Titillium Web";min-height:40px;border-radius:8px;border:1px solid #3a3f45;background:#24282c;color:#fff;padding:2px 12px;cursor:pointer}.slot button.go2{background:var(--red);border-color:var(--red)}
-.tback{all:unset;cursor:pointer;color:#aeb4ba;font-size:15px;min-height:40px;display:inline-flex;align-items:center}
-.tfoot{color:#7d848b;font-size:13px;margin-top:10px}
-.studio{font:700 13px "Titillium Web";letter-spacing:.32em;text-transform:uppercase;color:#ffd21f;display:flex;align-items:center;gap:10px}.studio:before{content:"";width:28px;height:3px;background:#ffd21f}.studio span{color:#8b9299;letter-spacing:.2em}
+.tcard .seg3 .opt{background:#1e3852;color:#eee;border-color:#2a4f72}.tcard .seg3 .opt[aria-pressed=true]{background:#f2f2ee;color:#122232}
+.slot{display:flex;gap:12px;align-items:center;justify-content:space-between;background:#142535;border-radius:10px;padding:10px 12px;flex-wrap:wrap}
+.slot b{display:block}.slot small{color:#a0b5c7;font-size:13px}.slot .btns{display:flex;gap:6px}
+.slot button{font:600 14px "Exo 2";min-height:40px;border-radius:8px;border:1px solid #2a4f72;background:#1e3852;color:#fff;padding:2px 12px;cursor:pointer}.slot button.go2{background:var(--red);border-color:var(--red)}
+.tback{all:unset;cursor:pointer;color:#a0b5c7;font-size:15px;min-height:40px;display:inline-flex;align-items:center}
+.tfoot{color:#6485a4;font-size:13px;margin-top:10px}
+.studio{font:700 13px "Exo 2";letter-spacing:.32em;text-transform:uppercase;color:#ffd21f;display:flex;align-items:center;gap:10px}.studio:before{content:"";width:28px;height:3px;background:#ffd21f}.studio span{color:#7693ae;letter-spacing:.2em}
 .warn{background:#3a1418;border:1px solid var(--red);border-radius:10px;padding:8px 12px;font-size:14px}
 
 /* v8: Navigation wie bei Wallace Simulations */
 header.top{position:sticky;top:0;z-index:7;padding:8px max(2.5vw,12px) 10px;border-bottom:0}
 .tin2{display:flex;align-items:center;gap:12px;max-width:1240px;margin:0 auto}
-.tin2 .grow{flex:1;min-width:0}.tin2 h1{margin:0;line-height:1}#hsub{margin:2px 0 0;color:#b9bec4;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.av{flex:none;width:48px;height:48px;border-radius:12px;border:2px solid var(--yel);background:#24282c;padding:2px;cursor:pointer;display:grid;place-items:center}
-.money{flex:none;border:2px solid var(--yel);border-radius:10px;background:rgba(0,0,0,.3);color:var(--yel);font:700 18px "Barlow Condensed";padding:4px 10px;min-height:44px;cursor:pointer;white-space:nowrap}
-.menu{flex:none;width:44px;height:44px;border-radius:10px;border:1px solid #3a3f45;background:#24282c;color:#fff;font-size:20px;cursor:pointer}
+.tin2 .grow{flex:1;min-width:0}.tin2 h1{margin:0;line-height:1}#hsub{margin:2px 0 0;color:#aebfcf;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.av{flex:none;width:48px;height:48px;border-radius:12px;border:2px solid var(--yel);background:#1e3852;padding:2px;cursor:pointer;display:grid;place-items:center}
+.money{flex:none;border:2px solid var(--yel);border-radius:10px;background:rgba(0,0,0,.3);color:var(--yel);font:700 18px "Exo 2";padding:4px 10px;min-height:44px;cursor:pointer;white-space:nowrap}
+.menu{flex:none;width:44px;height:44px;border-radius:10px;border:1px solid #2a4f72;background:#1e3852;color:#fff;font-size:20px;cursor:pointer}
 .views{display:block;padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
 .vin{max-width:1180px;margin:0 auto;padding:14px max(2.5vw,12px) 10px}
 .vin.rk{padding-bottom:0}
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:8;background:#14161a;border-top:3px solid var(--red);padding-bottom:env(safe-area-inset-bottom,0px);--tbg:#14161a}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:8;background:#15283a;border-top:3px solid var(--red);padding-bottom:env(safe-area-inset-bottom,0px);--tbg:#15283a}
 .tabbar .in{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;max-width:760px;margin:0 auto;padding:6px 6px}
-.tabbar button{position:relative;border:0;background:none;color:#8b9299;border-radius:10px;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:600 12px "Titillium Web";cursor:pointer}
+.tabbar button{position:relative;border:0;background:none;color:#7693ae;border-radius:10px;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:600 12px "Exo 2";cursor:pointer}
 .tabbar svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.tabbar button[aria-current=true]{color:#fff;background:linear-gradient(180deg,#2a1416,#1d1f23)}.tabbar button[aria-current=true] svg{stroke:var(--red)}
-.tabbar button[data-n]::after{content:attr(data-n);position:absolute;top:4px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--red);color:#fff;font:700 11px/18px "Titillium Web";border:2px solid #14161a}
-.tabbar button.live::after{background:#1f9d55}
+.tabbar button[aria-current=true]{color:#fff;background:linear-gradient(180deg,#2a1416,#1a3146)}.tabbar button[aria-current=true] svg{stroke:var(--red)}
+.tabbar button[data-n]::after{content:attr(data-n);position:absolute;top:4px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--red);color:var(--onacc);font:700 11px/18px "Exo 2";border:2px solid #15283a}
+.tabbar button.live::after{background:#25a46f}
 @media(min-width:900px){.tabbar button{flex-direction:row;gap:8px;font-size:15px;min-height:50px}.tabbar button[data-n]::after{left:auto;right:8px;top:6px}}
 .ktabs{border:2px solid var(--red);border-radius:16px;padding:6px 8px 8px;margin:0 0 12px;background:rgba(225,37,27,.05)}
-.ktabs .khint{margin:0 0 6px;font:700 12px "Titillium Web";color:var(--red);text-align:center;letter-spacing:.02em}
+.ktabs .khint{margin:0 0 6px;font:700 12px "Exo 2";color:var(--red);text-align:center;letter-spacing:.02em}
 .ktabs .kin{display:grid;gap:6px}
 .ktabs.blink{animation:kblink 1.6s ease-in-out infinite}@keyframes kblink{50%{box-shadow:0 0 0 5px rgba(225,37,27,.28);border-color:#ff7a70}}
 @media(prefers-reduced-motion:reduce){.ktabs.blink{animation:none}}
 @media(max-width:420px){.ktabs{padding:5px 5px 6px}.ktabs .kin{gap:4px}.ktabs button{font-size:13px!important;padding:3px 2px!important;min-width:0}.ktabs button small{display:none}.ktabs button{min-height:40px!important}}
 @media(max-width:370px){.logo{font-size:16px!important}.money{font-size:13px!important;padding:2px 5px!important}header .menu{width:34px!important;height:38px}.av{width:36px!important;height:36px!important}.tin2{gap:6px!important}}
-.ktabs button{border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font:700 16px "Titillium Web";min-height:50px;padding:4px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
-.ktabs button small{font:600 11px "Titillium Web";color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
-.ktabs button[aria-pressed=true]{border-color:var(--red);background:linear-gradient(160deg,#2a1416,#16181b);color:#fff}.ktabs button[aria-pressed=true] small{color:#ffb4ae}
+.ktabs button{border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font:700 16px "Exo 2";min-height:50px;padding:4px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+.ktabs button small{font:600 11px "Exo 2";color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.ktabs button[aria-pressed=true]{border-color:var(--red);background:linear-gradient(160deg,#2a1416,#16293c);color:#fff}.ktabs button[aria-pressed=true] small{color:#ffb4ae}
 .ktabs:empty{display:none}
-.rhead{background:#16181b;border-radius:14px;padding:10px 12px;display:grid;gap:8px}.rhead .info{margin:0}
+.rhead{background:#16293c;border-radius:14px;padding:10px 12px;display:grid;gap:8px}.rhead .info{margin:0}
 .cockpit{bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 .vh{display:flex;align-items:center;gap:10px;margin:0 0 10px}.vh h2{margin:0;font-size:24px;font-weight:900}
-.nextc{position:relative;overflow:hidden;background:#15181c;color:#f2f2ee;border-radius:18px;padding:16px;display:grid;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.nextc{position:relative;overflow:hidden;background:#16293c;color:#f2f2ee;border-radius:18px;padding:16px;display:grid;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .nextc:before{content:"";position:absolute;inset:0;background:var(--fl);opacity:.18;-webkit-mask:linear-gradient(100deg,#000,transparent 65%);mask:linear-gradient(100deg,#000,transparent 65%)}
-.nextc>*{position:relative}.nextc .r1{display:flex;gap:14px;align-items:center}.nextc small{color:#aeb4ba;font-size:13px}.nextc b.g{font-size:clamp(22px,3vw,30px);font-weight:900;line-height:1.1;display:block}
-.nextc .go3{justify-self:start;font:900 18px "Titillium Web";min-height:52px;padding:6px 22px;border-radius:12px;border:0;background:var(--red);color:#fff;cursor:pointer;box-shadow:0 6px 18px rgba(225,37,27,.4)}
+.nextc>*{position:relative}.nextc .r1{display:flex;gap:14px;align-items:center}.nextc small{color:#a0b5c7;font-size:13px}.nextc b.g{font-size:clamp(22px,3vw,30px);font-weight:900;line-height:1.1;display:block}
+.nextc .go3{justify-self:start;font:900 18px "Exo 2";min-height:52px;padding:6px 22px;border-radius:12px;border:0;background:var(--red);color:var(--onacc);cursor:pointer;box-shadow:0 6px 18px rgba(225,37,27,.4)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 0}
-.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;text-align:left;font:inherit;color:inherit;cursor:pointer}.kpi small{display:block;color:var(--mute);font-size:12px}.kpi b{font:700 24px/1.1 "Barlow Condensed"}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;text-align:left;font:inherit;color:inherit;cursor:pointer}.kpi small{display:block;color:var(--mute);font-size:12px}.kpi b{font:700 24px/1.1 "Exo 2"}
 .news{list-style:none;margin:0;padding:0;display:grid;gap:6px}.news li{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:10px;padding:8px 12px;font-size:15px}.news li small{display:block;color:var(--mute);font-size:12px}
-.calrow{display:grid;grid-template-columns:34px 34px 1fr auto;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:6px}.calrow.cur{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}.calrow.done{opacity:.7}.calrow b.n{font:700 20px "Barlow Condensed";text-align:center}.calrow small{display:block;color:var(--mute);font-size:13px}
+.calrow{display:grid;grid-template-columns:34px 34px 1fr auto;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:6px}.calrow.cur{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}.calrow.done{opacity:.7}.calrow b.n{font:700 20px "Exo 2";text-align:center}.calrow small{display:block;color:var(--mute);font-size:13px}
 .qlist td{padding:6px}
 .fig{scroll-margin-top:76px}
 @media(max-width:600px){.intro{bottom:auto;top:52px;left:8px;right:8px;padding:8px 10px}.intro b{font-size:16px}.intro small{font-size:12px}}
 @media(max-width:600px){.gpr{display:none!important}.cstrip .hubbtn{min-height:36px;font-size:13px;padding:2px 10px}.gp{padding:8px 10px}.gpt b{font-size:18px}header.top{padding:6px 10px 8px}.av{width:42px;height:42px}.logo{font-size:20px}.money{font-size:16px;padding:2px 8px}.menu{width:40px}.ktabs button{min-height:46px;font-size:14px}.vin{padding-top:10px}}
 .crest{vertical-align:-5px;flex:none;display:inline-block}.crs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}.crb{display:flex;gap:6px;margin-top:4px}.crb .opt{min-height:34px;font-size:13px;padding:2px 10px}.pd .crest{margin-bottom:4px}
 .backbar{display:flex;align-items:center;gap:10px;margin:0 0 10px;min-height:40px}
-.backb{flex:none;font:700 15px "Titillium Web";min-height:40px;padding:4px 14px 4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.backb{flex:none;font:700 15px "Exo 2";min-height:40px;padding:4px 14px 4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
 .backb:hover{border-color:var(--red)}.crumb{color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .backb.inres{margin-bottom:8px}
-.qmenu{position:fixed;top:calc(62px + env(safe-area-inset-top,0px));right:max(10px,calc(50vw - 590px));z-index:60;min-width:230px;background:#1b1e21;border:1px solid #3a3f45;border-radius:14px;padding:6px;box-shadow:0 14px 40px rgba(0,0,0,.45);display:flex;flex-direction:column}
-.qmenu[hidden]{display:none}.qmenu button{all:unset;cursor:pointer;color:#e6e8ea;font-weight:600;font-size:16px;padding:12px 14px;border-radius:9px}.qmenu button:hover,.qmenu button:focus-visible{background:#2a2f34}.qmenu hr{border:0;border-top:1px solid #3a3f45;margin:4px 6px}
-.tback{border:1px solid #3a3f45;border-radius:999px;padding:4px 14px 4px 10px;font-weight:700;color:#e6e8ea;align-self:flex-start}
+.qmenu{position:fixed;top:calc(62px + env(safe-area-inset-top,0px));right:max(10px,calc(50vw - 590px));z-index:60;min-width:230px;background:#192f44;border:1px solid #2a4f72;border-radius:14px;padding:6px;box-shadow:0 14px 40px rgba(0,0,0,.45);display:flex;flex-direction:column}
+.qmenu[hidden]{display:none}.qmenu button{all:unset;cursor:pointer;color:#e6e8ea;font-weight:600;font-size:16px;padding:12px 14px;border-radius:9px}.qmenu button:hover,.qmenu button:focus-visible{background:#223f5b}.qmenu hr{border:0;border-top:1px solid #2a4f72;margin:4px 6px}
+.tback{border:1px solid #2a4f72;border-radius:999px;padding:4px 14px 4px 10px;font-weight:700;color:#e6e8ea;align-self:flex-start}
 
 /* v22 Feinschliff */
-body{background:radial-gradient(1200px 500px at 50% -200px,light-dark(#f6f7f3,#1a1d21),transparent),var(--bg)}
+body{background:radial-gradient(1200px 500px at 50% -200px,#192e43,transparent),var(--bg)}
 .ico{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
-.nextc.hero{background:radial-gradient(120% 140% at 100% 0,#2a2f36 0,#15181c 55%),#15181c;padding:14px 16px 16px;gap:8px}
+.nextc.hero{background:radial-gradient(120% 140% at 100% 0,#22405d 0,#16293c 55%),#16293c;padding:14px 16px 16px;gap:8px}
 .nextc.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 2px,transparent 2px 5px),repeating-linear-gradient(-45deg,rgba(0,0,0,.18) 0 2px,transparent 2px 5px);z-index:0}
 .nextc.hero>*{z-index:1}.nextc.hero:before{z-index:0}
 .nextc.hero{box-shadow:0 10px 30px rgba(0,0,0,.25),inset 0 -5px 0 0 var(--red)}
@@ -446,13 +441,13 @@ body{background:radial-gradient(1200px 500px at 50% -200px,light-dark(#f6f7f3,#1
 .nextc .go3{transition:transform .15s,box-shadow .15s;background:linear-gradient(180deg,#f0382e,#c81d14)}.nextc .go3:active{transform:scale(.97)}
 .kpis.k4{grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}@media(min-width:620px){.kpis.k4{grid-template-columns:repeat(4,1fr)}}
 .kpi{position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:8px;align-items:center;padding:8px 10px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 4px 12px rgba(0,0,0,.04);transition:transform .15s,box-shadow .15s}
-.kpi .ico{grid-row:1/3;width:30px;height:30px;padding:6px;border-radius:10px;background:light-dark(#f1f2ef,#25292e);color:var(--red)}
-.kpi small{font-size:11.5px}.kpi b{font-size:21px}.kpi b i{font:600 12px "Titillium Web";color:var(--mute);margin-left:6px;font-style:normal}
-.kpi.hot{border-color:#f5b800}.kpi.hot .ico{background:#ffd21f;color:#14161a}
+.kpi .ico{grid-row:1/3;width:30px;height:30px;padding:6px;border-radius:10px;background:#1f3a54;color:var(--red)}
+.kpi small{font-size:11.5px}.kpi b{font-size:21px}.kpi b i{font:600 12px "Exo 2";color:var(--mute);margin-left:6px;font-style:normal}
+.kpi.hot{border-color:#f5b800}.kpi.hot .ico{background:#ffd21f;color:#15283a}
 .kpi:active,.todo button:active,.ups .up:active{transform:scale(.985)}
 .todo{gap:6px;margin:10px 0}.todo button{padding:8px 12px;font-size:14.5px;box-shadow:0 1px 2px rgba(0,0,0,.05)}.todo button span{font-size:19px}
-.htabs{display:flex;gap:4px;background:light-dark(#dfe2dc,#1f2226);border-radius:12px;padding:4px;margin:14px 0 8px}
-.htabs button{flex:1;border:0;background:none;border-radius:9px;padding:8px 6px;font:700 14px "Titillium Web";color:var(--mute);cursor:pointer;transition:background .2s,color .2s}
+.htabs{display:flex;gap:4px;background:#1b334a;border-radius:12px;padding:4px;margin:14px 0 8px}
+.htabs button{flex:1;border:0;background:none;border-radius:9px;padding:8px 6px;font:700 14px "Exo 2";color:var(--mute);cursor:pointer;transition:background .2s,color .2s}
 .htabs button[aria-selected=true]{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .anim .hpane{animation:fu .25s ease both}.hpane table{width:100%}.hpane .two{gap:10px}.hpane .linkbtn{margin-top:6px}
 .h3{display:flex;align-items:center;gap:8px}.h3:before{content:"";width:4px;height:1em;border-radius:2px;background:linear-gradient(180deg,var(--red),#ff7a45);flex:none}
@@ -469,33 +464,33 @@ body{background:radial-gradient(1200px 500px at 50% -200px,light-dark(#f6f7f3,#1
 .dstat{display:grid!important;grid-template-columns:repeat(3,1fr);gap:6px}@media(min-width:700px){.dstat{grid-template-columns:repeat(6,1fr)}}
 .dstat>span{min-width:0!important;justify-content:center;padding:6px 4px!important}.dstat .dform{background:var(--bg)!important;flex-direction:column!important;gap:2px!important}.dstat .tip{width:16px;height:16px;font-size:10px;line-height:16px;margin:0 0 0 4px;vertical-align:1px}
 .dstat em.dl{font-style:normal;display:flex;align-items:center}
-#tablec tbody tr:nth-child(1)>td:first-child,.hpane tbody tr:nth-child(1)>td:first-child{color:#d4a017}#tablec tbody tr:nth-child(2)>td:first-child,.hpane tbody tr:nth-child(2)>td:first-child{color:#9aa3ab}#tablec tbody tr:nth-child(3)>td:first-child,.hpane tbody tr:nth-child(3)>td:first-child{color:#c27a44}
+#tablec tbody tr:nth-child(1)>td:first-child,.hpane tbody tr:nth-child(1)>td:first-child{color:#d4a017}#tablec tbody tr:nth-child(2)>td:first-child,.hpane tbody tr:nth-child(2)>td:first-child{color:#8aa3bb}#tablec tbody tr:nth-child(3)>td:first-child,.hpane tbody tr:nth-child(3)>td:first-child{color:#c27a44}
 .ups .up>div{flex:1;min-width:0}.ups .up>button{flex:none;white-space:nowrap}
 .nextc>b.g{justify-self:start;text-align:left}
 @media(min-width:900px){.fig .ctrl{top:10px;bottom:auto}}
 details.achd{margin-top:10px}details.achd .achs{margin-top:8px}
 
 details.sgrp{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0;box-shadow:0 1px 2px rgba(0,0,0,.05)}
-details.sgrp>summary{cursor:pointer;list-style:none;padding:12px 14px;font:800 16px "Titillium Web";display:flex;align-items:center;gap:8px}
+details.sgrp>summary{cursor:pointer;list-style:none;padding:12px 14px;font:800 16px "Exo 2";display:flex;align-items:center;gap:8px}
 details.sgrp>summary::-webkit-details-marker{display:none}details.sgrp>summary:after{content:"▾";margin-left:auto;color:var(--mute);transition:transform .2s}details.sgrp[open]>summary:after{transform:rotate(180deg)}
 details.sgrp>summary:before{content:"";width:4px;height:1em;border-radius:2px;background:linear-gradient(180deg,var(--red),#ff7a45)}
 .sgb{display:grid;gap:14px;padding:2px 14px 14px}
 .calrow{grid-template-columns:30px 26px 1fr auto;gap:8px;padding:6px 10px;margin-bottom:4px;border-radius:9px}
 .calrow b.n{font-size:17px}.calrow .cm{min-width:0}.calrow .cm b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.calrow .cm small{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.calrow .cr{color:var(--ink);font-weight:600}.cnx{font:700 11px "Titillium Web";background:var(--red);color:#fff;border-radius:999px;padding:2px 8px}.cok{color:#1f9d55;font-weight:800}
+.calrow .cr{color:var(--ink);font-weight:600}.cnx{font:700 11px "Exo 2";background:var(--red);color:var(--onacc);border-radius:999px;padding:2px 8px}.cok{color:var(--ok);font-weight:800}
 .side .cockpit{position:static;margin-bottom:16px;box-shadow:0 6px 22px rgba(0,0,0,.12)}
 @media(min-width:1001px){.fig .ctrl{top:auto;bottom:10px}}
 
 /* v25 Boxenfunk-Design */
-body[data-cw=kart]{--red:#ff5a1f;--onacc:#fff;--hero1:#3d1d63;--hero2:#1a0f2e}
-body[data-cw=fn]{--red:#2f7bff;--onacc:#fff;--hero1:#14305e;--hero2:#0b1730}
-body[data-cw=gt]{--red:#f5a400;--onacc:#16120a;--hero1:#1c2546;--hero2:#0b0f22}
-body[data-cw=proto]{--red:#14c3b3;--onacc:#05201d;--hero1:#0f3036;--hero2:#071417}
-body[data-cw=koenig]{--red:#d4af37;--onacc:#15120a;--hero1:#2a2416;--hero2:#09090a}
-.nextc.hero{background:radial-gradient(120% 140% at 100% 0,var(--hero1,#2a2f36) 0,var(--hero2,#15181c) 60%),var(--hero2,#15181c)}
+body[data-cw=kart]{--cw:#ff5a1f;--cwt:#1a0c04}
+body[data-cw=fn]{--cw:#6aa8ff;--cwt:#07172e}
+body[data-cw=gt]{--cw:#f5a400;--cwt:#16120a}
+body[data-cw=proto]{--cw:#14c3b3;--cwt:#05201d}
+body[data-cw=koenig]{--cw:#d4af37;--cwt:#15120a}
+.nextc.hero{background:radial-gradient(120% 140% at 100% 0,var(--hero1,#22405d) 0,var(--hero2,#16293c) 60%),var(--hero2,#16293c)}
 .nextc .go3{background:linear-gradient(180deg,color-mix(in srgb,var(--red) 80%,#fff),var(--red));color:var(--onacc,#fff);box-shadow:0 6px 18px color-mix(in srgb,var(--red) 45%,transparent)}
 .logo span{background:var(--red);color:var(--onacc,#fff)}
-body[data-cw=koenig] header.top,body[data-cw=koenig] .tabbar{background:#0a0a0b}body[data-cw=koenig] .nextc.hero{border:1px solid rgba(212,175,55,.45)}
+body[data-cw=koenig] header.top,body[data-cw=koenig] .tabbar{background:#0f1c29}body[data-cw=koenig] .nextc.hero{border:1px solid rgba(212,175,55,.45)}
 body[data-cw=koenig] .nextc b.g{background:linear-gradient(180deg,#fff3c4,#d4af37);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hlogo{display:inline-block;width:30px;height:30px;vertical-align:-7px;margin-right:6px}.hlogo svg{display:block}
 @media(max-width:420px){.hlogo{display:none}}
@@ -506,8 +501,8 @@ body[data-cw=koenig] .nextc b.g{background:linear-gradient(180deg,#fff3c4,#d4af3
 @keyframes tsl{from{opacity:0;transform:translateX(-30px) skewX(-8deg)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.tmark .bflogo,.bflogo .w1,.bflogo .w2,.title .studio,.title .tlogo,.title .tsub,.title .ttag{animation:none}}
 /* Funk-Look */
-.card{background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px),linear-gradient(180deg,#1b1f24,#121417);border-left-color:var(--yel)}
-.card .rhd{display:flex;align-items:center;gap:8px;font:800 11px "Titillium Web";letter-spacing:.22em;color:var(--yel);margin:-2px 0 4px}
+.card{background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px),linear-gradient(180deg,#1a3046,#142636);border-left-color:var(--yel)}
+.card .rhd{display:flex;align-items:center;gap:8px;font:800 11px "Exo 2";letter-spacing:.22em;color:var(--yel);margin:-2px 0 4px}
 .rdot{width:8px;height:8px;border-radius:50%;background:#ff3b30;box-shadow:0 0 8px #ff3b30;animation:blink 1s steps(2) infinite;flex:none}
 @keyframes blink{50%{opacity:.25}}
 .lvl{margin-left:auto;display:flex;align-items:flex-end;gap:2px;height:14px}.lvl i{width:3px;background:#7CFC9A;border-radius:1px;animation:lv .6s ease-in-out infinite alternate}
@@ -515,32 +510,32 @@ body[data-cw=koenig] .nextc b.g{background:linear-gradient(180deg,#fff3c4,#d4af3
 @keyframes lv{from{transform:scaleY(.3)}to{transform:scaleY(1)}}.lvl i{transform-origin:bottom}
 #tick li.me{background:linear-gradient(90deg,color-mix(in srgb,var(--yel) 14%,transparent),transparent 70%);border-radius:6px;padding-left:6px}
 /* Telemetrie */
-#mine .stats{background:#0d1013;border-radius:12px;padding:10px;color:#cfd3d6;gap:8px}
-#mine .stats>div{background:#151a1f;border:1px solid #232a31;border-radius:9px;padding:6px 8px;position:relative}
-#mine .stats small{color:#8b96a0;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
-#mine .stats span{font:700 24px/1.1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;color:#7CFC9A;text-shadow:0 0 8px rgba(124,252,154,.45);letter-spacing:.03em}
+#mine .stats{background:#122130;border-radius:12px;padding:10px;color:#c7d3de;gap:8px}
+#mine .stats>div{background:#172b3e;border:1px solid #1f3a54;border-radius:9px;padding:6px 8px;position:relative}
+#mine .stats small{color:#7a97b1;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+#mine .stats span{font:700 24px/1.1 "Exo 2",sans-serif;font-variant-numeric:tabular-nums;color:#7CFC9A;text-shadow:0 0 8px rgba(124,252,154,.45);letter-spacing:.03em}
 #mine .stats .penl{color:#ff6b6b}
-.gg{display:block;width:64px;height:38px;margin-top:2px}.gg .gbg{fill:none;stroke:#2a3138;stroke-width:5;stroke-linecap:round}.gg .gfg{fill:none;stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 0 3px currentColor)}
+.gg{display:block;width:64px;height:38px;margin-top:2px}.gg .gbg{fill:none;stroke:#23415e;stroke-width:5;stroke-linecap:round}.gg .gfg{fill:none;stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 0 3px currentColor)}
 #mine .stats>div:has(.gg){display:grid;grid-template-columns:1fr auto;align-items:end}#mine .stats>div:has(.gg) small{grid-column:1/3}
 .lap,#board td:last-child{font-variant-numeric:tabular-nums}
-.lap{font-family:"Barlow Condensed",sans-serif;letter-spacing:.04em;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.lap{font-family:"Exo 2",sans-serif;letter-spacing:.04em;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 /* Kommandostand */
-.pitwall{background:linear-gradient(180deg,#1a1d21,#121417);border-radius:20px;padding:8px 8px 10px;box-shadow:0 12px 30px rgba(0,0,0,.25);border-top:4px solid var(--red);margin-bottom:12px}
-.pwh{display:flex;align-items:center;gap:8px;color:#cfd3d6;font:800 12px "Titillium Web";letter-spacing:.16em;text-transform:uppercase;padding:2px 6px 8px}.pwc{margin-left:auto;color:var(--red);letter-spacing:.08em}
+.pitwall{background:linear-gradient(180deg,#192e43,#142636);border-radius:20px;padding:8px 8px 10px;box-shadow:0 12px 30px rgba(0,0,0,.25);border-top:4px solid var(--red);margin-bottom:12px}
+.pwh{display:flex;align-items:center;gap:8px;color:#c7d3de;font:800 12px "Exo 2";letter-spacing:.16em;text-transform:uppercase;padding:2px 6px 8px}.pwc{margin-left:auto;color:var(--red);letter-spacing:.08em}
 .pitwall .nextc.hero{box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),inset 0 -4px 0 0 var(--red)}
 .pitwall .kpis.k4{margin:8px 0 0}
-.pitwall .kpi{background:#0d1013;border:1px solid #232a31;color:#cfd3d6;box-shadow:inset 0 0 18px rgba(0,0,0,.6)}
-.pitwall .kpi small{color:#8b96a0;text-transform:uppercase;letter-spacing:.06em;font-size:10.5px}
-.pitwall .kpi b{color:#7CFC9A;text-shadow:0 0 8px rgba(124,252,154,.4);font-variant-numeric:tabular-nums}.pitwall .kpi b i{color:#6c7781}
-.pitwall .kpi .ico{background:#1b2127;color:var(--red)}.pitwall .kpi.hot{border-color:#f5b800}.pitwall .kpi.hot b{color:#ffd21f;text-shadow:0 0 8px rgba(255,210,31,.5)}
+.pitwall .kpi{background:#122130;border:1px solid #1f3a54;color:#c7d3de;box-shadow:inset 0 0 18px rgba(0,0,0,.6)}
+.pitwall .kpi small{color:#7a97b1;text-transform:uppercase;letter-spacing:.06em;font-size:10.5px}
+.pitwall .kpi b{color:#7CFC9A;text-shadow:0 0 8px rgba(124,252,154,.4);font-variant-numeric:tabular-nums}.pitwall .kpi b i{color:#587895}
+.pitwall .kpi .ico{background:#1b3248;color:var(--red)}.pitwall .kpi.hot{border-color:#f5b800}.pitwall .kpi.hot b{color:#ffd21f;text-shadow:0 0 8px rgba(255,210,31,.5)}
 
 /* v26 Studio-Splash */
-.splash{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(ellipse at 50% 40%,#23262b,#0b0c0e 70%);color:#f2f2ee;cursor:pointer;transition:opacity .45s}
+.splash{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(ellipse at 50% 40%,#1e3750,#101e2b 70%);color:#f2f2ee;cursor:pointer;transition:opacity .45s}
 .splash.out{opacity:0;pointer-events:none}.splash[hidden]{display:none}
 .splash .wsm{width:min(34vw,140px);height:auto;animation:lpop .8s cubic-bezier(.2,1.4,.4,1) both;filter:drop-shadow(0 10px 30px rgba(255,180,30,.25))}
-.splash b{font:900 clamp(22px,6vw,34px)/1 "Titillium Web",sans-serif;letter-spacing:.3em;display:flex;flex-direction:column;align-items:center;gap:6px;animation:fu .6s .35s both}
-.splash b span{font:700 clamp(11px,3vw,14px) "Titillium Web";letter-spacing:.55em;color:#ffd21f}
-.splash small{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));color:#6c7781;font-size:12px;animation:fu .5s .9s both}
+.splash b{font:900 clamp(22px,6vw,34px)/1 "Exo 2",sans-serif;letter-spacing:.3em;display:flex;flex-direction:column;align-items:center;gap:6px;animation:fu .6s .35s both}
+.splash b span{font:700 clamp(11px,3vw,14px) "Exo 2";letter-spacing:.55em;color:#ffd21f}
+.splash small{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));color:#587895;font-size:12px;animation:fu .5s .9s both}
 @media(prefers-reduced-motion:reduce){.splash .wsm,.splash b,.splash small{animation:none}}
 
 .inq #row2,.inq #row3,.inq #boost{display:none}
@@ -555,14 +550,220 @@ body[data-cw=koenig] .nextc b.g{background:linear-gradient(180deg,#fff3c4,#d4af3
  .fig{scroll-margin-top:4px}
  #res{padding-top:8px}
 }
+/* ===== Gemeinsames Design der Wallace-Manager (Vorlage: Bully-Manager) ===== */
+.logo,.tlogo,h2,.h3,.vh h2,.nextc b.g,.gpt b,.dnm,.sec b.st,.sb,.lap,.kpi b,.pd .blk,.intro b,.ovr,.stats span,.stg b,.calrow b.n,.money,.act .big,.go button,.nextc .go3{font-family:"Russo One","Exo 2",system-ui,sans-serif;font-weight:400;letter-spacing:0}
+body{font-size:15px;background:radial-gradient(ellipse at 70% 0,rgba(61,131,177,.15),transparent 55%) fixed,var(--bg)}
+button{-webkit-tap-highlight-color:transparent}
+button:focus-visible,select:focus-visible{outline-color:var(--red)}
+/* Kopfzeile */
+header.top{background:#101e2d;border-bottom:1px solid var(--line);box-shadow:inset 0 -2px var(--red);padding:9px max(2.5vw,12px) 10px}
+header:after{display:none}
+body[data-cw=koenig] header.top,body[data-cw=koenig] .tabbar{background:#101e2d}
+.logo{font-size:clamp(17px,2.2vw,23px);line-height:1.1;color:var(--ink);letter-spacing:0}
+.logo span{all:unset}
+.hlogo{width:26px;height:26px;vertical-align:-6px}.hlogo svg{width:26px;height:26px}
+.lgb{display:inline-block;vertical-align:3px;margin-left:8px;font:800 10px/1 "Exo 2",sans-serif;letter-spacing:.06em;text-transform:uppercase;border-radius:5px;padding:4px 8px;background:var(--cw);color:var(--cwt)}
+#hsub{color:var(--mute);font-size:12.5px;margin-top:3px}
+.av{border:1px solid rgba(255,255,255,.19);background:rgba(255,255,255,.043);border-radius:12px}
+.money{border:1px solid rgba(255,209,120,.45);background:rgba(255,255,255,.043);border-radius:12px;font-size:16px;color:var(--yel);padding:4px 12px}
+.menu{border:1px solid rgba(255,255,255,.19);background:rgba(255,255,255,.043);border-radius:12px;color:var(--ink)}
+.menu:hover,.av:hover,.money:hover,.hp button:hover{border-color:var(--red)}
+.hp{display:flex;gap:6px;margin-top:6px}
+.hp button{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:2px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.21);background:rgba(255,255,255,.043);color:var(--ink);font:700 11.5px "Exo 2",sans-serif;cursor:pointer}
+.hp i{font:800 10px/16px "Exo 2";width:16px;height:16px;border-radius:50%;background:#bcd3e6;color:#101e2d;text-align:center}
+@media(max-width:600px){.logo{white-space:nowrap}.hp button span{display:none}.tin2{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;}.tin2 .av{grid-row:1/3;align-self:center}.tin2 .grow{grid-row:1/3}.tin2 .money{grid-row:1/3;align-self:center}.tin2 .menu{height:33px!important;min-height:33px;grid-column:4;font-size:16px;padding:0;align-self:end}.tin2 #gearb{align-self:start}header.top{padding:8px 10px 9px}.tin2{gap:5px 8px}.logo{font-size:17px}.hlogo{display:inline-block;width:20px;height:20px;vertical-align:-4px;margin-right:4px}.hlogo svg{width:20px;height:20px}.lgb{display:table;margin:3px 0 0;font-size:9px;padding:3px 7px}.money{font-size:14px;padding:2px 9px;min-height:40px}.menu{width:38px;height:40px}.av{width:42px;height:42px}#hsub{font-size:12px}}
+@media(max-width:370px){.logo{font-size:14.5px!important}}
+html body.rfix .tin2 .menu{grid-row:1/3;grid-column:auto;align-self:center}html body.rfix .tin2{display:flex}html body.rfix .hp,html body.rfix .lgb{display:none}
+@media (orientation:landscape) and (max-height:520px){.hp{display:none}.av{width:36px;height:36px}.menu,.money{min-height:36px;height:36px}}
+/* Menüleiste unten */
+.tabbar{background:#101e2d;border-top:1px solid var(--line);--tbg:#101e2d}
+.tabbar button{color:var(--mute);font:700 12px "Exo 2",sans-serif;border-radius:12px}
+.tabbar button[aria-current=true]{color:#bcecff;background:rgba(116,215,250,.11)}
+.tabbar button[aria-current=true] svg{stroke:currentColor}
+.tabbar button[aria-current=true]:before{content:"";position:absolute;top:-6px;left:calc(50% - 13px);width:26px;height:3px;border-radius:0 0 3px 3px;background:var(--red)}
+.tabbar button[data-n]::after{background:#e5383b;color:#fff;border-color:#101e2d}
+.tabbar button.live::after{background:#1f9d6a}
+/* Flächen */
+.panel,.dc,.mk,.sl,.fab,.shint,.stc,.duel,.wt,.kpi,.ups .up,.todo button,.calrow,.news li,details.sgrp,.ach,.rules section,.welcome,.rhead,.cockpit,.rfx-tk{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 5px 16px rgba(0,0,0,.2)}
+.calrow,.news li,.ach,.ups .up,.todo button{border-radius:13px}
+.stc,.dc{border-color:var(--line);border-top:1px solid var(--line);border-left:1px solid var(--line);position:relative;overflow:hidden}
+.dc:before,.stc:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--hc)}
+.dc{background:linear-gradient(180deg,color-mix(in srgb,var(--hc) 9%,var(--panel)),var(--panel) 110px)}
+.dc.on{border-color:var(--red);box-shadow:0 0 0 1px var(--red),0 8px 22px rgba(0,0,0,.25)}
+.h3{font-size:17px;gap:0;margin:20px 0 10px}.h3:before,details.sgrp>summary:before{display:none}
+h2{font-weight:400}
+.stats div,.stg div,.md,.mentor,.dstat>span,.dstat .dform,.ovr,.slot{background:rgba(8,20,34,.62)!important;border:1px solid var(--line)}
+.dstat>span,.stats div{border-radius:10px}
+table{font-size:14.5px}td{border-top-color:rgba(116,170,210,.16)}
+#tablec table,.hpane table{background:var(--panel);border:1px solid var(--line);border-radius:14px;border-collapse:separate;border-spacing:0;overflow:hidden}
+#tablec tr:first-child td,.hpane tr:first-child td{border-top:0}
+tr.me td{background:linear-gradient(180deg,rgba(62,130,172,.42),rgba(40,90,124,.42))}tr.me td:first-child{box-shadow:inset 3px 0 0 var(--red)}
+tr.mine td{background:rgba(62,130,172,.18)}
+th{color:var(--mute);text-transform:uppercase;font-size:11px;letter-spacing:.05em}
+details.info{border:1px solid var(--line);border-radius:13px;background:rgba(17,32,49,.75)}details.info summary{color:var(--yel)}details.info p{color:var(--mute)}
+.tip{background:transparent;border:1px solid var(--yel);color:var(--yel);font:800 12px/19px "Exo 2",sans-serif}
+.note,.meta{color:var(--mute)}
+.dci .lvl{margin-left:0;height:auto;align-items:center;gap:6px}
+/* Knöpfe */
+.opt,.seg button,.btn,.lenseg button{border-radius:11px;border:1px solid var(--line);background:rgba(8,20,34,.55);color:var(--ink);font-weight:700}
+.opt:hover:not(:disabled),.backb:hover,.todo button:hover,.kpi:hover{border-color:var(--red)}
+.opt[aria-pressed=true],.seg button[aria-pressed=true],#mode button[aria-pressed=true],.lenseg button[aria-pressed=true],.tcard .seg3 .opt[aria-pressed=true]{background:#1b3c52;border-color:var(--red);color:#e9f8ff;box-shadow:inset 0 -2px var(--red)}
+.ups .up>.opt:not(:disabled),.mk .opt:not([aria-pressed]):not(:disabled),.fab .opt:not(:disabled),.btn.wide,.hubbtn,.cstrip .hubbtn,.res .btn:not(.alt),.tbtn.pri,.slot button.go2,.tourc button.pri,.tipbox button{background:var(--red);border-color:var(--red);color:var(--onacc);font-weight:800;border-radius:12px}
+.res .btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.opt.ap[aria-pressed=true]{background:#17503c;border-color:var(--ok);box-shadow:none;color:#d8ffee}
+.box{background:#ffd178!important;border-color:#ffd178!important;color:#2a1f00!important}.box[aria-pressed=true]{background:var(--ok)!important;border-color:var(--ok)!important;color:#04251a!important}
+.backbar{min-height:34px;margin-bottom:8px}.backb{min-height:34px;font-size:13px;background:rgba(255,255,255,.043);border-color:rgba(255,255,255,.19)}
+input,select{accent-color:var(--red)}
+select,.pfg input,.pfg select,.setg input,.tcard input{border:1px solid var(--line);background:#0b1a2a;color:var(--ink);border-radius:10px}
+/* Reiter */
+.ktabs,html body.rfix #rfx .ktabs{background:rgba(17,32,49,.88);border:1px solid var(--line);border-radius:14px;padding:5px;box-shadow:0 5px 16px rgba(0,0,0,.2)}
+.ktabs .khint{color:var(--yel);font:700 11.5px "Exo 2",sans-serif;margin:3px 0 5px}
+.ktabs button{border:0;background:transparent;color:var(--mute);border-radius:10px;font:700 14px "Exo 2",sans-serif;min-height:46px}
+.ktabs button em{font-style:normal;margin-right:6px}
+.ktabs button small{display:none}
+.ktabs button .kl{display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.ktabs button[aria-pressed=true]{background:#1b3c52;color:#e9f8ff;box-shadow:inset 0 -2px var(--red)}
+.ktabs.blink{animation:none;border-color:rgba(255,209,120,.55)}
+@media(max-width:520px){.ktabs button .kl{flex-direction:column;gap:1px;font-size:12.5px;line-height:1.2}.ktabs button em{margin:0;font-size:15px}html body.rfix #rfx .ktabs button em{display:none}.ktabs button{min-height:48px!important}}
+.htabs{background:rgba(17,32,49,.88);border:1px solid var(--line);border-radius:14px;padding:5px}.htabs button{font-family:"Exo 2",sans-serif;border-radius:10px}.htabs button[aria-selected=true]{background:#1b3c52;color:#e9f8ff;box-shadow:inset 0 -2px var(--red)}
+/* Bereichs-Banner */
+.sec{position:relative;overflow:hidden;min-height:144px;border:1px solid #6c9ebd;border-radius:15px;margin:0 0 14px;padding:14px;display:flex;flex-direction:column;justify-content:center;gap:2px;background:linear-gradient(90deg,rgba(13,33,58,.96) 0,rgba(13,33,58,.86) 27%,rgba(18,47,77,.4) 55%,rgba(18,47,77,.05) 83%),var(--im,none) var(--ip,right center)/var(--is,cover) no-repeat,linear-gradient(120deg,#12304d,#0c1c30)}
+.sec:empty{display:none}
+.sec b.st{font-size:22px;line-height:1.15;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.5)}.sec>small{color:#c7dcec;font-weight:600;font-size:13px}
+.secs{display:grid;grid-template-columns:repeat(3,minmax(0,104px));gap:6px;margin-top:9px}
+.secs div,.hs3 div{border:1px solid rgba(143,190,219,.36);border-radius:10px;background:rgba(9,25,43,.74);padding:6px 4px;text-align:center;min-width:0}
+.secs b{display:block;font:400 17px/1.15 "Russo One",sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.secs small{font-size:10.5px;font-weight:600;color:#c7dcec;white-space:nowrap}
+@media(min-width:900px){.sec{min-height:176px;padding:18px 22px}.sec b.st{font-size:28px}.secs{grid-template-columns:repeat(3,130px)}.secs b{font-size:21px}.secs small{font-size:12px}}
+/* Startseite */
+.pitwall{background:none;border:0;border-radius:0;padding:0;box-shadow:none}
+.pwh{display:none}
+.tcrd{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;background:linear-gradient(90deg,rgba(13,33,58,.95) 0,rgba(13,33,58,.82) 45%,rgba(18,47,77,.3)),url(img/menue/titel-quer.jpg) 60% 62%/cover no-repeat,#12304d;box-shadow:0 5px 16px rgba(0,0,0,.2)}
+.tcr1{display:flex;align-items:center;gap:12px}.tcr1 .crest{width:54px;height:54px}.tcr1 b{display:block;font:400 22px/1.15 "Russo One",sans-serif}.tcr1 small{color:#c7dcec;font-size:13px}
+.tcr1 div{min-width:0;flex:1}
+.pitwall .kpis.k4{margin:12px 0 0;gap:7px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.pitwall .kpi{display:flex;flex-direction:column-reverse;justify-content:center;gap:2px;text-align:center;background:rgba(9,25,43,.74);border:1px solid rgba(143,190,219,.36);border-radius:11px;box-shadow:none;padding:9px 4px}
+.pitwall .kpi .ico{display:none}.pitwall .kpi b{display:block;font-size:17px;line-height:1.2;color:#fff;text-shadow:none;white-space:nowrap}.pitwall .kpi b i{display:none}
+.pitwall .kpi small{color:#c7dcec;text-transform:none;letter-spacing:0;font-size:11px;font-weight:600}
+.pitwall .kpi.hot{border-color:var(--yel)}.pitwall .kpi.hot b{color:var(--yel);text-shadow:none}
+.nextc.hero,.pitwall .nextc.hero,body[data-cw=koenig] .nextc.hero{border:1px solid #6c9ebd;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.28);padding:16px}
+.nextc.hero:before,.nextc.hero:after{display:none}
+.nextc>small{text-transform:uppercase;letter-spacing:.05em;font-weight:700;color:#c7dcec;font-size:12px}
+.nextc b.g,body[data-cw=koenig] .nextc b.g{color:#fff;background:none;-webkit-text-fill-color:#fff;font-size:clamp(20px,3vw,30px)}
+.nextc .go3{justify-self:stretch;background:var(--red);color:var(--onacc);font:800 16px "Exo 2",sans-serif;min-height:48px;box-shadow:0 6px 20px rgba(116,215,250,.22)}
+@media(min-width:900px){.nextc .go3{justify-self:start;min-width:300px}.nextc.hero{padding:26px;min-height:230px;align-content:center}}
+.todo button{border-left:1px solid var(--line);padding:10px 12px}.todo button span{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:#17374d;border:1px solid var(--line);flex:none}.todo button::after{color:var(--red)}
+.news li{border-left:1px solid var(--line)}.news li small{color:var(--yel);font-weight:600}
+.calrow.cur{border-color:var(--red);box-shadow:0 0 0 1px var(--red);background:linear-gradient(90deg,rgba(62,130,172,.36),var(--panel))}
+.cnx,.calg .cur,.cal .cur,.badge,.apx{color:var(--onacc)}.apx{color:var(--red)}
+.klw{border:1px solid var(--line);border-radius:16px;background:radial-gradient(70% 90% at 50% 75%,#28527a,#0c1c30 78%)}.klw b{font:400 18px "Russo One",sans-serif}
+.xpb i,.sprog i{background:linear-gradient(90deg,#3b9fd0,var(--red))}.ab,.xpb,.bar,.sprog{background:#0a1828}.ab i{background:linear-gradient(90deg,#3b9fd0,#5fe0a8)}.bar i{background:var(--ok)}
+.apn,.achnew span{background:var(--yel);color:#2a1f00}
+.role.exp{background:#3558b8}.pl{background:var(--red);color:var(--onacc)}
+/* Titel */
+.title{background:radial-gradient(ellipse at 70% 20%,#17436b 0%,#0c1d31 55%,#060e18 100%)}
+.title:before{display:none}
+.title .tin{align-items:stretch;text-align:center;padding-top:clamp(28px,7vh,90px)}
+.tmark{align-self:center}.studio{justify-content:center;font-size:11.5px;color:var(--red)}.studio:before{display:none}.studio span{color:#b9cfe0}
+.tlogo{font-size:clamp(38px,11vw,72px);line-height:1;color:#fff}.tlogo i{color:var(--red)}
+.tsub{justify-content:center;font:700 clamp(13px,3vw,19px) "Exo 2",sans-serif;letter-spacing:.42em;text-indent:.42em;color:#d5e6f3}.tsub:after{display:none}
+.ttag{color:#c4d6e5;font-size:15px}
+.tbtn{border:1px solid rgba(255,255,255,.22);background:rgba(16,34,54,.82);border-radius:14px;font:700 18px "Exo 2",sans-serif;min-height:60px}.tbtn small{color:#b9cfe0}
+.tbtn.pri{background:var(--red);color:var(--onacc)}.tbtn.pri small{color:#0d3c55}.tbtn:hover:not(:disabled){border-color:var(--red)}
+.tcard{background:rgba(14,30,48,.94);border-color:var(--line);text-align:left}.tcard label{color:var(--mute)}.slot b{font-weight:700}
+.tfoot{color:#93a9bd}.tback{color:var(--ink);border-color:rgba(255,255,255,.22);background:rgba(16,34,54,.6)}
+@media(min-width:1000px) and (min-height:620px){.title .tin{max-width:520px}}
+/* Rennen */
+.racegrid{gap:14px}
+.sb{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);border:1px solid #58738c;border-radius:15px 15px 0 0;overflow:hidden;background:linear-gradient(120deg,#1d344c,#0b1829 50%,#20374e);min-height:84px}
+.sbt{display:flex;align-items:center;gap:10px;padding:8px 12px;min-width:0;border-top:4px solid var(--tc,#58738c);background:linear-gradient(180deg,color-mix(in srgb,var(--tc,#1d344c) 34%,transparent),transparent 85%)}
+.sbt.r{flex-direction:row-reverse;text-align:right}.sbt>span{min-width:0}.sbt b{display:block;font-size:17px;line-height:1.15;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sbt small{display:block;font:600 12px "Exo 2",sans-serif;color:#c7dcec;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbt .sp{font-size:26px;color:#fff;flex:none}.sbt .helm,.sbt .crest{flex:none}
+.sbc{display:grid;place-content:center;justify-items:center;padding:6px 18px;min-width:170px;background:rgba(6,16,28,.72);border-left:1px solid #58738c;border-right:1px solid #58738c}
+.sbc small{font:700 10.5px "Exo 2",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#c7dcec;white-space:nowrap}.sbc b{font-size:25px;line-height:1.15;font-weight:400;color:#fff;white-space:nowrap}.sbc u{display:block;width:100%;height:3px;border-radius:2px;background:#20374e;margin-top:5px;overflow:hidden}.sbc u i{display:block;height:100%;background:var(--red)}
+.sbc .fg{color:var(--ok)}.sbc .fg.sc{color:var(--yel)}.sbc .fg.fin{color:#fff}
+.stage{display:grid}
+.stage .v3bar{border:1px solid #29445c;border-width:0 1px}
+.v3bar{background:#0d2034;padding:6px 8px;min-height:44px}
+.v3bar span{flex:1;min-width:0;color:#c7dcec;font-weight:600;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v3bar button,.camstrip button{flex:none;min-height:34px;padding:3px 11px;border-radius:7px;border:1px solid #35536c;background:#102639;color:#c7dcec;font:700 12.5px "Exo 2",sans-serif;cursor:pointer}
+.v3bar button[aria-pressed=true],.camstrip button[aria-pressed=true]{background:#285474;border-color:#76bce1;color:#fff}
+.stage .fig{border-radius:0;box-shadow:none;border:1px solid #29445c;border-width:0 1px}
+.stage .camstrip{background:#0d2034;border:1px solid #29445c;border-top:0;border-radius:0 0 15px 15px;padding:7px 8px}
+.stage{gap:0}
+.lap{display:none}.hud .chip{font-size:12px}
+body.nosb .lap{display:block;background:rgba(9,25,43,.84);font-size:20px}
+.cam button,.ctrl button{background:rgba(9,25,43,.86);border:1px solid rgba(143,190,219,.3);font-family:"Exo 2",sans-serif}
+.cam button[aria-pressed=true],.ctrl button[aria-pressed=true]{background:var(--red);color:var(--onacc);border-color:var(--red)}
+.go button{background:var(--red);color:var(--onacc);font-size:19px;padding:12px 26px}.go button.alt{background:rgba(13,33,58,.9);color:#fff;border:1px solid #6c9ebd;font-size:15px}.go button.rl{background:rgba(13,33,58,.75);color:#fff;font-size:12.5px}
+.cap,.toast{border-radius:10px}.cap{background:rgba(9,25,43,.86);top:46px}.toast{background:var(--yel);color:#2a1f00}
+.intro{background:rgba(11,28,48,.92);border:1px solid #6c9ebd;border-left:5px solid var(--red)}
+.cockpit{box-shadow:0 -6px 22px rgba(0,0,0,.28);padding:12px}
+.stt{display:none}
+.hbtn{border:1px solid var(--line);background:rgba(8,20,34,.55);border-radius:12px}.hbtn[aria-pressed=true]{border-color:var(--red);background:#1b3c52;box-shadow:none}.hbtn .fk{background:var(--red);color:var(--onacc)}
+.big{border-radius:13px}#boost{background:linear-gradient(180deg,#2f7bd0,#1d57a6);color:#fff}#boost.on{background:var(--red);color:var(--onacc)}
+#act{background:#1a3045;color:#c7dcec}#act.att{background:#e5484d;color:#fff}#act.def{background:#ffb04d;color:#2a1700}#act.rel{background:#25a46f;color:#fff}
+.seg2{background:rgba(8,20,34,.62);border-radius:12px;padding:3px;border:1px solid var(--line)}.seg2 .opt{border:0;background:transparent;border-radius:9px}.seg2 .opt[aria-pressed=true]{background:var(--red);color:var(--onacc);box-shadow:none}.seg2 .tch[aria-pressed=true]{background:#1b3c52;box-shadow:inset 0 0 0 1px var(--red)}
+#row2>.seg2:first-child{flex:1 1 230px}#row2>.seg2:first-child .opt{flex:1}
+#row3 .seg2{flex:1 1 auto}#row3 .seg2 .opt{flex:1}
+.gl{background:rgba(17,32,49,.88)}.gl.ok{background:#17503c;border-color:var(--ok);color:#d8ffee}
+#tick .tt{color:var(--red);font-weight:700}#tick .sc{color:var(--yel)}#tick li.me{background:linear-gradient(90deg,rgba(116,215,250,.16),transparent 75%)}
+#mine .stats{background:none;padding:0}#mine .stats>div{background:rgba(8,20,34,.62);border-color:var(--line)}#mine .stats span{color:#fff;text-shadow:none;font-size:19px}#mine .stats small{color:var(--mute)}
+.pitfig{background:#12283d}
+.rfx-tabs button{border-radius:11px;background:var(--panel);color:var(--mute);font-family:"Exo 2",sans-serif}.rfx-tabs button[aria-selected=true]{background:#1b3c52!important;color:#e9f8ff!important;border-color:var(--red)!important}
+.cstrip{border:1px solid var(--line)}.gp{background:#12304d}
+.card{background:linear-gradient(180deg,#16314a,#0d2034);border:1px solid #6c9ebd;border-left:5px solid var(--yel)}.card .opt{background:#1b3c52;border-color:#3d6b8a}.card .opt:first-child{background:var(--yel);color:#2a1f00;border-color:var(--yel)}
+@media(min-width:1001px){.side .cockpit{order:-1;margin:0}.stt{display:flex;align-items:center;justify-content:space-between;font:400 16px "Russo One",sans-serif;padding:0 2px 8px;border-bottom:1px solid var(--line)}.stt small{font:600 12px "Exo 2",sans-serif;color:var(--mute)}.stage .fig{aspect-ratio:auto;height:clamp(330px,calc(100vh - 432px),820px);max-height:none}#v-race .vin{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;align-items:center}#v-race .vin>.sec,#v-race .vin>#racec{grid-column:1/-1}#v-race .crumb{display:none}#v-race .vin .backbar{margin:0}#v-race .vin>.sec{margin-top:14px}}
+/* Handy im Rennen */
+html body.rfix #rfx{background:var(--bg)}
+html body.rfix #rfx .sb{min-height:50px;flex:none;border-radius:12px;margin-bottom:-1px}html body.rfix #rfx .sbt{padding:3px 8px;gap:7px;border-top-width:3px}html body.rfix #rfx .sbt b{font-size:13px}html body.rfix #rfx .sbt small{font-size:10.5px}html body.rfix #rfx .sbt .sp{font-size:18px}html body.rfix #rfx .sbc{min-width:104px;padding:2px 8px}html body.rfix #rfx .sbc b{font-size:17px}html body.rfix #rfx .sbc small{font-size:9px}html body.rfix #rfx .sbc u{margin-top:2px}
+html body.rfix #rfx .sbt .helm,html body.rfix #rfx .sbt .crest{width:26px;height:26px}
+html body.rfix #rfx .ktabs button{min-height:32px!important;font-size:13px}
+html body.rfix #rfx .v3bar{padding:0;min-height:0;background:none;flex:none}html body.rfix #rfx .v3bar span,html body.rfix #rfx .v3bar button[aria-pressed=true]{display:none}html body.rfix #rfx .v3bar button{min-height:32px;padding:0 9px;border-color:var(--red);color:#e9f8ff}
+html body.rfix #rfx .camstrip{background:none;border:0;padding:0}
+html body.rfix #rfx .rfx-bar .ctrl button{border-radius:8px}
+html body.rfix #rfx .cap{top:8px;font-size:12px}html body.rfix #rfx .hud{left:8px;top:8px}
+@media(max-width:600px){.sb{min-height:66px}.sbt{padding:6px 8px;gap:7px}.sbt b{font-size:14px}.sbc{min-width:112px;padding:4px 8px}.sbc b{font-size:19px}.sbt .sp{font-size:20px}}
+@media(max-width:380px){html body.rfix #rfx .sbt .helm,html body.rfix #rfx .sbt .crest{display:none}}
+@media (orientation:landscape) and (max-height:520px){.stage .fig{height:calc(100vh - 188px)!important}.stage .sb{min-height:44px;border-radius:12px 12px 0 0}.stage .sbt{padding:2px 8px;border-top-width:3px}.stage .sbt b{font-size:13px}.stage .sbt small{font-size:10px}.stage .sbc{padding:1px 8px;min-width:100px}.stage .sbc b{font-size:16px}.stage .sbc small{font-size:9px}.stage .sbt .helm,.stage .sbt .crest{width:24px;height:24px}.stage .v3bar{min-height:36px;padding:3px 8px}.stage .v3bar button{min-height:30px}.hbtn{min-height:42px}}
+/* Fenster */
+.modal{background:rgba(4,11,20,.74)}.res{background:var(--panel);border:1px solid #6c9ebd;border-radius:18px}.res h2{font-size:25px}
+.qmenu,.tipbox{background:#12283d;border-color:#3d6b8a}.qmenu button:hover,.qmenu button:focus-visible{background:#1b3c52}
+.tourc{background:#12283d;border:1px solid #6c9ebd;border-top:4px solid var(--red)}.tourc h4{font:400 18px "Russo One",sans-serif}
+.splash{background:radial-gradient(ellipse at 50% 40%,#17436b,#081120 70%)}.splash b{font-family:"Russo One",sans-serif;font-weight:400}.splash b span{color:var(--red);font-family:"Exo 2",sans-serif}
+.warn{background:#3a1a22;border-color:var(--bad)}
+@media(min-width:1001px){.left>.stage{order:-1}.gpr{display:none}#k-race .khint{display:none}#v-race .backbar{margin-bottom:6px}#v-race .vin{padding-top:10px;max-width:1640px}#v-race .ktabs{margin-bottom:0}.racegrid{padding-top:12px}}
+html body.rfix #gearb{display:none}html body.rfix .logo{font-size:15px}
+html body.rfix.onair #rfx .ktabs{display:none}
+html body.rfix #rfx .rfx-pane{height:clamp(110px,29%,260px)!important}
+html body.rfix #rfx .fig{min-height:130px!important}
+html body.rfix #rfx .act .big{min-height:46px;font-size:13px;line-height:1.2;padding:4px 8px 12px}
+html body.rfix #rfx .row3 .tol{display:contents;font-size:0}html body.rfix #rfx .row3 .seg2{flex:1 1 200px}html body.rfix #rfx .row3 .opt{font-size:12px;padding:2px 4px;line-height:1.15}
+.seg2 .opt{white-space:nowrap;font-size:13.5px;padding:2px 8px}.seg2 .tch[aria-pressed=true]{color:#fff}
+#row2>.seg2:first-child{flex:1 1 100%}#row2>.seg2:nth-child(2){flex:1}#row2>.seg2:nth-child(2) .opt{flex:1}#row2 .box{min-width:84px}
+html body.rfix #rfx .sbt .helm,html body.rfix #rfx .sbt .crest{display:none}html body.rfix #rfx .sbc{min-width:96px}
+.intro:not([hidden])~.ctrl{display:none}
+body.rfix #rfx .go{flex-direction:row;flex-wrap:wrap;align-content:center;gap:7px;padding:0 10px}body.rfix #rfx .go button{font-size:14px;padding:9px 14px;min-height:42px}body.rfix #rfx .go button.rl{padding:6px 12px;font-size:12px}
+.stage{scroll-margin-top:calc(var(--hdrH,70px) + 6px)}
+@media(max-width:1000px){.stage .fig{aspect-ratio:auto;width:100%;height:clamp(230px,44svh,560px);max-height:none;min-height:0}}
+.rpbar{gap:6px}.rpbar button,.rpbar span{background:rgba(13,33,58,.92)!important;border:1px solid #6c9ebd!important;color:#fff!important;border-radius:10px!important}
+body.rfix #rfx .rpbar{left:0;right:0;bottom:6px;top:auto;transform:none;justify-content:center;flex-wrap:nowrap}body.rfix #rfx .rpbar button,body.rfix #rfx .rpbar span{font-size:12px!important;padding:5px 9px!important;min-height:34px;white-space:nowrap}
+body.img-erg .res .podium{background:linear-gradient(180deg,rgba(9,22,38,.35),rgba(9,22,38,.72)),url(img/menue/ergebnis.jpg) center 35%/cover no-repeat,#12304d}
+@media (orientation:landscape) and (max-height:520px){.hbtn .fk,.hbtn .hm{display:none}.act .big{font-size:13px;min-height:48px;line-height:1.2}.seg2 .tch{padding:2px 4px}#row2>.seg2:nth-child(2){flex:1 1 120px}#row2 .box{min-width:64px}.left>.cockpit{padding:8px;gap:6px}.stage{scroll-margin-top:4px}.tabbar button[data-n]::after{left:auto;right:6px;top:2px}.ctrl button{min-height:36px;min-width:38px}.title .tin{padding-top:16px}}
+/* p5 */
+.inq .act{grid-template-columns:1fr}
+@media (orientation:landscape) and (max-height:520px){.cockpit .row2,.cockpit.fold .row2{display:flex}}
+.nextc .r1>div{text-align:left}.av svg{max-width:100%;height:auto}.dc .dstat{grid-template-columns:repeat(3,1fr)}
+@media(max-width:370px){.pitwall .kpi b{font-size:14.5px}.secs b{font-size:15px}}
+.nextc b.g{text-align:left}.row3 .seg2 .opt{white-space:normal;line-height:1.15}
+@media (orientation:landscape) and (max-height:520px){.row3 .seg2 .opt{font-size:11.5px;padding:2px 4px}.go{flex-direction:row;flex-wrap:wrap;align-content:center;gap:6px;padding:0 10px 30px}.go button{font-size:13.5px;padding:8px 14px}.go button.rl{padding:6px 12px}}
 </style></head><body>
 <div id=splash class=splash role=button tabindex=0 aria-label="Wallace Simulations, tippen zum Überspringen"><svg class=wsm viewBox="0 0 120 120" aria-hidden=true><defs><linearGradient id=wsg x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color="#ffd21f"/><stop offset=1 stop-color="#ff8a1f"/></linearGradient></defs><rect x=6 y=6 width=108 height=108 rx=26 fill="#14161a" stroke="url(#wsg)" stroke-width=5 /><path d="M24 36l14 50 12-34 10 34 12-34 10 34 14-50" fill=none stroke="url(#wsg)" stroke-width=9 stroke-linejoin=round stroke-linecap=round /><path d="M18 98h30M56 98h22M86 98h16" stroke="#ffd21f" stroke-width=4 stroke-linecap=round opacity=.55 /></svg><b>WALLACE<span>SIMULATIONS</span></b><small>Tippen zum Überspringen</small></div>
 <header class="top" id="topbar"><div class="tin2">
  <button class="av" id="avatar" data-nav="team" aria-label="Dein Team"></button>
- <div class="grow"><h1><button class=logo data-title aria-label="Zum Hauptmenü"><i class=hlogo></i>BOXENFUNK <span>MANAGER</span></button></h1><p id="hsub"></p></div>
+ <div class="grow"><h1><button class=logo data-title aria-label="Zum Hauptmenü"><i class=hlogo></i>Boxenfunk-Manager</button><span class="lgb" id="lgb"></span></h1><p id="hsub"></p><div class="hp"><button data-nav="more" data-sub="rules"><i>i</i>Hilfe</button><button data-nav="more" data-sub="saves">💾<span>Sichern</span></button></div></div>
  <button class="money" id="moneyb" data-nav="market" data-sub="gar" aria-label="Kontostand, öffnet die Garage"></button>
- <button class="menu" id="gearb" data-nav="more" data-sub="set" aria-label="Einstellungen">⚙</button>
  <button class="menu" id="qmb" data-qm aria-label="Menü" aria-haspopup="true" aria-expanded="false">☰</button>
+ <button class="menu" id="gearb" data-nav="more" data-sub="set" aria-label="Einstellungen">⚙</button>
 </div></header>
 <div class="qmenu" id="qmenu" role="menu" hidden>
  <button role="menuitem" data-qmgo="more:rules">📖 Regeln</button>
@@ -574,19 +775,21 @@ body[data-cw=koenig] .nextc b.g{background:linear-gradient(180deg,#fff3c4,#d4af3
 </div>
 <main class="views">
 <section class="view" id="v-home"><div class="vin"><div class="backbar"><button class="backb" data-back>‹ Zurück</button><span class="crumb"></span></div><div id="homec"></div></div></section>
-<section class="view" id="v-team" hidden><div class="vin"><div class="backbar"><button class="backb" data-back>‹ Zurück</button><span class="crumb"></span></div><div class="ktabs" id="k-team"></div><div id="teamc"></div></div></section>
-<section class="view" id="v-table" hidden><div class="vin"><div class="backbar"><button class="backb" data-back>‹ Zurück</button><span class="crumb"></span></div><div class="ktabs" id="k-table"></div><div id="tablec"></div></div></section>
-<section class="view" id="v-market" hidden><div class="vin"><div class="backbar"><button class="backb" data-back>‹ Zurück</button><span class="crumb"></span></div><div class="ktabs" id="k-market"></div><div id="marketc"></div></div></section>
-<section class="view" id="v-more" hidden><div class="vin"><div class="backbar"><button class="backb" data-back>‹ Zurück</button><span class="crumb"></span></div><div class="ktabs" id="k-more"></div><div id="morec"></div></div></section>
+<section class="view" id="v-team" hidden><div class="vin"><div class="backbar"><button class="backb" data-back>‹ Zurück</button><span class="crumb"></span></div><div class="ktabs" id="k-team"></div><div class="sec" id="s-team"></div><div id="teamc"></div></div></section>
+<section class="view" id="v-table" hidden><div class="vin"><div class="backbar"><button class="backb" data-back>‹ Zurück</button><span class="crumb"></span></div><div class="ktabs" id="k-table"></div><div class="sec" id="s-table"></div><div id="tablec"></div></div></section>
+<section class="view" id="v-market" hidden><div class="vin"><div class="backbar"><button class="backb" data-back>‹ Zurück</button><span class="crumb"></span></div><div class="ktabs" id="k-market"></div><div class="sec" id="s-market"></div><div id="marketc"></div></div></section>
+<section class="view" id="v-more" hidden><div class="vin"><div class="backbar"><button class="backb" data-back>‹ Zurück</button><span class="crumb"></span></div><div class="ktabs" id="k-more"></div><div class="sec" id="s-more"></div><div id="morec"></div></div></section>
 <section class="view" id="v-race" hidden>
-<div class="vin rk"><div class="backbar"><button class="backb" data-back>‹ Zurück</button><span class="crumb"></span></div><div class="ktabs" id="k-race"></div><div id="racec"></div></div>
+<div class="vin rk"><div class="backbar"><button class="backb" data-back>‹ Zurück</button><span class="crumb"></span></div><div class="ktabs" id="k-race"></div><div class="sec" id="s-race"></div><div id="racec"></div></div>
 <div class="racegrid" id="rlive">
  <section class="left">
   <div class="rhead" id="rhead"><div class="hbtns"><div class="seg" id="mode" role="group" aria-label="Spielmodus"></div><div class="seg" id="cls" role="group" aria-label="Rennklasse"></div></div><div class="info" id="info"></div></div>
   <div class="cstrip" id="cstrip"></div>
   <div class="goals" id="goals"></div>
+  <div class="stage" id="stage"><div class="sb" id="sb"></div>
+  <div class="v3bar" id="v3bar" role="group" aria-label="Ansicht"><span id="v3lbl"></span><button data-v3="3d" aria-pressed="true">◈ Strecke 3D</button><button data-v3="2d" aria-pressed="false">▣ Draufsicht</button></div>
   <div class="fig" id="fig">
-   <canvas id="trk" aria-label="Streckenkarte mit allen Autos"></canvas>
+   <canvas id="gl3" hidden aria-hidden="true"></canvas><canvas id="trk" aria-label="Streckenkarte mit allen Autos"></canvas>
    <div class="hud"><div class="lap" id="lap">Startaufstellung</div><span class="chip" id="flag">Grün</span><span class="chip rain" id="wx" hidden>Regen</span></div>
    <div class="intro" id="intro" hidden></div><div class=rpbar id=rpbar hidden><span id=rpn></span><button id=rpnext>Nächste Szene ⏭</button><button id=rpend>Beenden ✕</button></div><div class="cap" id="cap" hidden></div><div class="toast" id="toast" hidden></div>
    <div class="ctrl" role="group" aria-label="Simulationstempo">
@@ -594,8 +797,9 @@ body[data-cw=koenig] .nextc b.g{background:linear-gradient(180deg,#fff3c4,#d4af3
    </div>
    <div class="go" id="go"><button id="start">Rennen starten</button></div>
   </div>
-  <div class="camstrip" id="cams" role="group" aria-label="Kamera"></div>
+  <div class="camstrip" id="cams" role="group" aria-label="Kamera"></div></div>
   <div class="cockpit" id="cockpit">
+   <div class="stt">🎮 Steuerung<small>Funk, Boost und Taktik</small></div>
    <button class="cfold" id="cfold" type="button" aria-expanded="true">▾ Weniger</button>
    <div class="card" id="card" hidden></div>
    <div class="helms" id="helms" role="group" aria-label="Fahrer im Fokus"></div>
@@ -605,7 +809,7 @@ body[data-cw=koenig] .nextc b.g{background:linear-gradient(180deg,#fff3c4,#d4af3
    </div>
    <div class="row2" id="row2"></div>
    <div class="row3" id="row3"></div>
-   <p class="keys">Tastatur: T Fahrer im Fokus wechseln · B Boost · P Box · Leertaste Intro überspringen · 1 bis 5 Kameras · 0 Pause · + und − Tempo · Esc schließt Fenster</p>
+   <p class="keys">Tastatur: T Fahrer im Fokus wechseln · B Boost · P Box · Leertaste Intro überspringen · 1 bis 7 Kameras · 0 Pause · + und − Tempo · Esc schließt Fenster</p>
   </div>
   <div class="panel">
    <div class="ph"><h2>Boxengasse</h2><label><input type="checkbox" id="slow" checked> Zeitlupe bei deinem Stopp</label></div>
@@ -761,7 +965,7 @@ const crestT=(t,sz)=>crest(teamKey(t),teamCol(t),sz,teamName(t));
 function crestOf(team,sz){return crest(team.own?"__own":team.base||team.n,team.c,sz,team.n)}
 function saveNames(){try{localStorage.setItem("boxenfunk-names",JSON.stringify(nameOv))}catch(e){}}
 const PTS=[25,18,15,12,10,8,6,4,2,1],PITV=60/3.6,ORDER=["kart","fn","gt","proto","koenig"],LSK="rennmanager-karriere-v1";
-const CAMS=[["tv","TV-Regie"],["me","Dein Fahrer"],["lead","Spitze"],["pit","Boxengasse"],["all","Übersicht"]];
+const CAMS=[["tv","TV-Regie"],["me","Dein Fahrer"],["onboard","Cockpit"],["lead","Spitze"],["heli","Heli"],["pit","Boxengasse"],["all","Übersicht"]];
 const UPS=[["motor","Motor","mehr Topspeed"],["aero","Aerodynamik","besseres Handling"],["crew","Boxencrew","schnellere Stopps, größeres Freigabe-Fenster"],["rel","Zuverlässigkeit","weniger Defekte"]];
 let quali=null,lightsOut=3,reactT0=0,reactWait=false,raceStats={atk:0,def:0,perfect:0,spins:0,react:null},sponsors=[],lenSet="mid";
 try{lenSet=localStorage.getItem("rennmanager-dauer")||"mid"}catch(e){}
@@ -887,7 +1091,7 @@ function recSnap(){if(state!=="race"&&state!=="cool")return;if(simT-rec.lt<BASE/
 function recEv(t,id,id2,txt,pr){if(state!=="race")return;const L=rec.ev[rec.ev.length-1];if(L&&t-L.t<BASE*.12&&L.pr>=pr)return;rec.ev.push({t,id,id2,txt,pr})}
 function hlPick(){const E=rec.ev.slice().sort((a,b)=>b.pr-a.pr),out=[];for(const e of E){if(out.some(o=>Math.abs(o.t-e.t)<BASE*.15))continue;out.push(e);if(out.length>=6)break}return out.sort((a,b)=>a.t-b.t)}
 function startReplay(){const ev=hlPick();if(!ev.length||rec.fr.length<10){toast("Keine Highlights aufgezeichnet");return}
- replay={ev,i:-1,t:0,end:0,save:cars.map(c=>({prog:c.prog,lat:c.lat,dnf:c.dnf,pit:c.pit,done:c.done,stall:c.stall})),cam,sp:speed};cam="tv";$("#modal").classList.remove("on");$("#rpbar").hidden=false;nextClip();$("#fig").scrollIntoView({behavior:"smooth",block:"start"})}
+ replay={ev,i:-1,t:0,end:0,save:cars.map(c=>({prog:c.prog,lat:c.lat,dnf:c.dnf,pit:c.pit,done:c.done,stall:c.stall})),cam,sp:speed};cam="tv";$("#modal").classList.remove("on");$("#rpbar").hidden=false;nextClip();$("#stage").scrollIntoView({behavior:"smooth",block:"start"})}
 function nextClip(){const R=replay;R.i++;if(R.i>=R.ev.length){endReplay();return}const e=R.ev[R.i],r=BASE/18;R.t=Math.max(rec.fr[0].t,e.t-3.2*r);R.end=e.t+1.8*r;$("#rpn").textContent=`🎬 ${R.i+1}/${R.ev.length}`;view.cut=true;tv.t=0}
 function endReplay(){const R=replay;if(!R)return;cars.forEach((c,i)=>Object.assign(c,R.save[i]));cam=R.cam;replay=null;$("#rpbar").hidden=true;tv.t=0;tv.tgt=null;view.cut=true;$("#modal").classList.add("on")}
 function replayStep(rdt){const R=replay;R.t+=rdt*BASE/18;if(R.t>R.end){nextClip();if(!replay)return}const F=rec.fr;let lo=0,hi=F.length-1;while(lo<hi){const m=(lo+hi+1)>>1;if(F[m].t<=R.t)lo=m;else hi=m-1}const a=F[lo],b=F[Math.min(F.length-1,lo+1)],u=b.t>a.t?Math.max(0,Math.min(1,(R.t-a.t)/(b.t-a.t))):0;
@@ -1169,7 +1373,7 @@ function mkMarket(){const T=CLASSES[career.cls].tier,q=(T-1)*6,used=usedNames();
  for(const d of[...m.exp,...m.tal]){if(!d.trait&&rnd()<.5)d.trait=pick(TK);d.fee=dFee(d,T)}return m}
 function helmet(h,num,sz=60){const id="h"+Math.random().toString(36).slice(2,7),sh="M6 36 C6 15 18 5 32 5 C46 5 56 17 56 33 L56 45 L40 52 L11 52 C7 47 6 42 6 36Z";
  const deco=[`<path d="M2 30 Q30 18 60 30 L60 38 Q30 26 2 38Z" fill="${h.c2}"/>`,`<rect x="26" y="0" width="10" height="60" fill="${h.c2}"/><rect x="40" y="0" width="4" height="60" fill="${h.c2}"/>`,`<circle cx="22" cy="28" r="12" fill="none" stroke="${h.c2}" stroke-width="6"/>`,`<path d="M20 9 l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="${h.c2}"/>`][(h.p||0)%4];
- return `<svg class=helm viewBox="0 0 62 58" width=${sz} height=${Math.round(sz*.94)} aria-hidden=true><defs><clipPath id=${id}><path d="${sh}"/></clipPath></defs><path d="${sh}" fill="${h.c1}" stroke="#0b0c0e" stroke-width="2.5"/><g clip-path="url(#${id})">${deco}</g><path d="M30 25 L57 25 L57 38 L33 38 C28 38 26 35 26 31 C26 27 27 25 30 25Z" fill="#14202c" stroke="#0b0c0e" stroke-width="2"/><path d="M33 28 L52 28" stroke="rgba(255,255,255,.45)" stroke-width="2"/><text x="17" y="47" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="12" text-anchor="middle" fill="${h.c1==="#f4f4f0"||h.c1==="#ffd21f"?"#111":"#fff"}" stroke="#0b0c0e" stroke-width=".6">${num}</text></svg>`}
+ return `<svg class=helm viewBox="0 0 62 58" width=${sz} height=${Math.round(sz*.94)} aria-hidden=true><defs><clipPath id=${id}><path d="${sh}"/></clipPath></defs><path d="${sh}" fill="${h.c1}" stroke="#0b0c0e" stroke-width="2.5"/><g clip-path="url(#${id})">${deco}</g><path d="M30 25 L57 25 L57 38 L33 38 C28 38 26 35 26 31 C26 27 27 25 30 25Z" fill="#14202c" stroke="#0b0c0e" stroke-width="2"/><path d="M33 28 L52 28" stroke="rgba(255,255,255,.45)" stroke-width="2"/><text x="17" y="47" font-family="'Exo 2',sans-serif" font-weight="700" font-size="12" text-anchor="middle" fill="${h.c1==="#f4f4f0"||h.c1==="#ffd21f"?"#111":"#fff"}" stroke="#0b0c0e" stroke-width=".6">${num}</text></svg>`}
 function pickRival(){const me=career.drivers[career.ctrl],sk=.4+.6*me.a.pace/100,cand=career.roster.filter(Boolean);cand.sort((a,b)=>Math.abs(a.s-sk-.04)-Math.abs(b.s-sk-.04));return cand[0]?cand[0].n:null}
 function migrate(c){const used=new Set(),q=((CLASSES[c.cls]||CLASSES.kart).tier-1)*6,ex=mkOwn("exp",used,q),tal=mkOwn("tal",used,q*.6);
  const nm=String(c.name||"").split(" ");if(nm.length>1){const ini=nm[0].replace(".","");const fs=Object.values(NP).flatMap(x=>x[0]).filter(f=>f[0]===ini);ex.first=fs.length?pick(fs):ini;ex.last=nm.slice(1).join(" ")}
@@ -1210,7 +1414,7 @@ const busyNow=()=>state==="race"||state==="lights"||state==="quali"||state==="in
 /* Landschafts-Banner (img/banner): werden erst geladen, wenn sie gebraucht werden. Fehlt eins, bleibt der bisherige dunkle Hintergrund. */
 const BNF={park:"park",forest:"wald",desert:"wueste",city:"stadt",dunes:"duenen",dry:"trocken",tropic:"tropen",kart:"kartbahn"},BNS={};
 function bnA(t){const T=TRACKS[t];if(!T)return"";let n=BNF[T.sc]||"park";try{if(T.night||todSet==="night")n="nacht"}catch(e){}
- if(!BNS[n]){BNS[n]=1;const im=new Image();im.onload=()=>{const st=document.createElement("style");st.textContent=`.gp[data-bn=${n}],.nextc[data-bn=${n}]{background:linear-gradient(90deg,rgba(21,24,28,.94) 0%,rgba(21,24,28,.78) 40%,rgba(21,24,28,.35) 100%),url(img/banner/${n}.jpg) center/cover no-repeat,#15181c}`;document.head.appendChild(st)};im.src=`img/banner/${n}.jpg`}
+ if(!BNS[n]){BNS[n]=1;const im=new Image();im.onload=()=>{const st=document.createElement("style");st.textContent=`.gp[data-bn=${n}],.nextc[data-bn=${n}]{background:linear-gradient(90deg,rgba(13,33,58,.95) 0%,rgba(13,33,58,.78) 40%,rgba(18,47,77,.2) 100%),url(img/banner/${n}.jpg) center/cover no-repeat,#15181c}`;document.head.appendChild(st)};im.src=`img/banner/${n}.jpg`}
  return ` data-bn=${n}`}
 function gpBanner(){const T=TRACKS[trackId],km=(tkLen()/1000).toFixed(3).replace(".",",");
  const top=isCar()?(mode==="bonus"?`Bonusrennen · Saison ${career.season} · ${CLASSES[career.cls].name}`:`Rennen ${career.round+1} von ${career.cal.length} · Saison ${career.season} · ${CLASSES[career.cls].name}`):mode==="daily"?`Tages-Challenge · ${esc(daily.txt)}`:`Freies Rennen · ${C.name} · zählt nicht für die Karriere`;
@@ -1272,7 +1476,7 @@ function hubHTML(hubTab){const busy=busyNow(),T=CLASSES[career.cls].tier,f2=v=>v
 <details class=sgrp data-sg=names ${SGO.names?"open":""}><summary>Namen von Teams und Fahrern</summary><div class=sgb>  <small class=note>Alle Rennserien, Teams und Fahrer sind frei erfunden. Unten kannst du jeden Namen selbst ändern und eigene Wappen hochladen.</small>
   ${nameEditor()}</div></details>
  </div><button class=linkbtn data-reset>${renderCareer.rs?"Wirklich? Nochmal tippen zum Zurücksetzen":"Karriere komplett neu starten"}</button>`;
- else if(hubTab==="rules")h=`<div class=rules><section><h3>🎧 Du bist Teamchef</h3><p>Deine beiden Fahrer fahren selbst: Start, Angriffe, Verteidigung und Boxenstopps erledigen sie nach ihren Werten. Du führst das Team über Funk. Oben im Cockpit stehen <b>zwei Helme</b>, einer pro Fahrer. Tippe auf einen Helm, dann folgen Kamera und Funk diesem Fahrer. Die Kommandos bleiben bei jedem Fahrer bestehen, auch wenn du wechselst. Am Helm siehst du Position, Boost-Ladungen und den aktuellen Modus: 🐢 Schonen, ▶ Normal, 🔥 Angriff. Beide Fahrer fahren gleich gut, egal wer gerade im Fokus ist.</p></section><section><h3>📻 Funkkommandos</h3><p><b>Tempo</b> (Schonen, Normal, Angriff), <b>Box</b> mit Reifenwahl und <b>Boost</b> gibst du dem Fahrer im Fokus. Dazu meldet sich jeder Fahrer per Funk, wenn Reifen, Kondition, Wetter oder Safety Car eine Entscheidung brauchen. Antwortest du nicht, entscheidet das Team.</p></section><section><h3>🤝 Stallorder</h3><p>Die Stallorder gilt für beide Autos: <b>Freie Fahrt</b> heißt, sie dürfen gegeneinander kämpfen. <b>Nicht angreifen</b> heißt, keiner greift den Teamkollegen an. <b>Platz tauschen</b>: Sobald beide direkt hintereinander liegen, lässt der vordere den hinteren vorbei. Danach gilt automatisch „Nicht angreifen“.</p></section><section><h3>🚦 Start</h3><p>Nach „Rennen starten“ folgt eine kurze Einführung: Kameraflug über die Strecke und entlang der Startaufstellung. Tippen überspringt sie. Dann geht die Ampel an. Beim Fahrer im Fokus zählt deine Reaktion: Tippe auf den großen Knopf (oder Leertaste), sobald die Lichter ausgehen. Unter 0,20 s ist ein Raketenstart. Den Teamkollegen startet sein Start-Wert. Mit „Nur managen“ reagiert dein Fahrer selbst.</p></section><section><h3>⏱ Qualifying</h3><p>Eine schnelle Runde mit dem Fahrer im Fokus. Du siehst ihm zu, wie er die Bremspunkte trifft. Der Teamkollege fährt seine Runde parallel, beide nach denselben Regeln. Ohne Qualifying wird die Startaufstellung ausgewürfelt.</p></section><section><h3>⚡ Boost</h3><p>Jeder Fahrer hat <b>3 Boost-Ladungen pro Rennen</b>. Eine Ladung wirkt etwa ein Drittel Runde: das Auto ist spürbar schneller und überholt leichter, der Fahrer wird aber etwas schneller müde. Du gibst das Kommando für den Fahrer im Fokus. Mit <b>„Nur managen“</b> (Einstellungen › Im Rennen) zünden beide Fahrer selbst, und das Team beantwortet Funkfragen nach 4 Sekunden. Eingreifen kannst du trotzdem jederzeit. Die Gegner haben ebenfalls 3 Ladungen.</p></section><section><h3>🛞 Reifen und Boxenstopps</h3><p>Soft ist am schnellsten, verschleißt aber am stärksten. Medium ist der Mittelweg, Hart hält am längsten. Regenreifen nur bei nasser Strecke. Abgefahrene Reifen kosten viel Zeit und erhöhen das Risiko für Dreher. Beim Stopp gibt die Crew das Auto frei, eine bessere Crew schafft öfter eine perfekte Freigabe, die Zeit und Bonusgeld bringt. In der Boxengasse gilt Tempo 60. Im Kart gibt es keine Stopps, in GT und Prototyp wird zusätzlich getankt.</p><p><b>Langstrecke</b> (GT und Prototyp): Jedes Auto hat zwei Fahrer. Die Kondition sinkt hier schneller. Ist sie unter 75 %, wechselt die Crew beim Stopp automatisch den Fahrer, das kostet etwa 3 Sekunden. Bei den 24-Stunden-Rennen startest du um 15 Uhr und fährst durch die Nacht bis in den Morgen, bei 6-Stunden-Rennen ins Abendlicht.</p><p><b>Pflichtwechsel</b> (Formel-Nachwuchs und Königsklasse): Jedes Auto muss im Rennen mindestens zwei verschiedene Trockenmischungen fahren, sonst gibt es nach dem Rennen 20 Sekunden Strafe. Wer Regenreifen fährt, ist davon befreit. Die Startmischung wählst du im Setup.</p></section><section><h3>💪 Fahrmodus und Kondition</h3><p>Schonen spart Reifen und Kraft, Angriff ist schneller, verbraucht aber mehr. Jeder Fahrer hat Kondition. Fällt sie unter 40 %, wird er langsamer und macht mehr Fehler. Ein Fahrer mit gutem Kondition-Wert hält länger durch.</p></section><section><h3>🎓 Alter, Legenden und Ruhmeshalle</h3><p>Fahrer werden jede Saison ein Jahr älter. Ab 31 lassen Tempo und Kondition langsam nach, dafür steigt die Konstanz. Mit 37 beendet ein Fahrer seine Karriere. Erfahrene Fahrer, die dein Team verlassen, bleiben als Mentor-Legende: +15 % XP für beide Fahrer und bessere Laune. Unter Wertung › Ruhm siehst du Rekorde und alle Fahrer deiner Teamgeschichte.</p></section><section><h3>😠 Fahrerlaune</h3><p>Jeder Fahrer hat eine Laune. Siege und Podien machen gute Stimmung. Muss ein schnellerer Fahrer per Stallorder hinter dem Teamkollegen bleiben oder Platz machen, ist er sauer. Unter 35 % macht er mehr Fehler, unter 20 % ignoriert er die Order „Nicht angreifen“. Jedes Rennen ohne Ärger bringt etwas Laune zurück.</p></section><section><h3>❄️ Wintertests</h3><p>Zwischen zwei Saisons hast du auf Home 2 Testtage. Ein Prototyp für Motor, Aerodynamik oder Zuverlässigkeit kann eine Upgrade-Stufe bringen, günstiger als in der Garage, aber er kann auch scheitern. Ein guter Chefdesigner erhöht die Chance. Beim Talenttest fährt ein junger Fahrer Probe, ein guter Ingenieur misst seine Zeiten genauer. Gefällt er dir, holst du ihn in die Akademie. Mit dem ersten Rennen der Saison sind die Tests vorbei.</p></section><section><h3>🎧 Ingenieur und Designer</h3><p>Dein Team hat einen Renningenieur und einen Chefdesigner. Je besser sie sind, desto schneller sind beide Autos. Der Designer macht Upgrades günstiger und Prototypen im Wintertest erfolgreicher. Neue Leute findest du unter Markt, von anderen Teams nur gegen Ablöse. Beide bekommen Gehalt pro Rennen, Verträge laufen über Saisons und können verlängert werden. Gute Leute werden auch von der Konkurrenz abgeworben.</p></section><section><h3>🏭 Konkurrenz</h3><p>Die anderen Teams schlafen nicht: Nach jedem Rennen rüsten einige ihre Autos auf, Teams weiter hinten holen schneller auf. Starke oder unzufriedene Fahrer von dir bekommen Angebote von anderen Teams. Du entscheidest: verkaufen, ablehnen oder den Vertrag verbessern.</p></section><section><h3>🤝 Hauptsponsor</h3><p>Im Teambüro wählst du für jede Saison einen Hauptsponsor aus drei Angeboten. Er zahlt pro Rennen einen festen Betrag und erwartet eine Platzierung in der Teamwertung. Erreichst du sie, gibt es am Saisonende einen Bonus, bei riskanten Verträgen droht sonst eine Vertragsstrafe. Jedes Angebot lässt sich einmal nachverhandeln, dabei kann die Firma aber auch abspringen.</p></section><section><h3>🟡 Safety Car und Wetter</h3><p>Vor jedem Rennen gibt es einen Wetterbericht mit Regenwahrscheinlichkeit. Er stimmt meistens, aber nicht immer. Nach schweren Unfällen kommt oft das Safety Car: Überholverbot, das Feld rückt zusammen, ein Boxenstopp kostet jetzt wenig Zeit. Regen kann mitten im Rennen einsetzen, das Wetterradar warnt dich per Funk.</p></section><section><h3>🏆 Punkte und Meisterschaft</h3><p>Die Top 10 bekommen Punkte: 25, 18, 15, 12, 10, 8, 6, 4, 2, 1, dazu 1 Punkt für die schnellste Runde in den Top 10. Die Punkte beider Fahrer zählen für die Teamwertung. Die <b>Top 3 der Teamwertung</b> steigen nach der Saison auf: Kart, Formel-Nachwuchs, GT, Prototyp. Das Bonusrennen auf der Nordschleife zählt nicht für die Wertung.</p></section><section><h3>👥 Team und Fahrer</h3><p>Jedes Team hat zwei Autos: einen erfahrenen Fahrer und ein junges Talent. Unter Team › Fahrer legst du fest, wer beim Start im Fokus ist. Nach jedem Rennen gibt es XP, jede Stufe bringt 2 Entwicklungspunkte. Junge Fahrer lernen schneller, mit Mentor noch mehr. Überholmanöver und perfekte Stopps bringen extra XP.</p></section><section><h3>🗺 Strecken je Klasse</h3><p>Jede Klasse fährt in ihrer eigenen Welt. Kart fährt auf kurzen Kartbahnen wie Kerpen, Lonato und Genk, die Formel-Nachwuchs im Rahmenprogramm der Grand Prix. GT und Prototyp fahren Langstrecken-Klassiker wie Daytona, Le Mans, Spa und den Nürburgring, die Königsklasse die volle Grand-Prix-Saison. Die Kartbahnen sind den echten Anlagen nachempfunden.</p></section><section><h3>🔧 Setup</h3><p>Unter Rennen › Setup stellt dein Renningenieur vor jedem Rennen ein solides Setup ein. Du musst nichts tun. Mit drei Reglern (Topspeed ↔ Grip, Weich ↔ Stabil, Reifen schonen ↔ Tempo) holst du ein paar Zehntel heraus. Jeder Fahrer gibt dir einmal pro Wochenende Feedback, und „Vorschlag übernehmen“ setzt es direkt um. Nach dem Qualifying ist das Setup gesperrt.</p></section><section><h3>🏭 Fabrik</h3><p>Unter Markt › Fabrik baust du Windkanal, Simulator und Nachwuchsakademie aus, je bis Stufe 3. Die Fabrik bleibt auch nach einem Aufstieg, anders als die Upgrades in der Garage.</p></section><section><h3>📊 Statistik</h3><p>Unter Wertung › Statistik findest du für jeden Fahrer Siege, Podien, Poles, Überholmanöver, Ausfälle und die Form der letzten fünf Rennen, dazu das Teamduell (wer war im Qualifying und im Rennen vorne) und die Saisonhistorie deines Teams.</p></section><section><h3>⌨ Tastatur</h3><p>T Fahrer im Fokus wechseln · B Boost · P Box · Leertaste Intro überspringen · 1 bis 5 Kameras · 0 Pause · + und − Tempo · Esc schließt Fenster.</p></section></div>`;
+ else if(hubTab==="rules")h=`<div class=rules><section><h3>🎧 Du bist Teamchef</h3><p>Deine beiden Fahrer fahren selbst: Start, Angriffe, Verteidigung und Boxenstopps erledigen sie nach ihren Werten. Du führst das Team über Funk. Oben im Cockpit stehen <b>zwei Helme</b>, einer pro Fahrer. Tippe auf einen Helm, dann folgen Kamera und Funk diesem Fahrer. Die Kommandos bleiben bei jedem Fahrer bestehen, auch wenn du wechselst. Am Helm siehst du Position, Boost-Ladungen und den aktuellen Modus: 🐢 Schonen, ▶ Normal, 🔥 Angriff. Beide Fahrer fahren gleich gut, egal wer gerade im Fokus ist.</p></section><section><h3>📻 Funkkommandos</h3><p><b>Tempo</b> (Schonen, Normal, Angriff), <b>Box</b> mit Reifenwahl und <b>Boost</b> gibst du dem Fahrer im Fokus. Dazu meldet sich jeder Fahrer per Funk, wenn Reifen, Kondition, Wetter oder Safety Car eine Entscheidung brauchen. Antwortest du nicht, entscheidet das Team.</p></section><section><h3>🤝 Stallorder</h3><p>Die Stallorder gilt für beide Autos: <b>Freie Fahrt</b> heißt, sie dürfen gegeneinander kämpfen. <b>Nicht angreifen</b> heißt, keiner greift den Teamkollegen an. <b>Platz tauschen</b>: Sobald beide direkt hintereinander liegen, lässt der vordere den hinteren vorbei. Danach gilt automatisch „Nicht angreifen“.</p></section><section><h3>🚦 Start</h3><p>Nach „Rennen starten“ folgt eine kurze Einführung: Kameraflug über die Strecke und entlang der Startaufstellung. Tippen überspringt sie. Dann geht die Ampel an. Beim Fahrer im Fokus zählt deine Reaktion: Tippe auf den großen Knopf (oder Leertaste), sobald die Lichter ausgehen. Unter 0,20 s ist ein Raketenstart. Den Teamkollegen startet sein Start-Wert. Mit „Nur managen“ reagiert dein Fahrer selbst.</p></section><section><h3>⏱ Qualifying</h3><p>Eine schnelle Runde mit dem Fahrer im Fokus. Du siehst ihm zu, wie er die Bremspunkte trifft. Der Teamkollege fährt seine Runde parallel, beide nach denselben Regeln. Ohne Qualifying wird die Startaufstellung ausgewürfelt.</p></section><section><h3>⚡ Boost</h3><p>Jeder Fahrer hat <b>3 Boost-Ladungen pro Rennen</b>. Eine Ladung wirkt etwa ein Drittel Runde: das Auto ist spürbar schneller und überholt leichter, der Fahrer wird aber etwas schneller müde. Du gibst das Kommando für den Fahrer im Fokus. Mit <b>„Nur managen“</b> (Einstellungen › Im Rennen) zünden beide Fahrer selbst, und das Team beantwortet Funkfragen nach 4 Sekunden. Eingreifen kannst du trotzdem jederzeit. Die Gegner haben ebenfalls 3 Ladungen.</p></section><section><h3>🛞 Reifen und Boxenstopps</h3><p>Soft ist am schnellsten, verschleißt aber am stärksten. Medium ist der Mittelweg, Hart hält am längsten. Regenreifen nur bei nasser Strecke. Abgefahrene Reifen kosten viel Zeit und erhöhen das Risiko für Dreher. Beim Stopp gibt die Crew das Auto frei, eine bessere Crew schafft öfter eine perfekte Freigabe, die Zeit und Bonusgeld bringt. In der Boxengasse gilt Tempo 60. Im Kart gibt es keine Stopps, in GT und Prototyp wird zusätzlich getankt.</p><p><b>Langstrecke</b> (GT und Prototyp): Jedes Auto hat zwei Fahrer. Die Kondition sinkt hier schneller. Ist sie unter 75 %, wechselt die Crew beim Stopp automatisch den Fahrer, das kostet etwa 3 Sekunden. Bei den 24-Stunden-Rennen startest du um 15 Uhr und fährst durch die Nacht bis in den Morgen, bei 6-Stunden-Rennen ins Abendlicht.</p><p><b>Pflichtwechsel</b> (Formel-Nachwuchs und Königsklasse): Jedes Auto muss im Rennen mindestens zwei verschiedene Trockenmischungen fahren, sonst gibt es nach dem Rennen 20 Sekunden Strafe. Wer Regenreifen fährt, ist davon befreit. Die Startmischung wählst du im Setup.</p></section><section><h3>💪 Fahrmodus und Kondition</h3><p>Schonen spart Reifen und Kraft, Angriff ist schneller, verbraucht aber mehr. Jeder Fahrer hat Kondition. Fällt sie unter 40 %, wird er langsamer und macht mehr Fehler. Ein Fahrer mit gutem Kondition-Wert hält länger durch.</p></section><section><h3>🎓 Alter, Legenden und Ruhmeshalle</h3><p>Fahrer werden jede Saison ein Jahr älter. Ab 31 lassen Tempo und Kondition langsam nach, dafür steigt die Konstanz. Mit 37 beendet ein Fahrer seine Karriere. Erfahrene Fahrer, die dein Team verlassen, bleiben als Mentor-Legende: +15 % XP für beide Fahrer und bessere Laune. Unter Wertung › Ruhm siehst du Rekorde und alle Fahrer deiner Teamgeschichte.</p></section><section><h3>😠 Fahrerlaune</h3><p>Jeder Fahrer hat eine Laune. Siege und Podien machen gute Stimmung. Muss ein schnellerer Fahrer per Stallorder hinter dem Teamkollegen bleiben oder Platz machen, ist er sauer. Unter 35 % macht er mehr Fehler, unter 20 % ignoriert er die Order „Nicht angreifen“. Jedes Rennen ohne Ärger bringt etwas Laune zurück.</p></section><section><h3>❄️ Wintertests</h3><p>Zwischen zwei Saisons hast du auf Home 2 Testtage. Ein Prototyp für Motor, Aerodynamik oder Zuverlässigkeit kann eine Upgrade-Stufe bringen, günstiger als in der Garage, aber er kann auch scheitern. Ein guter Chefdesigner erhöht die Chance. Beim Talenttest fährt ein junger Fahrer Probe, ein guter Ingenieur misst seine Zeiten genauer. Gefällt er dir, holst du ihn in die Akademie. Mit dem ersten Rennen der Saison sind die Tests vorbei.</p></section><section><h3>🎧 Ingenieur und Designer</h3><p>Dein Team hat einen Renningenieur und einen Chefdesigner. Je besser sie sind, desto schneller sind beide Autos. Der Designer macht Upgrades günstiger und Prototypen im Wintertest erfolgreicher. Neue Leute findest du unter Markt, von anderen Teams nur gegen Ablöse. Beide bekommen Gehalt pro Rennen, Verträge laufen über Saisons und können verlängert werden. Gute Leute werden auch von der Konkurrenz abgeworben.</p></section><section><h3>🏭 Konkurrenz</h3><p>Die anderen Teams schlafen nicht: Nach jedem Rennen rüsten einige ihre Autos auf, Teams weiter hinten holen schneller auf. Starke oder unzufriedene Fahrer von dir bekommen Angebote von anderen Teams. Du entscheidest: verkaufen, ablehnen oder den Vertrag verbessern.</p></section><section><h3>🤝 Hauptsponsor</h3><p>Im Teambüro wählst du für jede Saison einen Hauptsponsor aus drei Angeboten. Er zahlt pro Rennen einen festen Betrag und erwartet eine Platzierung in der Teamwertung. Erreichst du sie, gibt es am Saisonende einen Bonus, bei riskanten Verträgen droht sonst eine Vertragsstrafe. Jedes Angebot lässt sich einmal nachverhandeln, dabei kann die Firma aber auch abspringen.</p></section><section><h3>🟡 Safety Car und Wetter</h3><p>Vor jedem Rennen gibt es einen Wetterbericht mit Regenwahrscheinlichkeit. Er stimmt meistens, aber nicht immer. Nach schweren Unfällen kommt oft das Safety Car: Überholverbot, das Feld rückt zusammen, ein Boxenstopp kostet jetzt wenig Zeit. Regen kann mitten im Rennen einsetzen, das Wetterradar warnt dich per Funk.</p></section><section><h3>🏆 Punkte und Meisterschaft</h3><p>Die Top 10 bekommen Punkte: 25, 18, 15, 12, 10, 8, 6, 4, 2, 1, dazu 1 Punkt für die schnellste Runde in den Top 10. Die Punkte beider Fahrer zählen für die Teamwertung. Die <b>Top 3 der Teamwertung</b> steigen nach der Saison auf: Kart, Formel-Nachwuchs, GT, Prototyp. Das Bonusrennen auf der Nordschleife zählt nicht für die Wertung.</p></section><section><h3>👥 Team und Fahrer</h3><p>Jedes Team hat zwei Autos: einen erfahrenen Fahrer und ein junges Talent. Unter Team › Fahrer legst du fest, wer beim Start im Fokus ist. Nach jedem Rennen gibt es XP, jede Stufe bringt 2 Entwicklungspunkte. Junge Fahrer lernen schneller, mit Mentor noch mehr. Überholmanöver und perfekte Stopps bringen extra XP.</p></section><section><h3>🗺 Strecken je Klasse</h3><p>Jede Klasse fährt in ihrer eigenen Welt. Kart fährt auf kurzen Kartbahnen wie Kerpen, Lonato und Genk, die Formel-Nachwuchs im Rahmenprogramm der Grand Prix. GT und Prototyp fahren Langstrecken-Klassiker wie Daytona, Le Mans, Spa und den Nürburgring, die Königsklasse die volle Grand-Prix-Saison. Die Kartbahnen sind den echten Anlagen nachempfunden.</p></section><section><h3>🔧 Setup</h3><p>Unter Rennen › Setup stellt dein Renningenieur vor jedem Rennen ein solides Setup ein. Du musst nichts tun. Mit drei Reglern (Topspeed ↔ Grip, Weich ↔ Stabil, Reifen schonen ↔ Tempo) holst du ein paar Zehntel heraus. Jeder Fahrer gibt dir einmal pro Wochenende Feedback, und „Vorschlag übernehmen“ setzt es direkt um. Nach dem Qualifying ist das Setup gesperrt.</p></section><section><h3>🏭 Fabrik</h3><p>Unter Markt › Fabrik baust du Windkanal, Simulator und Nachwuchsakademie aus, je bis Stufe 3. Die Fabrik bleibt auch nach einem Aufstieg, anders als die Upgrades in der Garage.</p></section><section><h3>📊 Statistik</h3><p>Unter Wertung › Statistik findest du für jeden Fahrer Siege, Podien, Poles, Überholmanöver, Ausfälle und die Form der letzten fünf Rennen, dazu das Teamduell (wer war im Qualifying und im Rennen vorne) und die Saisonhistorie deines Teams.</p></section><section><h3>⌨ Tastatur</h3><p>T Fahrer im Fokus wechseln · B Boost · P Box · Leertaste Intro überspringen · 1 bis 7 Kameras · 0 Pause · + und − Tempo · Esc schließt Fenster.</p></section></div>`;
  return h}
 const NAV={home:[],team:[["office","Büro","Sponsor & Erfolge"],["drv","Fahrer","Cockpits"],["tal","Nachwuchs","Akademie"],["staff","Personal","Crew"]],race:[["setup","Setup","Abstimmung"],["quali","Qualifying","Startplatz"],["live","Rennen","Live"],["cal","Kalender","Saison"]],table:[["dt","Fahrer","Wertung"],["tt","Team","Wertung"],["st","Statistik","Duell"],["hof","Ruhm","Rekorde"]],market:[["tr","Markt","Transfers"],["gar","Garage","Auto"],["fab","Fabrik","Ausbau"]],more:[["set","Einstellungen","Optionen",1],["rules","Regeln","So geht's",1],["saves","Spielstände","Sichern",1]]};
 let SGO={team:1,race:1,gfx:0,names:0};document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.dataset&&d.dataset.sg)SGO[d.dataset.sg]=d.open?1:0},true);
@@ -1283,11 +1487,20 @@ function openHub(t){const m=HMAP[t]||["home"];go(m[0],m[1])}
 function closeHub(){}
 function renderHub(){renderNav()}
 let navStack=[],histOk=false;try{history.pushState({bf:1},"");histOk=true}catch(e){}
+const NIC={office:"💼",drv:"🏎️",tal:"🌱",staff:"👥",setup:"🔧",quali:"⏱️",live:"🏁",cal:"📅",dt:"🏆",tt:"🛡️",st:"📈",hof:"⭐",tr:"🤝",gar:"🚗",fab:"🏭",set:"⚙️",rules:"📖",saves:"💾"};
+/* Banner je Bereich: eigenes Bild aus img/bereich/, sonst ein vorhandenes */
+const SECT={office:"Teambüro",drv:"Fahrer",tal:"Nachwuchs",staff:"Personal",setup:"Setup",quali:"Qualifying",cal:"Rennkalender",dt:"Fahrerwertung",tt:"Teamwertung",st:"Statistik",hof:"Ruhmeshalle",tr:"Transfermarkt",gar:"Garage",fab:"Fabrik",set:"Einstellungen",rules:"Regeln",saves:"Spielstände"};
+const SECI={team:"img/menue/titel-quer.jpg",table:"img/menue/meistertitel.jpg",market:"img/menue/titel-hoch.jpg",race:"img/menue/ergebnis.jpg",more:"img/menue/titel-quer.jpg"},SECP={table:"100% 38%",market:"right 31%",race:"right 62%"},SECS={market:"72% auto"};
+function secBanner(){const el=$("#s-"+nav);if(!el)return;const k=sub[nav];if(nav==="race"&&k==="live"){el.innerHTML="";return}
+ const T=TRACKS[career.cal[career.round%career.cal.length]],tt=tchamp(),dt=champ(),at=d=>{const v=Object.values(d.a);return Math.round(v.reduce((s,x)=>s+x,0)/v.length)},tp=tt.findIndex(x=>x.me)+1,dp=dt.findIndex(x=>x.me)+1,up=Object.values(career.up).reduce((s,x)=>s+x,0),n=career.drivers.length;
+ const S=nav==="team"?[[Math.round(career.drivers.reduce((s,d)=>s+at(d),0)/n),"Fahrerstärke"],[career.drivers.reduce((s,d)=>s+d.ap,0),"Entw.-Punkte"],[career.wins||0,"Siege"]]:nav==="table"?[[career.round?"P"+(k==="dt"?dp:tp):"–","Dein Platz"],[(k==="dt"?(dt.find(x=>x.me)||{}).p:(tt.find(x=>x.me)||{}).p)||0,"Punkte"],[`${career.round}/${career.cal.length}`,"Rennen"]]:nav==="market"?[[eur(career.money),"Konto"],[up,"Auto-Stufen"],[career.races||0,"Rennen"]]:nav==="race"?[[`${career.round%career.cal.length+1}/${career.cal.length}`,"Rennen"],[C.laps,"Runden"],[C.pits?C.stop+" s":"keine","Boxenstopp"]]:[];
+ el.style.setProperty("--im",`url(${SECI[nav]})`);if(SECP[nav])el.style.setProperty("--ip",SECP[nav]);if(SECS[nav])el.style.setProperty("--is",SECS[nav]);
+ el.innerHTML=`<b class=st>${SECT[k]||""}</b><small>${nav==="race"&&k!=="cal"?esc(T.gp):nav==="more"?"Boxenfunk-Manager":`${esc(career.team.n)} · ${CLASSES[career.cls].name}`}</small>${S.length?`<div class=secs>${S.map(([a,b])=>`<div><b>${a}</b><small>${b}</small></div>`).join("")}</div>`:""}`}
 const NAVL={home:"Home",team:"Team",race:"Rennen",table:"Wertung",market:"Markt",more:"Optionen"};
 const subL=(n,k)=>{const x=(NAV[n]||[]).find(y=>y[0]===k);return x?x[1]:""};
 function pushNav(entry){navStack.push(entry);if(navStack.length>40)navStack.shift()}
 function go(n,sb,noPush){if(n&&!sb&&NAV[n]&&(NAV[n].find(x=>x[0]===sub[n])||[])[3])sb=NAV[n][0][0];const tgt=n||nav,ts=sb||sub[tgt];if(!noPush&&(tgt!==nav||ts!==sub[nav]))pushNav({nav,sub:sub[nav]});if(n)nav=n;if(sb&&sub[nav]!==undefined)sub[nav]=sb;for(const k of Object.keys(NAV)){const el=$("#v-"+k);if(el)el.hidden=k!==nav}
- document.querySelectorAll(".tabbar [data-nav]").forEach(b=>b.setAttribute("aria-current",b.dataset.nav===nav));$("#modal").classList.remove("on");renderNav();updBack();window.scrollTo(0,0);if(nav==="race"&&sub.race==="live"&&matchMedia("(max-width:1000px)").matches)requestAnimationFrame(()=>{const f=$("#fig");if(f&&f.offsetParent)f.scrollIntoView({block:"start"})})}
+ document.querySelectorAll(".tabbar [data-nav]").forEach(b=>b.setAttribute("aria-current",b.dataset.nav===nav));$("#modal").classList.remove("on");renderNav();updBack();window.scrollTo(0,0);if(nav==="race"&&sub.race==="live"&&matchMedia("(max-width:1000px)").matches)requestAnimationFrame(()=>{const f=$("#stage");if(f&&f.offsetParent)f.scrollIntoView({block:"start"})})}
 function backTarget(){const p=navStack[navStack.length-1];if(p)return p.title?"Hauptmenü":NAVL[p.nav]+(p.sub&&NAV[p.nav].length?" › "+subL(p.nav,p.sub):"");return nav==="home"?"Hauptmenü":"Home"}
 function updBack(){const t=backTarget(),here=NAVL[nav]+(NAV[nav].length?" › "+subL(nav,sub[nav]):"");document.querySelectorAll(".backb").forEach(b=>{b.textContent="‹ Zurück";b.title="Zurück zu "+t;b.setAttribute("aria-label","Zurück zu "+t)});document.querySelectorAll(".crumb").forEach(c=>c.textContent=here)}
 function goBack(){if($("#modal").classList.contains("on")){$("#modal").classList.remove("on");return}
@@ -1312,10 +1525,10 @@ function ico(k,sz=16){return `<svg class=ico width=${sz} height=${sz} viewBox="0
 let homeTab="news";
 function homeHTML(){const busy=busyNow(),L=career.cal.length,nx=career.cal[career.round%L],T=TRACKS[nx],tt=tchamp(),dt=champ(),apN=career.drivers.reduce((s,d)=>s+d.ap,0),live=busy&&isCar(),tp=tt.findIndex(x=>x.me)+1,dp=dt.findIndex(x=>x.me)+1,myP=(tt.find(x=>x.me)||{}).p||0;
  const spc=isCar()&&sponsors.length&&mode==="career"?`<div class=nxg>${sponsors.map(g=>`<span><b>${esc(g.sp)}</b> ${goalTxt(g)} · ${eur(g.r)}</span>`).join("")}${tip("sponsor")}</div>`:"";
- let h=`<div class=pitwall><div class=pwh><span class=rdot></span>Kommandostand · ${esc(career.team.n)}<span class=pwc>${CLASSES[career.cls].name}</span></div><div class="nextc hero"${bnA(nx)} style="--fl:${FL[T.cc]||"#888"}"><small>${live?"Läuft gerade":"Nächstes Rennen"} · ${career.round+1}/${L} · Saison ${career.season} · ${CLASSES[career.cls].name}</small>
+ let h=`<div class=pitwall><div class=tcrd><div class=tcr1>${crestOf(career.team,54)}<div><b>${esc(career.team.n)}</b><small>${CLASSES[career.cls].name} · Saison ${career.season}</small></div></div>
+ <div class="kpis k4"><button class=kpi data-nav=market data-sub=gar>${ico("money")}<small>Konto</small><b>${eur(career.money)}</b></button><button class=kpi data-nav=table data-sub=tt>${ico("team")}<small>Team</small><b>${career.round?`P${tp}<i>${myP} P</i>`:"–"}</b></button><button class=kpi data-nav=table data-sub=dt>${ico("drv")}<small>Fahrer</small><b>${career.round?`P${dp}`:"–"}</b></button><button class="kpi${apN?" hot":""}" data-nav=team data-sub=drv>${ico("star")}<small>Punkte frei</small><b>${apN||"–"}</b></button></div></div><div class="nextc hero"${bnA(nx)} style="--fl:${FL[T.cc]||"#888"}"><small>${live?"Läuft gerade":"Nächstes Rennen"} · ${career.round+1}/${L} · Saison ${career.season} · ${CLASSES[career.cls].name}</small>
  <div class=r1><i class=gpflag style="background:${FL[T.cc]||"#888"}"></i><div><b class=g>${esc(T.gp)}</b><span>${esc(T.n)} · ${esc(T.city)}${T.night?" · Nachtrennen":""}</span></div></div>${spc}
- <button class=go3 data-nav=race data-sub=live data-gocar>${live?"Zurück ins Rennen ▶":"Zum Rennen ▶"}</button></div>
- <div class="kpis k4"><button class=kpi data-nav=market data-sub=gar>${ico("money")}<small>Konto</small><b>${eur(career.money)}</b></button><button class=kpi data-nav=table data-sub=tt>${ico("team")}<small>Team</small><b>${career.round?`P${tp}<i>${myP} P</i>`:"–"}</b></button><button class=kpi data-nav=table data-sub=dt>${ico("drv")}<small>Bester Fahrer</small><b>${career.round?`P${dp}`:"–"}</b></button><button class="kpi${apN?" hot":""}" data-nav=team data-sub=drv>${ico("star")}<small>Entw.-Punkte</small><b>${apN||"–"}</b></button></div></div>`+poachHTML()+wtHTML()+todoHTML();
+ <button class=go3 data-nav=race data-sub=live data-gocar>${live?"Zurück ins Rennen ▶":"Zum Rennen ▶"}</button></div></div>`+poachHTML()+wtHTML()+todoHTML();
  if(career.migrated)h+=`<p class=note>Dein alter Spielstand wurde übernommen: Geld, Upgrades und Klasse bleiben, die Saison startet mit dem neuen Kalender von vorn.</p>`;
  const o=hubHTML("over"),ex=o.slice(o.indexOf('<div class="bonus">')),tabs=[["news","News"],["tab","Wertung"],["ext","Extras"]];
  h+=`<div class=htabs role=tablist>${tabs.map(([k,t])=>`<button role=tab data-htab=${k} aria-selected=${homeTab===k}>${t}</button>`).join("")}</div><div class=hpane>`;
@@ -1476,9 +1689,9 @@ function todoHTML(){const L=[],apN=career.drivers.reduce((a,d)=>a+d.ap,0),busy=b
  return L.length?`<h3 class=h3>Nächste Schritte</h3><div class=todo>${L.slice(0,2).map(([i,t,sm,n,sb])=>`<button data-nav=${n} data-sub=${sb}><span>${i}</span><div>${t}<small>${sm}</small></div></button>`).join("")}</div>`:""}
 function renderNav(){if(!career)return;document.body.dataset.cw=(mode==="career"||mode==="bonus")?career.cls:cls;{const hl=document.querySelector(".hlogo");if(hl&&!hl.firstChild)hl.innerHTML=logoSVG(30)}
  const apN=career.drivers.reduce((s,d)=>s+d.ap,0),tb=document.querySelectorAll(".tabbar [data-nav]");tb.forEach(b=>{const k=b.dataset.nav;b.classList.toggle("live",k==="race"&&busyNow());if(k==="team"&&apN)b.dataset.n=apN;else if(k==="race"&&busyNow())b.dataset.n="LIVE";else delete b.dataset.n});
- const me=career.drivers[career.ctrl];$("#avatar").innerHTML=helmet(me.helm,me.num,40);$("#moneyb").textContent=eur(career.money);
- $("#hsub").textContent=mode==="free"?`Freies Rennen · ${C.name}`:`${career.team.n} · Saison ${career.season} · ${CLASSES[career.cls].name}${mode==="free"?" · Freies Rennen":mode==="daily"?" · Tages-Challenge":mode==="bonus"?" · Bonusrennen":""}`;
- for(const k of Object.keys(NAV)){const el=$("#k-"+k);if(!el)continue;const L=NAV[k].filter(x=>!x[3]);el.classList.toggle("blink",!tabSeen);el.innerHTML=L.length?`<p class=khint>⇄ Hier wechselst du zwischen den ${NAVL[k]}-Reitern</p><div class=kin style="grid-template-columns:repeat(${L.length},minmax(0,1fr))">${L.map(([v,t,sm])=>`<button data-nav=${k} data-sub=${v} aria-pressed=${sub[k]===v}>${t}<small>${sm}</small></button>`).join("")}</div>`:""}
+ $("#lgb").textContent=CLASSES[mode==="career"||mode==="bonus"?career.cls:cls].name;secBanner();const me=career.drivers[career.ctrl];$("#avatar").innerHTML=helmet(me.helm,me.num,40);$("#moneyb").textContent=eur(career.money);
+ $("#hsub").textContent=mode==="free"?`Freies Rennen · ${C.name}`:`${career.team.n} · Rennen ${career.round%career.cal.length+1} von ${career.cal.length} · Saison ${career.season}${mode==="daily"?" · Tages-Challenge":mode==="bonus"?" · Bonusrennen":""}`;
+ for(const k of Object.keys(NAV)){const el=$("#k-"+k);if(!el)continue;const L=NAV[k].filter(x=>!x[3]);el.classList.toggle("blink",!tabSeen);el.innerHTML=L.length?`<p class=khint>⇄ Hier wechselst du zwischen ${L.length} Reitern</p><div class=kin style="grid-template-columns:repeat(${L.length},minmax(0,1fr))">${L.map(([v,t,sm])=>`<button data-nav=${k} data-sub=${v} aria-pressed=${sub[k]===v} title="${sm}"><span class=kl><em aria-hidden=true>${NIC[v]||""}</em>${t}</span></button>`).join("")}</div>`:""}
  if(nav==="home")$("#homec").innerHTML=homeHTML();
  else if(nav==="team")$("#teamc").innerHTML=teamHTML(sub.team);
  else if(nav==="table")$("#tablec").innerHTML=tableHTML(sub.table);
@@ -1757,8 +1970,46 @@ function drawCarHi(g,p,col,L,c,dk,now){if((isCar()?career.cls:cls)==="kart")L*=.
  g.restore()}
 function w2s(x,y){const c=Math.cos(view.rot),sn=Math.sin(view.rot),dx=(x-view.cx)*view.s,dy=(y-view.cy)*view.s;return[c*dx-sn*dy+W/2,sn*dx+c*dy+H*view.oy+12]}
 function trackPath(g,a,len,lat){g.beginPath();for(let q=0;q<=len;q++){const i=(a+q)%N,x=PX[i]-Math.sin(PA[i])*lat,y=PY[i]+Math.cos(PA[i])*lat;q?g.lineTo(x,y):g.moveTo(x,y)}}
-function draw(now){if(!W||nav!=="race"||sub.race!=="live")return;
- updateView(now);const g=ctx;
+/* ---------- 3D-Ansicht (race3d.js). Fehlt sie oder kann das Gerät kein WebGL, bleibt die Draufsicht. ---------- */
+let r3=null,r3Off=false,r3Last=0,r3Size="",r3Slow=0,r3T0=0;let view3="3d";try{view3=localStorage.getItem("boxenfunk-view3")||"3d"}catch(e){}
+const can3=()=>!r3Off&&!!window.BFRace3D&&gfxLvl()!=="low",use3=()=>view3==="3d"&&can3();
+function setView3(v){view3=v;try{localStorage.setItem("boxenfunk-view3",v)}catch(e){}view.cut=true;r3Slow=0;userZoom=1;pan={x:0,y:0};view3UI()}
+function view3UI(){const on=use3();document.body.classList.toggle("v3d",on);document.querySelectorAll("[data-v3]").forEach(b=>{b.setAttribute("aria-pressed",(b.dataset.v3==="3d")===on);if(b.dataset.v3==="3d")b.disabled=!can3()})}
+function init3(){if(r3||r3Off)return r3;try{const c=$("#gl3");r3=BFRace3D.create(c,{level:gfxLvl()});r3.lv=gfxLvl();c.addEventListener("webglcontextlost",e=>{e.preventDefault();r3Off=true;r3=null;view3UI();toast("3D-Ansicht wurde vom Gerät beendet. Weiter in der Draufsicht.")},{once:true})}catch(e){console.warn("3D nicht möglich",e);r3Off=true;view3UI()}return r3}
+function draw3(now){if(!init3())return false;const g=ctx,TT=TRACKS[trackId],SC=SCN[TT.sc]||SCN.park,cl=isCar()?career.cls:cls,me=cars.find(c=>c.player),st=standings();
+ $("#gl3").hidden=false;const sz=W+"x"+H+"x"+DPR;if(sz!==r3Size){r3.size(W,H,DPR);r3Size=sz}
+ r3.track({key:trackId+"|"+cl+"|"+cars.length+"|"+NT+"|"+(TM[0]||{}).c+"|"+Math.round(W/H*10),N,PX,PY,PA,TW,TL,side,corners,gravel,trees:treeL,sc:TT.sc,g:SC.g,run:SC.run,gr:SC.gr,k:SC.k,pits:!!C.pits,PE,PL,NT,teams:TM,me:playerTeam,field:cars.length,at,pitF,pitTaper,garageS});
+ const lv=isCar()&&career.liv&&career.liv.p!=="none"?career.liv:null,run=st.filter(c=>!c.dnf&&!c.done),dt=r3Last?(now-r3Last)/1000:.016;r3Last=now;
+ const list=cars.map(c=>{const p=c.dnf?{...at(c.dnfF,TW*.95*(c.id%2?1:-1))}:carPos(c,now);let hc="#ffd21f";try{hc=c.own?helmOf(c).h.c1:HC[(c.id*7+3)%HC.length]}catch(e){}
+  return {x:p.x,y:p.y,a:c.dnf?p.a+(c.id%5-2)*.3:p.a,col:c.team.c,own:c.own,player:c.player,num:c.own?c.num:null,liv:c.own?lv:null,helm:hc,tire:c.tire,stall:c.stall>0,boost:c.bT>0,dnf:c.dnf,pit:!!c.pit,brake:state==="race"&&!c.pit&&brakeAt(c),hide:(state==="quali"&&!c.player)||(c.done&&state==="cool"&&simT-c.finT>BASE*.6),crew:c.pit&&c.pit.ph==="stop"?{t:c.pit.t/(c.pit.tot||3)}:null}});
+ let scP=null;if(sc){const Ld=st.find(c=>!c.dnf&&!c.done&&!c.pit);if(Ld)scP=at(Ld.prog+TW*2.2/TL)}
+ let focus=me?me.id:0,tgt=null,cm=cam;if(replay)cm="tv";if(cam==="lead")focus=(run[0]||st[0]).id;
+ if(cm==="tv"||cm==="corner"){if(tv.tgt)tgt=tv.tgt()}else if(cm==="heli"){const q=run.filter(c=>!c.pit).slice(0,5);if(q.length){let x=0,y=0;const p0=carPos(q[0],now);let n=0;for(const c of q){const p=carPos(c,now);if(Math.hypot(p.x-p0.x,p.y-p0.y)>TW*4)continue;x+=p.x;y+=p.y;n++}tgt={x:x/n,y:y/n}}}
+ if(state==="lights"&&cm!=="all"&&cm!=="onboard")cm="me";if((cm==="tv"||cm==="heli")&&!tgt)cm=state==="grid"?"me":"lead";if(cm==="pit"&&!C.pits)cm="me";if(state==="grid"&&(cm==="tv"||cm==="heli"))cm="me";
+ const pc_=cm==="pit"?cars.find(c=>c.own&&c.pit&&c.pit.ph==="stop")||cars.find(c=>c.pit&&c.pit.ph==="stop"):cm==="tv"&&me&&me.pit&&me.pit.ph==="stop"&&!replay?me:null,h=curTod(),n5=state==="lights"?Math.min(5,Math.floor(lightsT/.5)):0;
+ if(tgt){const f=nearF(tgt);tgt={x:tgt.x/TW,z:tgt.y/TW,f}}
+ if(view.cut){r3.cut();view.cut=false}
+ r3.frame({now,dt,cars:list,carKey:cl+list.map(c=>c.col+(c.num||"")+c.helm).join()+(lv?lv.p+lv.c2:""),cls:cl,livP,cam:cm,focus,field:cars.length,zoom:userZoom,orbit:cm==="all"?-pan.x/(bounds.x1-bounds.x0)*2:-pan.x/(TW*6),panX:0,panY:cm==="all"?pan.y/TW*.5:0,dark:darkOf(h),dusk:duskOf(h),wet,lights:lightsT<lightsOut?n5:0,go:state==="race"&&simT<BASE*.12,sc:scP,tgt,fast:speed>=4&&!replay,intro:state==="intro"?introT:null,pits:C.pits,pitF:u=>pitF(PL*u),pitCar:pc_?{f:pitF(pc_.pit.s)}:null,cheer:state==="race"&&simT<BASE*.1||flag?1:.3,confetti:state==="cool"&&flag});
+ // Beschriftung auf der Zeichenfläche darüber
+ g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,W,H);const tagF='"Exo 2","Exo 2",sans-serif',L=[];
+ const showAll=cm!=="onboard"&&state!=="intro";
+ if(showAll)for(const c of st){const q=list[c.id];if(q.hide||c.dnf)continue;const [x,y,v,d]=r3.project(q.x,q.y,cm==="all"?.8:.42);if(!v||x<-20||y<16||x>W+20||y>H)continue;L.push([d,c,x,y])}
+ L.sort((a,b)=>a[0]-b[0]);const used=[];g.textBaseline="middle";g.textAlign="center";const maxD=cm==="all"?1e9:cm==="tv"?14:11;
+ for(const [d,c,x,y0] of L){const imp=c.player||c.rival;if(d>maxD&&!imp)continue;const pos=st.indexOf(c)+1,t=c.drv.split(" ")[1]||c.drv,nm=t.slice(0,3).toUpperCase(),w=imp?54:44,hh=17,y=Math.max(12,y0-8);if(!imp&&used.some(u=>Math.abs(u[0]-x)<46&&Math.abs(u[1]-y)<18))continue;used.push([x,y]);
+  g.globalAlpha=imp?1:Math.max(.35,Math.min(1,1.25-d/maxD));g.fillStyle=c.player?"#ffd34d":"rgba(8,19,31,.86)";g.beginPath();g.roundRect(x-w/2,y-hh/2,w,hh,5);g.fill();if(c.rival){g.strokeStyle="#ff6b6b";g.lineWidth=2;g.stroke()}g.fillStyle=c.team.c;g.beginPath();g.roundRect(x-w/2,y-hh/2,4,hh,2);g.fill();g.fillStyle=c.player?"#2a1f00":"#eaf6ff";g.font=`800 11px ${tagF}`;g.fillText(`${pos} ${nm}`,x+2,y+.5);if(c.player||c.own){g.fillStyle=c.player?"#ffd34d":"#5ccbf5";g.beginPath();g.moveTo(x-5,y+hh/2);g.lineTo(x+5,y+hh/2);g.lineTo(x,y+hh/2+5);g.fill()}g.globalAlpha=1}
+ if(cm==="all"&&W>300)for(const k of corners){const nm=TT.res[k.no];if(!nm&&W<620)continue;const p=at(k.i/N,-k.sg*TW*2.2),[x,y,v]=r3.project(p.x,p.y,.1);if(!v||x<30||y<50||x>W-30||y>H-30)continue;const t=nm&&W>620?`${k.no} · ${nm}`:""+k.no;g.font=`700 11px ${tagF}`;const w=g.measureText(t).width+10;if(used.some(u=>Math.abs(u[0]-x)<w/2+26&&Math.abs(u[1]-y)<18))continue;g.fillStyle="rgba(12,41,68,.8)";g.beginPath();g.roundRect(x-w/2,y-9,w,18,9);g.fill();g.fillStyle="#a8ddf7";g.fillText(t,x,y+.5)}
+ miniMap(g,list,cm,now);
+ if(wet>.04&&cm!=="all"){g.strokeStyle=`rgba(205,225,250,${.32*wet})`;g.lineWidth=1;g.beginPath();for(let i=0;i<90;i++){const x=((i*97+now*.12)%(W+60))-30,y=((i*53+now*1.1)%(H+40))-20;g.moveTo(x,y);g.lineTo(x-3,y+16)}g.stroke()}
+ if(state==="lights"){const bw=5*36+20,x0=W/2-bw/2,y0=Math.max(54,H*.2);g.fillStyle="rgba(8,19,31,.92)";g.beginPath();g.roundRect(x0,y0,bw,52,14);g.fill();g.strokeStyle="#23425f";g.lineWidth=2;g.stroke();for(let i=0;i<5;i++){const on=i<n5&&lightsT<lightsOut;g.shadowBlur=on?18:0;g.shadowColor="#ff2a1a";g.fillStyle=on?"#ff3b2a":"#3a1512";g.beginPath();g.arc(x0+28+i*36,y0+26,12,0,7);g.fill()}g.shadowBlur=0}
+ // Zu langsam? Dann einmalig Auflösung senken, danach Draufsicht anbieten
+ if(dt>.075&&dt<.6&&!document.hidden&&speed<999){r3Slow++;if(r3Slow===90&&DPR>1){DPR=1;r3Size="";cv.width=W;cv.height=H}else if(r3Slow===400)toast("Läuft es bei dir ruckelig? Oben auf „Draufsicht“ umschalten.")}else if(r3Slow>0&&dt<.04)r3Slow-=.5;
+ return true}
+function brakeAt(c){const f=fr1(c.prog);for(const k of corners){const d=fr1(k.i/N-f)*TL/TW;if(d<2.4&&d>.5&&k.turn>.7)return true}return false}
+function nearF(p){let b=0,bd=1e18;for(let i=0;i<N;i+=3){const d=(PX[i]-p.x)**2+(PY[i]-p.y)**2;if(d<bd){bd=d;b=i}}return b/N}
+function miniMap(g,list,cm,now){if(cm==="all"||state==="intro"||W<250||H<190)return;const bw=bounds.x1-bounds.x0,bh=bounds.y1-bounds.y0,mw=Math.min(W*.27,170),s=Math.min(mw/bw,Math.min(H*.3,120)/bh),w=bw*s,h=bh*s,x0=12,y0=H-h-14;if(!miniMap.p||miniMap.k!==trackId+s){miniMap.k=trackId+s;const P=new Path2D();for(let i=0;i<=N;i+=4){const x=(PX[i%N]-bounds.x0)*s,y=(PY[i%N]-bounds.y0)*s;i?P.lineTo(x,y):P.moveTo(x,y)}P.closePath();miniMap.p=P}
+ g.save();g.fillStyle="rgba(8,19,31,.55)";g.beginPath();g.roundRect(x0-6,y0-6,w+12,h+12,10);g.fill();g.translate(x0,y0);g.lineJoin="round";g.strokeStyle="rgba(8,19,31,.9)";g.lineWidth=6;g.stroke(miniMap.p);g.strokeStyle="#dcebf6";g.lineWidth=2.6;g.stroke(miniMap.p);for(const q of [...list].sort((a,b)=>(a.player?2:a.own?1:0)-(b.player?2:b.own?1:0))){if(q.hide||q.dnf)continue;g.fillStyle=q.player?"#ffd34d":q.col;g.strokeStyle=q.player?"#2a1f00":"#fff";g.lineWidth=1;g.beginPath();g.arc((q.x-bounds.x0)*s,(q.y-bounds.y0)*s,q.player?4.5:2.8,0,7);g.fill();g.stroke()}g.restore()}
+function draw(now){if(!W||nav!=="race"||sub.race!=="live"||$("#title").classList.contains("on"))return;
+ {const c0=view.cut;updateView(now);if(use3()){if(c0)view.cut=true;if(draw3(now))return}}$("#gl3").hidden=true;const g=ctx;
  g.setTransform(DPR,0,0,DPR,0,0);
  const TT=TRACKS[trackId],SC=SCN[TT.sc]||SCN.park;const grd=g.createLinearGradient(0,0,W,H);grd.addColorStop(0,SC.g[0]);grd.addColorStop(1,SC.g[1]);g.fillStyle=grd;g.fillRect(0,0,W,H);
  {const s_=view.s,co=Math.cos(view.rot)*s_,si=Math.sin(view.rot)*s_,e=W/2-(co*view.cx-si*view.cy),f=H*view.oy+12-(si*view.cx+co*view.cy);g.setTransform(DPR*co,DPR*si,-DPR*si,DPR*co,DPR*e,DPR*f)}
@@ -1812,13 +2063,13 @@ function draw(now){if(!W||nav!=="race"||sub.race!=="live")return;
  g.setTransform(DPR,0,0,DPR,0,0);
  const zoomed=view.s>s0*1.7;
  for(const k of corners){const nm=TRACKS[trackId].res[k.no];const p=at(k.i/N,-k.sg*TW*(gravel.length?2.1:1.8));const [x,y]=w2s(p.x,p.y);if(x<-40||y<-40||x>W+40||y>H+40)continue;
-  g.fillStyle="rgba(10,12,14,.78)";g.beginPath();g.arc(x,y,10,0,7);g.fill();g.fillStyle="#fff";g.font="700 12px Barlow Condensed";g.textAlign="center";g.fillText(k.no,x,y+4);
-  if(nm&&(zoomed||W>620)){g.font="600 12px Titillium Web";const tw_=g.measureText(nm).width;g.fillStyle="rgba(10,12,14,.6)";g.beginPath();g.roundRect(x-tw_/2-5,y+12,tw_+10,17,4);g.fill();g.fillStyle="#f2f2ee";g.fillText(nm,x,y+25)}}
- if(C.pits&&view.s>s0*1.5){const p=at(0,side*TW*3.3),[x,y]=w2s(p.x,p.y);g.font="700 12px Titillium Web";g.fillStyle="#fff";g.textAlign="center";g.fillText("BOXENGASSE · 60 km/h",x,y)}
- if(zoomed&&cam!=="onboard"){g.font="700 11px Barlow Condensed";g.textAlign="center";for(const [c,p] of pos){const [x,y]=w2s(p.x,p.y);if(x<0||y<0||x>W||y>H)continue;const t=c.drv.split(" ")[1].slice(0,3).toUpperCase();g.fillStyle="rgba(10,12,14,.75)";g.fillRect(x-14,y-L*view.s-18,28,13);g.fillStyle=c.team.c==="#22262a"?"#ddd":c.team.c;g.fillText(t,x,y-L*view.s-8)}}
- for(const [c,p] of pos){if(!c.rival)continue;const [x,y]=w2s(p.x,p.y);if(x<0||y<0||x>W||y>H)continue;const ty_=y+L*view.s+16;g.font="700 11px Titillium Web";g.fillStyle="#e1251b";g.beginPath();g.roundRect(x-24,ty_-10,48,15,4);g.fill();g.fillStyle="#fff";g.textAlign="center";g.fillText("RIVALE",x,ty_+1)}
- if(me){const [x,y]=w2s(meP.x,meP.y),ty=y-L*1.2*view.s-(zoomed?26:10);g.font="700 12px Barlow Condensed";g.fillStyle="#ffd21f";g.beginPath();g.roundRect(x-16,ty-10,32,16,4);g.fill();g.fillStyle="#111";g.textAlign="center";g.fillText(`P${posOf(me)}`,x,ty+3)}
- g.fillStyle="rgba(255,255,255,.8)";g.font="600 13px Titillium Web";g.textAlign="left";g.fillText(`${TT.n}, ${CN[TT.cc]||""} · ${(tkLen()/1000).toFixed(3).replace(".",",")} km · ${corners.length} Kurven`,14,H-16);
+  g.fillStyle="rgba(10,12,14,.78)";g.beginPath();g.arc(x,y,10,0,7);g.fill();g.fillStyle="#fff";g.font="700 12px 'Exo 2'";g.textAlign="center";g.fillText(k.no,x,y+4);
+  if(nm&&(zoomed||W>620)){g.font="600 12px 'Exo 2'";const tw_=g.measureText(nm).width;g.fillStyle="rgba(10,12,14,.6)";g.beginPath();g.roundRect(x-tw_/2-5,y+12,tw_+10,17,4);g.fill();g.fillStyle="#f2f2ee";g.fillText(nm,x,y+25)}}
+ if(C.pits&&view.s>s0*1.5){const p=at(0,side*TW*3.3),[x,y]=w2s(p.x,p.y);g.font="700 12px 'Exo 2'";g.fillStyle="#fff";g.textAlign="center";g.fillText("BOXENGASSE · 60 km/h",x,y)}
+ if(zoomed&&cam!=="onboard"){g.font="700 11px 'Exo 2'";g.textAlign="center";for(const [c,p] of pos){const [x,y]=w2s(p.x,p.y);if(x<0||y<0||x>W||y>H)continue;const t=c.drv.split(" ")[1].slice(0,3).toUpperCase();g.fillStyle="rgba(10,12,14,.75)";g.fillRect(x-14,y-L*view.s-18,28,13);g.fillStyle=c.team.c==="#22262a"?"#ddd":c.team.c;g.fillText(t,x,y-L*view.s-8)}}
+ for(const [c,p] of pos){if(!c.rival)continue;const [x,y]=w2s(p.x,p.y);if(x<0||y<0||x>W||y>H)continue;const ty_=y+L*view.s+16;g.font="700 11px 'Exo 2'";g.fillStyle="#e1251b";g.beginPath();g.roundRect(x-24,ty_-10,48,15,4);g.fill();g.fillStyle="#fff";g.textAlign="center";g.fillText("RIVALE",x,ty_+1)}
+ if(me){const [x,y]=w2s(meP.x,meP.y),ty=y-L*1.2*view.s-(zoomed?26:10);g.font="700 12px 'Exo 2'";g.fillStyle="#ffd21f";g.beginPath();g.roundRect(x-16,ty-10,32,16,4);g.fill();g.fillStyle="#111";g.textAlign="center";g.fillText(`P${posOf(me)}`,x,ty+3)}
+ g.fillStyle="rgba(255,255,255,.8)";g.font="600 13px 'Exo 2'";g.textAlign="left";g.fillText(`${TT.n}, ${CN[TT.cc]||""} · ${(tkLen()/1000).toFixed(3).replace(".",",")} km · ${corners.length} Kurven`,14,H-16);
  if(wet>.02){g.fillStyle=`rgba(20,40,80,${.22*wet})`;g.fillRect(0,0,W,H);g.strokeStyle=`rgba(200,220,255,${.35*wet})`;g.lineWidth=1;g.beginPath();
   for(let i=0;i<110;i++){const x=((i*97+now*.35)%(W+60))-30,y=((i*53+now*.9)%(H+40))-20;g.moveTo(x,y);g.lineTo(x-4,y+12)}g.stroke()}
  if(state==="lights"){const n=Math.min(5,Math.floor(lightsT/.5)),bw=5*34+16,x0=W/2-bw/2,y0=H/2-30;g.fillStyle="rgba(10,10,12,.9)";g.beginPath();g.roundRect(x0,y0,bw,60,10);g.fill();
@@ -1827,20 +2078,20 @@ function draw(now){if(!W||nav!=="race"||sub.race!=="live")return;
 
 /* ---------- Boxengasse im Querschnitt ---------- */
 function drawPit(now){if(nav!=="race"||sub.race!=="live")return;
- const g=pctx,w=pc.width/DPR,h=pc.height/DPR;g.setTransform(DPR,0,0,DPR,0,0);
- if(!C.pits){g.fillStyle="#2d3135";g.fillRect(0,0,w,h);g.fillStyle="#cfd3d6";g.font="600 16px Titillium Web";g.textAlign="center";g.fillText("In der Kart-Klasse gibt es keine Boxenstopps.",w/2,h/2);return}
+ const g=pctx,w=pc.width/DPR,h=pc.height/DPR;if(w<120||h<60)return;g.setTransform(DPR,0,0,DPR,0,0);
+ if(!C.pits){g.fillStyle="#142a3e";g.fillRect(0,0,w,h);g.fillStyle="#cfd3d6";g.font="600 16px 'Exo 2'";g.textAlign="center";g.fillText("In der Kart-Klasse gibt es keine Boxenstopps.",w/2,h/2);return}
  const pad=16,X=s=>pad+s/PL*(w-2*pad),gy=8,gh=78,wl=gy+gh,wh=38,fl=wl+wh,fh=34,wall=fl+fh,ty=wall+12;
- g.fillStyle="#2a2d31";g.fillRect(0,0,w,h);
+ g.fillStyle="#142a3e";g.fillRect(0,0,w,h);
  g.fillStyle="#1d2023";g.fillRect(0,gy,w,gh);
  const gw=(X(garageS(1))-X(garageS(0)))*.92;
  for(let t=0;t<NT;t++){const x=X(garageS(t)),T=TM[t],me=t===playerTeam;
   const GI=IMG.garage;if(GI){const bh=gh-8,ar=gw/bh,iw=GI.width,ih=GI.height,cw=Math.min(iw,ih*ar),ch=cw/ar;g.drawImage(GI,(iw-cw)/2,Math.max(0,ih-ch),cw,Math.min(ih,ch),x-gw/2,gy+4,gw,bh);g.fillStyle="rgba(0,0,0,.25)";g.fillRect(x-gw/2,gy+18,gw,bh-14)}
   else{g.fillStyle="#3a3e44";g.fillRect(x-gw/2,gy+4,gw,gh-8)}g.fillStyle=T.c;g.fillRect(x-gw/2,gy+4,gw,14);
   if(!GI){g.fillStyle="rgba(255,255,255,.08)";g.fillRect(x-gw/2+4,gy+22,gw-8,gh-30)}
-  g.fillStyle=T.c==="#f4f4f0"||T.c==="#ffc400"?"#111":"#fff";g.font=`700 ${gw<34?10:12}px Barlow Condensed`;g.textAlign="center";g.fillText(T.k,x,gy+15);
+  g.fillStyle=T.c==="#f4f4f0"||T.c==="#ffc400"?"#111":"#fff";g.font=`700 ${gw<34?10:12}px 'Exo 2'`;g.textAlign="center";g.fillText(T.k,x,gy+15);
   for(const tt of["S","M","H"].slice(0,gw<34?2:3)){}
   const k=gw<40?2:3;for(let j=0;j<k;j++){const tx=x-gw/2+8+j*((gw-16)/(k-1||1));g.fillStyle="#111";g.beginPath();g.arc(tx,gy+gh-14,5,0,7);g.fill();g.strokeStyle=["#e1251b","#f2c200","#cfd3d6"][j];g.lineWidth=2;g.stroke()}
-  const ls=lastStop[t];if(ls){g.fillStyle=simT-ls.at<BASE*.5?"#ffd21f":"#aab";g.font="700 13px Barlow Condensed";g.fillText(`${ls.t.toFixed(1).replace(".",",")} s`,x,gy+44)}
+  const ls=lastStop[t];if(ls){g.fillStyle=simT-ls.at<BASE*.5?"#ffd21f":"#aab";g.font="700 13px 'Exo 2'";g.fillText(`${ls.t.toFixed(1).replace(".",",")} s`,x,gy+44)}
   if(me){g.strokeStyle="#ffd21f";g.lineWidth=2;g.strokeRect(x-gw/2+1,gy+5,gw-2,gh-10)}
   g.strokeStyle="rgba(255,255,255,.55)";g.lineWidth=1.5;g.strokeRect(x-gw*.42,wl+3,gw*.84,wh-6)}
  g.fillStyle="#43484f";g.fillRect(0,wl,w,wh);g.fillStyle="#50555c";g.fillRect(0,fl,w,fh);
@@ -1848,10 +2099,10 @@ function drawPit(now){if(nav!=="race"||sub.race!=="live")return;
  g.strokeStyle="rgba(255,255,255,.7)";g.setLineDash([10,8]);g.beginPath();g.moveTo(0,fl);g.lineTo(w,fl);g.stroke();g.setLineDash([]);
  const z1=X(PL*.12),z2=X(PL*.88);g.fillStyle="rgba(255,255,255,.85)";g.fillRect(z1-1,wl,3,wh+fh);g.fillRect(z2-1,wl,3,wh+fh);
  g.fillStyle="#9aa0a8";g.fillRect(0,wall,w,8);for(let x=0;x<w;x+=24){g.fillStyle="#7d838b";g.fillRect(x,wall,12,8)}
- for(const zx of[z1,z2]){g.fillStyle="#fff";g.beginPath();g.arc(zx,wall+4,11,0,7);g.fill();g.strokeStyle="#e1251b";g.lineWidth=3;g.stroke();g.fillStyle="#111";g.font="700 11px Barlow Condensed";g.textAlign="center";g.fillText("60",zx,wall+8)}
+ for(const zx of[z1,z2]){g.fillStyle="#fff";g.beginPath();g.arc(zx,wall+4,11,0,7);g.fill();g.strokeStyle="#e1251b";g.lineWidth=3;g.stroke();g.fillStyle="#111";g.font="700 11px 'Exo 2'";g.textAlign="center";g.fillText("60",zx,wall+8)}
  g.fillStyle="#3c4046";g.fillRect(0,ty,w,h-ty);g.fillStyle="#ececec";g.fillRect(0,ty,w,2);
  const sfx=X(PE);for(let r=0;r<4;r++)for(let c=0;c<2;c++){g.fillStyle=(r+c)%2?"#111":"#fff";g.fillRect(sfx-4+c*4,ty+2+r*((h-ty-2)/4),4,(h-ty-2)/4)}
- g.fillStyle="rgba(255,255,255,.6)";g.font="600 11px Titillium Web";g.textAlign="left";g.fillText("Einfahrt",4,wall-4);g.textAlign="right";g.fillText("Ausfahrt",w-4,wall-4);g.textAlign="center";g.fillText("Start/Ziel",sfx,h-4);
+ g.fillStyle="rgba(255,255,255,.6)";g.font="600 11px 'Exo 2'";g.textAlign="left";g.fillText("Einfahrt",4,wall-4);g.textAlign="right";g.fillText("Ausfahrt",w-4,wall-4);g.textAlign="center";g.fillText("Start/Ziel",sfx,h-4);
  const CL=Math.min(34,gw*.8);
  const car=(x,y,col,dir)=>{g.save();g.translate(x,y);if(dir<0)g.rotate(Math.PI);const L=CL,wd=L*.46;g.fillStyle="#111";g.fillRect(-L*.38,-wd*.66,L*.2,wd*1.32);g.fillRect(L*.2,-wd*.66,L*.2,wd*1.32);g.fillStyle=col;g.strokeStyle="#000";g.lineWidth=1.2;g.beginPath();g.roundRect(-L/2,-wd/2,L,wd,wd*.4);g.fill();g.stroke();g.fillStyle="rgba(10,15,25,.85)";g.beginPath();g.ellipse(L*.05,0,L*.14,wd*.26,0,0,7);g.fill();g.restore()};
  for(const c of cars){if(c.dnf||c.pit||c.done)continue;const f=fr1(c.prog),s=f>1-PE/TL?(f-(1-PE/TL))*TL:f<PE/TL?PE+f*TL:-1;if(s<0)continue;car(X(s),ty+(h-ty)/2+2+((c.id%3)-1)*5,c.team.c,1)}
@@ -1863,14 +2114,18 @@ function drawPit(now){if(nav!=="race"||sub.race!=="live")return;
    g.lineWidth=1;crew.forEach(([cx,cy],i)=>{const jx=mid?Math.sin(now/70+i)*1.5:0;g.fillStyle=c.team.c;g.strokeStyle="#000";g.beginPath();g.arc(x+cx*CL+jx,y+cy*(CL*.42),4.2,0,7);g.fill();g.stroke()});
    if(C.fuel&&mid){g.strokeStyle="#f2c200";g.lineWidth=2;g.beginPath();g.moveTo(x,y-CL*.63);g.lineTo(x,wl-6);g.stroke()}
    g.fillStyle=k>=.95?"#1f9d55":"#e1251b";g.beginPath();g.arc(x+CL*.85,y-CL*.55,5,0,7);g.fill();
-   const tl=`${p.t.toFixed(1).replace(".",",")} s`;g.font="700 14px Barlow Condensed";const tw_=g.measureText(tl).width+10;g.fillStyle=c.prob?"#e1251b":"rgba(10,12,14,.85)";g.beginPath();g.roundRect(x-tw_/2,gy+24,tw_,18,4);g.fill();g.fillStyle="#fff";g.textAlign="center";g.fillText(tl,x,gy+37);
+   const tl=`${p.t.toFixed(1).replace(".",",")} s`;g.font="700 14px 'Exo 2'";const tw_=g.measureText(tl).width+10;g.fillStyle=c.prob?"#e1251b":"rgba(10,12,14,.85)";g.beginPath();g.roundRect(x-tw_/2,gy+24,tw_,18,4);g.fill();g.fillStyle="#fff";g.textAlign="center";g.fillText(tl,x,gy+37);
    g.fillStyle="#ffd21f";g.fillRect(x-gw*.4,gy+gh-4,gw*.8*Math.min(1,k),3)}
-  else{car(x,y,c.team.c,1);g.fillStyle="rgba(10,12,14,.8)";g.font="700 11px Barlow Condensed";g.textAlign="center";g.fillText(p.ph==="wait"?"wartet":"60",x,y-CL*.42-3)}
+  else{car(x,y,c.team.c,1);g.fillStyle="rgba(10,12,14,.8)";g.font="700 11px 'Exo 2'";g.textAlign="center";g.fillText(p.ph==="wait"?"wartet":"60",x,y-CL*.42-3)}
   if(c.player){g.strokeStyle="#ffd21f";g.lineWidth=2;g.beginPath();g.arc(x,y,CL*.72,0,7);g.stroke()}}
 }
 
+/* Anzeigetafel über der Strecke: dein Fahrer, Runde, direkter Gegner */
+function scoreboard(st,first){const me=st.find(c=>c.player);if(!me)return;const i=st.indexOf(me),pre=["grid","intro","lights","quali"].includes(state),riv=st[i?i-1:1]||me,rp=st.indexOf(riv)+1,gap=!pre&&!me.dnf&&!riv.dnf&&!first?Math.abs(riv.prog-me.prog)*BASE:null,lap=Math.max(0,Math.min(C.laps,leaderLap+1)),side=(c,p,r,t)=>`<div class="sbt${r?" r":""}" style="--tc:${c.team.c}">${r?crestOf(c.team,40):helmet(helmOf(c).h,helmOf(c).n,40)}<span><b>${esc(short(c))}</b><small>${t}</small></span>${c.dnf?"":`<span class=sp>P${p}</span>`}</div>`;
+ const h=side(me,i+1,0,esc(me.team.n))+`<div class=sbc><small>${esc(TRACKS[trackId].n)}</small><b>${state==="quali"?(quali&&quali.tS!=null?fmt(simT-quali.tS):"Anlauf"):pre?"Start":flag?"Ziel":`${lap}<span style="opacity:.6">/${C.laps}</span>`}</b><small class="fg${sc?" sc":flag?" fin":""}">${state==="quali"?"Qualifying":pre?`${C.laps} Runden`:flag?"Zielflagge":sc?"Safety Car":"Runde"}</small><u><i style="width:${pre?0:Math.min(100,Math.max(0,st[0].prog/C.laps*100))}%"></i></u></div>`+side(riv,rp,1,riv.dnf?"Ausfall":gap!=null?`${i?"vor dir":"hinter dir"} · ${gap.toFixed(1).replace(".",",")} s`:i?"vor dir":"hinter dir");
+ const el=$("#sb");if(scoreboard.h!==h)el.innerHTML=scoreboard.h=h;const l=$("#v3lbl"),t=`${TRACKS[trackId].gp} · ${C.name}`;if(l&&l.textContent!==t)l.textContent=t}
 function ui(){
- const st=standings(),L=st[0],first=finish.length?cars[finish[0]]:null;
+ const st=standings(),L=st[0],first=finish.length?cars[finish[0]]:null;scoreboard(st,first);
  $("#board").innerHTML=st.map((c,i)=>{const d=c.grid-i,ar=state==="grid"?"":d>0?`<span class=up>▲${d}</span>`:d<0?`<span class=dn>▼${-d}</span>`:"";
   let g;if(state==="grid"||state==="quali"||state==="intro")g=c.qt!=null?fmt(c.qt):`Start ${c.grid+1}`;else if(c.dnf)g=c.why;
   else if(c.done)g=i===0?"Sieger":c.lapsDone<first.lapsDone?`+${first.lapsDone-c.lapsDone} Rd.`:`+${(c.finT-first.finT).toFixed(1)}`;
@@ -1922,11 +2177,12 @@ function setCam(m){cam=m;userZoom=1;pan={x:0,y:0};view.cut=true;tv.t=0;cornerCam
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.closest("#title")){titleClick(b);return}if(b.closest(".ktabs")&&!tabSeen){tabSeen=true;try{localStorage.setItem("boxenfunk-tabseen","1")}catch(e){}document.querySelectorAll(".ktabs").forEach(x=>x.classList.remove("blink"))}if(b.dataset.title!=null){openTitle.inGame=true;openTitle("main");return}if(b.dataset.back!=null){uiBack();return}const me=cars.find(c=>c.player);
  if((b.dataset.hire!=null||b.dataset.poach==="acc"||b.dataset.shire)&&!b.disabled&&!(b.dataset.arm&&Date.now()-b.dataset.arm<4000)){b.dataset.arm=Date.now();if(!b.dataset.txt)b.dataset.txt=b.innerHTML;b.innerHTML="Sicher? Zum Bestätigen nochmal tippen";setTimeout(()=>{if(b.isConnected&&b.dataset.txt){b.innerHTML=b.dataset.txt;delete b.dataset.arm}},4000);return}
  if(b.dataset.c){cls=b.dataset.c;newRace()}
+ else if(b.dataset.v3)setView3(b.dataset.v3);
  else if(b.dataset.cam)setCam(b.dataset.cam);
  else if(b.dataset.s!=null){speed=+b.dataset.s;document.querySelectorAll(".ctrl button").forEach(x=>x.setAttribute("aria-pressed",x===b))}
- else if(b.id==="start"){$("#go").hidden=true;for(const c of cars)c.react=c.own?.12+(1-(c.startA||.5))*.26+rnd()*.09-(c.trait==="start"?.04:0):Math.max(.08,.15+rnd()*.35-(c.trait==="start"?.08:0)-((c.startA||.5)-.5)*.12);{const me=cars.find(c=>c.player);if(me&&!autoBoost)me.react=99;raceStats.react=me&&me.react<99?me.react:null}startIntro();renderCareer();$("#fig").scrollIntoView({behavior:"smooth",block:"start"})}
+ else if(b.id==="start"){$("#go").hidden=true;for(const c of cars)c.react=c.own?.12+(1-(c.startA||.5))*.26+rnd()*.09-(c.trait==="start"?.04:0):Math.max(.08,.15+rnd()*.35-(c.trait==="start"?.08:0)-((c.startA||.5)-.5)*.12);{const me=cars.find(c=>c.player);if(me&&!autoBoost)me.react=99;raceStats.react=me&&me.react<99?me.react:null}startIntro();renderCareer();$("#stage").scrollIntoView({behavior:"smooth",block:"start"})}
  else if(b.dataset.skip!=null){beginLights()}
- else if(b.id==="qbtn"){startQuali();$("#fig").scrollIntoView({behavior:"smooth",block:"start"})}
+ else if(b.id==="qbtn"){startQuali();$("#stage").scrollIntoView({behavior:"smooth",block:"start"})}
  else if(b.dataset.len){lenSet=b.dataset.len;try{localStorage.setItem("rennmanager-dauer",lenSet)}catch(e){}if(state==="grid"&&!(quali&&quali.done))newRace();else{renderInfo();toast("Renndauer gilt ab dem nächsten Rennen")}renderHub()}
  else if(b.dataset.hire!=null){const [ty,ix]=b.dataset.hire.split(":"),list=career.market[ty],d=list&&list[+ix],si=career.drivers.findIndex(x=>x.type===ty);if(d&&si>=0&&career.money>=d.fee&&!busyNow()){const old=career.drivers[si],ref=Math.round(dFee(old,CLASSES[career.cls].tier)*.25/500)*500;career.money+=ref-d.fee;delete d.fee;career.drivers[si]=d;list.splice(+ix,1);saveCareer();toast(`${dn(d)} verpflichtet! ${dsh(old)} geht (+${eur(ref)})`);newsAdd(`Transfer: ${dn(d)} kommt, ${dn(old)} verlässt das Team.`);if(isCar()&&state==="grid")newRace();else renderCareer()}}
  else if(b.dataset.hub){$("#modal").classList.remove("on");openHub(b.dataset.hub)}
@@ -2111,14 +2367,14 @@ document.addEventListener("change",e=>{if(!e.target||e.target.id!=="saveIn")retu
 /* ---------- Handy: fester Rennbildschirm ---------- */
 {const rfx=document.createElement("div");rfx.id="rfx";rfx.innerHTML='<div class="rfx-tabs" role="tablist"><button type="button" data-rt="tk">Taktik</button><button type="button" data-rt="zt">Zeiten</button><button type="button" data-rt="fa">Fahrer</button><button type="button" data-rt="fk">Funk</button><button type="button" data-rt="bx">Box</button></div><div class="rfx-pane" id="rfxp"><div class="rfx-tk" data-p="tk"></div><div data-p="zt"></div><div data-p="fa"></div><div data-p="fk"></div><div data-p="bx"></div></div>';document.body.append(rfx);const pane=$("#rfxp"),slot=k=>pane.querySelector(`[data-p=${k}]`);const ph=new Map();let on=false,tab="tk";try{tab=localStorage.getItem("boxenfunk-rtab")||"tk"}catch(e){}
  const bar=document.createElement("div");bar.className="rfx-bar";rfx.prepend(bar);
- const parts=()=>[[$("#k-race"),rfx,0],[$("#fig"),rfx,0],[$("#fig .ctrl"),bar,1],[$("#cams"),bar,1],[$("#cockpit"),rfx,2],[$("#row2"),slot("tk")],[$("#row3"),slot("tk")],[$("#board").closest(".panel"),slot("zt")],[$("#mine"),slot("fa")],[$("#tick").closest(".panel"),slot("fk")],[$("#pitfig").closest(".panel"),slot("bx")]];
+ const parts=()=>[[$("#k-race"),rfx,0],[$("#sb"),rfx,0],[$("#fig"),rfx,0],[$("#fig .ctrl"),bar,1],[$("#v3bar"),bar,1],[$("#cams"),bar,1],[$("#cockpit"),rfx,2],[$("#row2"),slot("tk")],[$("#row3"),slot("tk")],[$("#board").closest(".panel"),slot("zt")],[$("#mine"),slot("fa")],[$("#tick").closest(".panel"),slot("fk")],[$("#pitfig").closest(".panel"),slot("bx")]];
  const setTab=t=>{tab=t;rfx.querySelectorAll("[data-rt]").forEach(b=>b.setAttribute("aria-selected",b.dataset.rt===t));pane.querySelectorAll("[data-p]").forEach(d=>d.classList.toggle("on",d.dataset.p===t));pane.scrollTop=0};
  const enter=()=>{const tabs=rfx.firstElementChild;for(const [el,par,top] of parts()){if(!el)continue;const c=document.createComment("rfx");el.before(c);ph.set(el,c);if(par===rfx)rfx.insertBefore(el,top?rfx.querySelector(".rfx-tabs"):bar);else par.append(el)}let zu=false;try{zu=localStorage.getItem("boxenfunk-rzu")==="1"}catch(x){}pane.hidden=zu;if(zu)rfx.querySelectorAll("[data-rt]").forEach(x=>x.setAttribute("aria-selected",false));else setTab(tab);document.body.classList.add("rfix");on=true};
- const leave=()=>{for(const [el,c] of ph){c.replaceWith(el)}ph.clear();document.body.classList.remove("rfix");on=false;$("#fig").scrollIntoView({block:"start"})};
+ const leave=()=>{for(const [el,c] of ph){c.replaceWith(el)}ph.clear();document.body.classList.remove("rfix");on=false;$("#stage").scrollIntoView({block:"start"})};
  rfx.addEventListener("click",e=>{const b=e.target.closest("[data-rt]");if(!b)return;e.stopPropagation();const z=b.dataset.rt===tab&&!pane.hidden;pane.hidden=z;if(z)rfx.querySelectorAll("[data-rt]").forEach(x=>x.setAttribute("aria-selected",false));else setTab(b.dataset.rt);try{localStorage.setItem("boxenfunk-rtab",b.dataset.rt);localStorage.setItem("boxenfunk-rzu",z?"1":"0")}catch(x){}});
  const mq=matchMedia("(max-width:1000px)"),mqL=matchMedia("(orientation:landscape) and (max-height:520px)");
  const tb=document.querySelector(".tabbar"),rs=document.documentElement.style;const meas=()=>{if(tb&&tb.offsetHeight&&getComputedStyle(tb).position==="fixed")rs.setProperty("--tabH",Math.ceil(innerHeight-tb.getBoundingClientRect().top)+"px");const hd=document.querySelector("header.top");if(hd&&on)rs.setProperty("--hdrH",Math.ceil(hd.getBoundingClientRect().bottom)+"px")};
- setInterval(()=>{meas();const want=mq.matches&&!mqL.matches&&nav==="race"&&sub.race==="live"&&["grid","intro","lights","race","quali"].includes(state)&&!$("#title").classList.contains("on");if(want&&!on)enter();else if(!want&&on)leave()},250)}
+ setInterval(()=>{meas();document.body.classList.toggle("onair",nav==="race"&&sub.race==="live"&&(!!replay||["intro","lights","race"].includes(state)));const want=mq.matches&&!mqL.matches&&nav==="race"&&sub.race==="live"&&(replay||["grid","intro","lights","race","quali"].includes(state))&&!$("#title").classList.contains("on");if(want&&!on)enter();else if(!want&&on)leave()},250)}
 /* ---------- Handy: Platz für die Strecke ---------- */
 {const ck=$("#cockpit"),fb=$("#cfold"),hd=document.querySelector("header.top"),rt=document.documentElement.style;
  let fold=null;try{fold=localStorage.getItem("boxenfunk-cfold")}catch(e){}
@@ -2128,6 +2384,7 @@ document.addEventListener("change",e=>{if(!e.target||e.target.id!=="saveIn")retu
  const meas=()=>{const cd=$("#card"),cdH=cd&&!cd.hidden?cd.offsetHeight+8:0;if(ck.offsetHeight)rt.setProperty("--cockH",Math.max(0,ck.offsetHeight-cdH)+"px");if(hd)rt.setProperty("--hdrH",(getComputedStyle(hd).position==="sticky"?hd.offsetHeight:0)+"px")};
  if(window.ResizeObserver){const ro2=new ResizeObserver(meas);ro2.observe(ck);hd&&ro2.observe(hd)}addEventListener("resize",meas);meas()}
 trackSvg();openTitle("main");updBack();
+{const s=document.createElement("script");s.src="race3d.js";s.async=true;s.onload=view3UI;s.onerror=()=>{r3Off=true;view3UI()};document.head.append(s);view3UI()}
 }
 </script>
 <script>
