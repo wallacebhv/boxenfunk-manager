@@ -772,6 +772,8 @@ html{background:var(--bg)}body{background:transparent}
 .vicb>span{display:flex;align-items:center;gap:16px;margin:6px 0 10px}.vicb em{font:400 22px "Russo One",sans-serif}.vicb i{display:block;font:600 15px "Exo 2",sans-serif;color:#dddddd;margin-top:3px}.vicb .btn{align-self:flex-start;min-width:180px;min-height:48px}
 @media(orientation:portrait){.vic{align-items:flex-end;background:linear-gradient(0deg,rgba(11,11,13,.96) 12%,rgba(11,11,13,.55) 42%,transparent 66%),url(img/bereich/sieger.jpg) 72% 0/cover no-repeat #131315}.vicb .btn{align-self:stretch}.vicb{width:100%}}
 @media(prefers-reduced-motion:reduce){.goimg,.vic{animation:none}}
+/* Handy: Reiter mit eigenem Bild zeigen das Motiv größer und oberhalb der Zahlenfelder */
+@media(max-width:600px){.sec.own{min-height:184px;justify-content:flex-start;--is:var(--ms)!important;--ip:var(--mp)!important}.sec.own .secs{margin-top:auto}.sec.own .secs>div{background:rgba(14,14,16,.86)}}
 @media(min-width:900px){#s-table{--is:auto 190%!important;--ip:right 30%!important}}
 @media (orientation:portrait) and (max-aspect-ratio:3/4){.title.pich{background:linear-gradient(180deg,rgba(13,13,15,.15) 0%,rgba(13,13,15,.25) 20%,rgba(13,13,15,.5) 36%,rgba(13,13,15,.8) 52%,rgba(13,13,15,.94) 100%),url(img/menue/titel-hoch.jpg) center top/cover no-repeat,#141416}}
 @media(max-width:600px),(max-height:520px){.goimg:not([hidden]):not(.off)~.intro{inset:auto 10px 10px auto;padding:0;border:0;background:none}.goimg:not([hidden]):not(.off)~.intro>:not(button){display:none}}
@@ -1638,12 +1640,12 @@ const NIC={office:"💼",drv:"🏎",staff:"👥",setup:"🔧",quali:"⏱",live:"
 /* Banner je Bereich: eigenes Bild aus img/bereich/, sonst ein vorhandenes */
 const SECT={office:"Teambüro",drv:"Fahrer",staff:"Personal",setup:"Setup",quali:"Qualifying",cal:"Rennkalender",dt:"Fahrerwertung",tt:"Teamwertung",st:"Statistik",tr:"Transfermarkt",gar:"Autoteile",fab:"Fabrik",des:"Design",set:"Einstellungen",rules:"Regeln",saves:"Spielstände"};
 const SECI={team:"img/bereich/team.jpg",table:"img/bereich/wertung.jpg",market:"img/bereich/garage.jpg",race:"img/bereich/rennstart.jpg",more:"img/menue/titel-quer.jpg"},SECP={team:"right 28%",table:"right 40%",market:"right 55%",race:"right 38%",more:"right 62%"};
-/* Eigenes Kopfbild je Reiter: [Bild, Ausschnitt]. Fehlt ein Reiter hier, gilt das Bild des Bereichs aus SECI */
-const SECK={office:["img/bereich/buero.jpg","right 62%"]};
+/* Eigenes Kopfbild je Reiter: [Bild, Ausschnitt, Größe am Handy, Ausschnitt am Handy]. Fehlt ein Reiter hier, gilt das Bild des Bereichs aus SECI */
+const SECK={office:["img/bereich/buero.jpg","right 62%","170% auto","58% 100%"]};
 function secBanner(){const el=$("#s-"+nav);if(!el)return;const k=sub[nav];if(nav==="race"&&k==="live"){el.innerHTML="";return}
  const T=TRACKS[career.cal[career.round%career.cal.length]],tt=tchamp(),dt=champ(),at=d=>{const v=Object.values(d.a);return Math.round(v.reduce((s,x)=>s+x,0)/v.length)},tp=tt.findIndex(x=>x.me)+1,dp=dt.findIndex(x=>x.me)+1,up=Object.values(career.up).reduce((s,x)=>s+x,0),n=career.drivers.length;
  const S=nav==="team"?[[Math.round(career.drivers.reduce((s,d)=>s+at(d),0)/n),"Fahrerstärke"],[career.drivers.reduce((s,d)=>s+d.ap,0),"Entw.-Punkte"],[career.wins||0,"Siege"]]:nav==="table"?[[career.round?"P"+(k==="dt"?dp:tp):"–","Dein Platz"],[(k==="dt"?(dt.find(x=>x.me)||{}).p:(tt.find(x=>x.me)||{}).p)||0,"Punkte"],[`${career.round}/${career.cal.length}`,"Rennen"]]:nav==="market"?[[eur(career.money),"Konto"],[up,"Auto-Stufen"],[career.races||0,"Rennen"]]:nav==="race"?[[`${career.round%career.cal.length+1}/${career.cal.length}`,"Rennen"],[C.laps,"Runden"],[C.pits?C.stop+" s":"keine","Boxenstopp"]]:[];
- const [im,ip]=SECK[k]||[SECI[nav],SECP[nav]];el.style.setProperty("--im",`url(${im})`);el.style.setProperty("--ip",ip);
+ const [im,ip,ms,mp]=SECK[k]||[SECI[nav],SECP[nav]];el.classList.toggle("own",!!ms);el.style.setProperty("--ms",ms||"");el.style.setProperty("--mp",mp||"");el.style.setProperty("--im",`url(${im})`);el.style.setProperty("--ip",ip);
  el.innerHTML=`<b class=st>${SECT[k]||""}</b><small>${nav==="race"&&k!=="cal"?esc(T.gp):nav==="more"?"Boxenfunk-Manager":`${esc(career.team.n)} · ${CLASSES[career.cls].name}`}</small>${S.length?`<div class=secs>${S.map(([a,b])=>`<div><b>${a}</b><small>${b}</small></div>`).join("")}</div>`:""}`}
 const NAVL={home:"Home",team:"Team",race:"Rennen",table:"Wertung",market:"Markt",more:"Optionen"};
 const subL=(n,k)=>{const x=(NAV[n]||[]).find(y=>y[0]===k);return x?x[1]:""};
